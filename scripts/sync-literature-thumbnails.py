@@ -146,6 +146,24 @@ def render(work, keys=None):
     for key, entry in mapping["images"].items():
         if keys and key not in keys:
             continue
+        if entry.get("sourceType") == "user-provided-image":
+            source = ROOT / "public" / entry["sourceImage"].lstrip("/")
+            if hashlib.sha256(source.read_bytes()).hexdigest() != entry["sourceSha256"]:
+                raise ValueError(f"{key}: supplied image changed; review the selected crop again")
+            with Image.open(source) as original:
+                if list(original.size) != entry["sourceImageSize"]:
+                    raise ValueError(f"{key}: supplied image dimensions changed")
+                left, top, right, bottom = entry["crop"]
+                if not (0 <= left < right <= original.width and 0 <= top < bottom <= original.height):
+                    raise ValueError(f"{key}: crop outside supplied image")
+                image = original.crop((left, top, right, bottom)).convert("RGB")
+            target = ROOT / "public" / entry["image"].lstrip("/")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            temporary = target.with_suffix(".tmp")
+            image.save(temporary, format="WEBP", lossless=True, method=6)
+            os.replace(temporary, target)
+            entry["width"], entry["height"] = image.size
+            continue
         cached = json.loads((work / "records" / (key + ".json")).read_text("utf-8"))
         attachment = next(a for a in cached["attachments"] if a["key"] == entry["attachmentKey"])
         source = Path(attachment["path"])

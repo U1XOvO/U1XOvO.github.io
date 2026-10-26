@@ -1,6 +1,7 @@
 import { readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { deduplicateLiteratureItems } from "./literature-dedup.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "data", "literature.json");
@@ -161,13 +162,17 @@ const { collectionVersion, items } = await fetchCollectionItems();
 const excludedReviews = items.filter((item) =>
   (item.data?.tags ?? []).some(({ tag }) => tag === reviewTag)
 );
-const includedItems = items.filter((item) => !excludedReviews.includes(item));
+if (new Set(items.map((item) => (item.data ?? item).key)).size !== items.length) {
+  throw new Error("Zotero returned duplicate record keys; snapshot not written");
+}
+const { includedItems, duplicates } = deduplicateLiteratureItems(items.filter((item) => !excludedReviews.includes(item)));
+const excludedDuplicateKeys = new Set(duplicates.map(({ excludedKey }) => excludedKey));
 const previousByKey = new Map(previous.records.map((record) => [record.zoteroKey, record]));
 const records = includedItems.map((item) => normalizeRecord(item, previousByKey.get((item.data ?? item).key)));
 const currentKeys = new Set(records.map((record) => record.zoteroKey));
 if (currentKeys.size !== records.length) throw new Error("Zotero returned duplicate record keys; snapshot not written");
 const added = records.filter((record) => !previousByKey.has(record.zoteroKey));
-const removed = previous.records.filter((record) => !currentKeys.has(record.zoteroKey));
+const removed = previous.records.filter((record) => !currentKeys.has(record.zoteroKey) && !excludedDuplicateKeys.has(record.zoteroKey));
 const topicChanges = records.flatMap((record) => {
   const before = previousByKey.get(record.zoteroKey)?.topics;
   if (!before) return [];
@@ -223,7 +228,11 @@ const snapshot = {
     includedItems: records.length,
     excludedReviewCount: excludedReviews.length,
     exclusionRule: `Exclude records carrying the Zotero tag “${reviewTag}”.`,
-    excludedReviewKeys: excludedReviews.map((item) => item.key).sort()
+    excludedReviewKeys: excludedReviews.map((item) => item.key).sort(),
+    excludedDuplicateCount: duplicates.length,
+    excludedDuplicateKeys: [...excludedDuplicateKeys].sort(),
+    duplicateExclusionRule: "For identical normalized DOI, title and tag set, keep the earliest Zotero dateAdded (then key for ties); do not modify Zotero.",
+    duplicateRecords: duplicates
   },
   topics,
   edges,
@@ -239,8 +248,9 @@ try {
 }
 
 process.stdout.write(
-  `Synced ${records.length} non-review records from Zotero collection ${collectionName}; excluded ${excludedReviews.length} reviews.\n`
+  `Synced ${records.length} unique non-review records from Zotero collection ${collectionName}; excluded ${excludedReviews.length} reviews and ${duplicates.length} duplicates.\n`
 );
+for (const duplicate of duplicates) process.stdout.write(`Duplicate ${duplicate.excludedKey} -> kept ${duplicate.keptKey}: ${duplicate.title}\n`);
 for (const record of added) process.stdout.write(`Added ${record.zoteroKey}: ${record.title}\n`);
 for (const record of removed) process.stdout.write(`Removed ${record.zoteroKey}: ${record.title}\n`);
 for (const { record, before } of moved) process.stdout.write(`Moved ${record.zoteroKey}: ${before.join(" + ")} -> ${record.topics.join(" + ")}\n`);

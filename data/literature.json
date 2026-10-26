@@ -3,10 +3,10 @@
     "provider": "Zotero",
     "collection": "AI+Protein",
     "collectionKey": "DEMEZICD",
-    "snapshotDate": "2026-10-06",
-    "collectionVersion": "11103",
-    "totalItems": 190,
-    "includedItems": 181,
+    "snapshotDate": "2026-10-26",
+    "collectionVersion": "12461",
+    "totalItems": 214,
+    "includedItems": 204,
     "excludedReviewCount": 9,
     "exclusionRule": "Exclude records carrying the Zotero tag “Review”.",
     "excludedReviewKeys": [
@@ -19,6 +19,21 @@
       "JLQTTJJK",
       "VEHTSE5K",
       "YNLEBN66"
+    ],
+    "excludedDuplicateCount": 1,
+    "excludedDuplicateKeys": [
+      "S3YIKTY4"
+    ],
+    "duplicateExclusionRule": "For identical normalized DOI, title and tag set, keep the earliest Zotero dateAdded (then key for ties); do not modify Zotero.",
+    "duplicateRecords": [
+      {
+        "keptKey": "WB2RR5H3",
+        "excludedKey": "S3YIKTY4",
+        "doi": "10.64898/2026.10.01.756017",
+        "title": "Designing enzymes for new-to-nature chemistry and non-natural substrates with AlphaProtein Novo",
+        "keptDateAdded": "2026-10-06T04:11:39Z",
+        "excludedDateAdded": "2026-10-25T04:35:12Z"
+      }
     ]
   },
   "topics": [
@@ -31,7 +46,7 @@
       "y": 50,
       "mobileX": 50,
       "mobileY": 10,
-      "count": 181
+      "count": 204
     },
     {
       "id": "kinetic-prediction",
@@ -42,7 +57,7 @@
       "y": 24,
       "mobileX": 27,
       "mobileY": 32,
-      "count": 55
+      "count": 56
     },
     {
       "id": "protein-language-models",
@@ -53,7 +68,7 @@
       "y": 24,
       "mobileX": 73,
       "mobileY": 32,
-      "count": 34
+      "count": 38
     },
     {
       "id": "directed-evolution",
@@ -64,7 +79,7 @@
       "y": 76,
       "mobileX": 27,
       "mobileY": 59,
-      "count": 24
+      "count": 30
     },
     {
       "id": "de-novo-design",
@@ -75,7 +90,7 @@
       "y": 86,
       "mobileX": 73,
       "mobileY": 59,
-      "count": 16
+      "count": 21
     },
     {
       "id": "enzyme-discovery",
@@ -86,7 +101,7 @@
       "y": 76,
       "mobileX": 27,
       "mobileY": 84,
-      "count": 24
+      "count": 27
     },
     {
       "id": "agent",
@@ -97,7 +112,7 @@
       "y": 14,
       "mobileX": 73,
       "mobileY": 84,
-      "count": 30
+      "count": 34
     }
   ],
   "edges": [
@@ -105,37 +120,37 @@
       "source": "all",
       "target": "kinetic-prediction",
       "relation": "collection topic",
-      "count": 55
+      "count": 56
     },
     {
       "source": "all",
       "target": "protein-language-models",
       "relation": "collection topic",
-      "count": 34
+      "count": 38
     },
     {
       "source": "all",
       "target": "directed-evolution",
       "relation": "collection topic",
-      "count": 24
+      "count": 30
     },
     {
       "source": "all",
       "target": "de-novo-design",
       "relation": "collection topic",
-      "count": 16
+      "count": 21
     },
     {
       "source": "all",
       "target": "enzyme-discovery",
       "relation": "collection topic",
-      "count": 24
+      "count": 27
     },
     {
       "source": "all",
       "target": "agent",
       "relation": "collection topic",
-      "count": 30
+      "count": 34
     }
   ],
   "records": [
@@ -330,6 +345,28 @@
       ]
     },
     {
+      "id": "zotero-iqkzeg8a",
+      "zoteroKey": "IQKZEG8A",
+      "itemType": "journalArticle",
+      "title": "A Two-Stage ESM-Based Machine Learning Pipeline for Robust Hierarchically Evaluated Enzyme Function Prediction",
+      "date": "2026-10-14",
+      "year": "2026",
+      "authors": [
+        "Xiao Hua",
+        "Ghjuvan Grimaud"
+      ],
+      "venue": "Computational and Structural Biotechnology Journal",
+      "doi": "10.34133/csbj.0246",
+      "url": "https://doi.org/10.34133/csbj.0246",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Discovery"
+      ]
+    },
+    {
       "id": "zotero-nbqvlbpa",
       "zoteroKey": "NBQVLBPA",
       "itemType": "journalArticle",
@@ -466,6 +503,57 @@
       ]
     },
     {
+      "id": "zotero-yk3cx5sl",
+      "zoteroKey": "YK3CX5SL",
+      "itemType": "journalArticle",
+      "title": "AdventML: Advanced Enzyme Temperature Prediction with Transformer-Based Embeddings and Resampling Strategies",
+      "date": "2026-10-12",
+      "year": "2026",
+      "authors": [
+        "Jaldert François",
+        "Bart De Moor",
+        "Vera van Noort"
+      ],
+      "venue": "Journal of Chemical Information and Modeling",
+      "doi": "10.1021/acs.jcim.6c02109",
+      "url": "https://doi.org/10.1021/acs.jcim.6c02109",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
+      ]
+    },
+    {
+      "id": "zotero-am66ruql",
+      "zoteroKey": "AM66RUQL",
+      "itemType": "journalArticle",
+      "title": "Agent-guided epitope excision enables economical de novo binder design",
+      "date": "2026",
+      "year": "2026",
+      "authors": [
+        "Jun W Kim",
+        "Artiom Myaskovsky",
+        "Oscar Donosa",
+        "Lawrence Chan",
+        "Jamie Rogers",
+        "Avinatan Hassidim",
+        "Yossi Matias",
+        "Annalisa Pawlosky"
+      ],
+      "venue": "",
+      "doi": "",
+      "url": "",
+      "theme": "agent",
+      "topics": [
+        "agent"
+      ],
+      "tags": [
+        "AGENT"
+      ]
+    },
+    {
       "id": "zotero-ilq75vqe",
       "zoteroKey": "ILQ75VQE",
       "itemType": "preprint",
@@ -487,10 +575,10 @@
         "agent"
       ],
       "tags": [
-        "AGENT",
         "Computer Science - Artificial Intelligence",
-        "Computer Science - Computers and Society",
-        "Quantitative Biology - Quantitative Methods"
+        "AGENT",
+        "Quantitative Biology - Quantitative Methods",
+        "Computer Science - Computers and Society"
       ]
     },
     {
@@ -818,6 +906,59 @@
       ]
     },
     {
+      "id": "zotero-cmzsmck5",
+      "zoteroKey": "CMZSMCK5",
+      "itemType": "journalArticle",
+      "title": "Atomic functional site scaffolding in biopolymers with RFdiffusion3",
+      "date": "2026-10-15",
+      "year": "2026",
+      "authors": [
+        "Jasper Butcher",
+        "Rohith Krishna",
+        "Raktim Mitra",
+        "Seth M. Woodbury",
+        "Donghyo Kim",
+        "Rafael I. Brent",
+        "Yanjing Li",
+        "Nathaniel Corley",
+        "Andrew Favor",
+        "Anqi Chen",
+        "Paul T. Kim",
+        "Jonathan Funk",
+        "Gabriela Bastidas Reinoso",
+        "Kejia Wu",
+        "Aiko Muraishi",
+        "Helen E. Eisenach",
+        "Saman Salike",
+        "Simon Mathis",
+        "Tuscan Rock Thompson",
+        "Antonia Ruder",
+        "Enisha Sehgal",
+        "Andrew Kubaney",
+        "Jie Chen",
+        "Yuliya Politanska",
+        "Brian Coventry",
+        "Odin Zhang",
+        "Florence J. Hardy",
+        "Bo Qiang",
+        "Kieran Didi",
+        "Maxwell Kazman",
+        "Lars L. Schaaf",
+        "Frank DiMaio",
+        "David Baker"
+      ],
+      "venue": "Science",
+      "doi": "10.1126/science.aeh2982",
+      "url": "https://doi.org/10.1126/science.aeh2982",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
+      ]
+    },
+    {
       "id": "zotero-q2cqirmf",
       "zoteroKey": "Q2CQIRMF",
       "itemType": "journalArticle",
@@ -952,6 +1093,170 @@
       ]
     },
     {
+      "id": "zotero-zf6mvk76",
+      "zoteroKey": "ZF6MVK76",
+      "itemType": "preprint",
+      "title": "Biomolecular design through latent reasoning with RFD4-Proteina",
+      "date": "2026",
+      "year": "2026",
+      "authors": [
+        "Nathaniel Corley",
+        "Kieran Didi",
+        "Maxwell W Kazman",
+        "Rafael I Brent",
+        "Magnus S Bauer",
+        "Riti Biswas",
+        "Julia E Bonzanini",
+        "Adam M Chazin-Gray",
+        "Jie Chen",
+        "Andrew Favor",
+        "Maximilian Gantz",
+        "Henry A Jones",
+        "Paul Kim",
+        "Margaret C Lunn-Halbert",
+        "Nora K McNamara-Bordewick",
+        "Saman Salike",
+        "DeJenae L See",
+        "Shajesh Sharma",
+        "Eric Sun",
+        "Preetham Venkatesh",
+        "Seth M Woodbury",
+        "Kejia Wu",
+        "Yuyang Zhang",
+        "Joel D Allen",
+        "Jasper Butcher",
+        "Lemuel Chang",
+        "Yehlin Cho",
+        "Alexis Courbet",
+        "Brian Coventry",
+        "Christian Dallago",
+        "Elliot S Delfosse",
+        "Helen E Eisenach",
+        "Mariana Garcia Sanchez",
+        "Tomas Geffner",
+        "Inna Goreshnik",
+        "Per Greisen",
+        "David E Kim",
+        "Donghyo Kim",
+        "Brianne R King",
+        "Rohith Krishna",
+        "Yanjing Li",
+        "Zi Ming Li",
+        "Aiko Muraishi",
+        "Edin Muratspahic",
+        "Oliver Nagl",
+        "Griffin H Rangel",
+        "Antonia Ruder",
+        "Hojeong Shin",
+        "Zefei Xu",
+        "Yuwei Yang",
+        "Max Crispin",
+        "Neil P King",
+        "Frank DiMaio",
+        "Gaurav Bhardwaj",
+        "Michael Bronstein",
+        "Karsten Kreis",
+        "Donald Hilvert",
+        "Anthony P Green",
+        "Arash Vahdat",
+        "David Baker"
+      ],
+      "venue": "",
+      "doi": "",
+      "url": "",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
+      ]
+    },
+    {
+      "id": "zotero-8nfmfmga",
+      "zoteroKey": "8NFMFMGA",
+      "itemType": "preprint",
+      "title": "BoltzGen: Toward Universal Binder Design",
+      "date": "2026-06-16",
+      "year": "2026",
+      "authors": [
+        "Hannes Stark",
+        "Felix Faltings",
+        "MinGyu Choi",
+        "Yuxin Xie",
+        "Eunsu Hur",
+        "Timothy O’Donnell",
+        "Anton Bushuiev",
+        "Talip Uçar",
+        "Saro Passaro",
+        "Weian Mao",
+        "Mateo Reveiz",
+        "Roman Bushuiev",
+        "Tally Portnoi",
+        "Tomáš Pluskal",
+        "Josef Sivic",
+        "Karsten Kreis",
+        "Arash Vahdat",
+        "Shamayeeta Ray",
+        "Jonathan T. Goldstein",
+        "Andrew Savinov",
+        "Jacob A. Hambalek",
+        "Anshika Gupta",
+        "Diego A. Taquiri-Diaz",
+        "Yaotian Zhang",
+        "Samuel J. Snyder",
+        "A. Katherine Hatstat",
+        "Angelika Arada",
+        "Nam Hyeong Kim",
+        "Haoyu Fan",
+        "Ethel Tackie-Yarboi",
+        "Dylan Boselli",
+        "Lee Schnaider",
+        "Chang C. Liu",
+        "Gene-Wei Li",
+        "Denes Hnisz",
+        "David M. Sabatini",
+        "William F. DeGrado",
+        "Jeremy Wohlwend",
+        "Gabriele Corso",
+        "Regina Barzilay",
+        "Tommi Jaakkola"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.1101/2025.11.20.689494",
+      "url": "https://doi.org/10.1101/2025.11.20.689494",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
+      ]
+    },
+    {
+      "id": "zotero-yaz82aa9",
+      "zoteroKey": "YAZ82AA9",
+      "itemType": "preprint",
+      "title": "Bridging the Evidence-to-Execution Gap:A Reflective Agent for Multi-Objective Peptide Design",
+      "date": "2026-10-05",
+      "year": "2026",
+      "authors": [
+        "Haosen Zhang",
+        "Yang Yang"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2610.06190",
+      "url": "https://doi.org/10.48550/arXiv.2610.06190",
+      "theme": "agent",
+      "topics": [
+        "agent"
+      ],
+      "tags": [
+        "Computer Science - Artificial Intelligence",
+        "AGENT"
+      ]
+    },
+    {
       "id": "zotero-ntkupbt7",
       "zoteroKey": "NTKUPBT7",
       "itemType": "journalArticle",
@@ -997,6 +1302,42 @@
       "venue": "bioRxiv",
       "doi": "10.64898/2026.07.04.736506",
       "url": "https://doi.org/10.64898/2026.07.04.736506",
+      "theme": "kinetic-prediction",
+      "topics": [
+        "kinetic-prediction"
+      ],
+      "tags": [
+        "Predict Kinetic"
+      ]
+    },
+    {
+      "id": "zotero-r559miit",
+      "zoteroKey": "R559MIIT",
+      "itemType": "journalArticle",
+      "title": "CatRange enables robust prediction of enzyme variant kinetic regimes",
+      "date": "2026-10-01",
+      "year": "2026",
+      "authors": [
+        "Karuna Anna Sajeevan",
+        "Abraham Osinuga",
+        "Arunraj B",
+        "Sakib Ferdous",
+        "Nabia Shahreen",
+        "Mohammed Sakib Noor",
+        "Shashank Koneru",
+        "Laura Mariana Santos-Correa",
+        "Rahil Salehi",
+        "Niaz Bahar Chowdhury",
+        "Randy Aryee",
+        "Brisa Calderon-Lopez",
+        "Supantha Dey",
+        "Ankur Mali",
+        "Rajib Saha",
+        "Ratul Chowdhury"
+      ],
+      "venue": "PNAS Nexus",
+      "doi": "10.1093/pnasnexus/pgag309",
+      "url": "https://doi.org/10.1093/pnasnexus/pgag309",
       "theme": "kinetic-prediction",
       "topics": [
         "kinetic-prediction"
@@ -1386,6 +1727,38 @@
       ]
     },
     {
+      "id": "zotero-jkgas6t2",
+      "zoteroKey": "JKGAS6T2",
+      "itemType": "preprint",
+      "title": "Designing Protein Structures from Natural Language",
+      "date": "2026-10-09",
+      "year": "2026",
+      "authors": [
+        "Joseph Lee",
+        "Yanjing Li",
+        "Bo Qiang",
+        "Gregory Lau",
+        "Allyson Ettinger",
+        "Noah A. Smith",
+        "Rory Donovan-Maiye",
+        "David Baker",
+        "Hanna Hajishirzi",
+        "Pang Wei Koh"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2610.13917",
+      "url": "https://doi.org/10.48550/arXiv.2610.13917",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo",
+        "Computer Science - Machine Learning",
+        "Quantitative Biology - Biomolecules"
+      ]
+    },
+    {
       "id": "zotero-x3ntbcab",
       "zoteroKey": "X3NTBCAB",
       "itemType": "preprint",
@@ -1434,6 +1807,37 @@
       ],
       "tags": [
         "Discovery"
+      ]
+    },
+    {
+      "id": "zotero-qlmq5rcx",
+      "zoteroKey": "QLMQ5RCX",
+      "itemType": "preprint",
+      "title": "Elucidating the Space of Enzymatic Reaction: A Unified Benchmark and Pretrained Model",
+      "date": "2026-10-08",
+      "year": "2026",
+      "authors": [
+        "Yutong Hu",
+        "Tianming Huang",
+        "Yanbo Zhao",
+        "Qiongyu Zhang",
+        "Shixiang Tang",
+        "Lei Bai",
+        "Ziyi Zhou",
+        "Liang Hong",
+        "Pan Tan"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2610.11694",
+      "url": "https://doi.org/10.48550/arXiv.2610.11694",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Computer Science - Artificial Intelligence",
+        "Discovery",
+        "Quantitative Biology - Quantitative Methods"
       ]
     },
     {
@@ -1677,6 +2081,30 @@
       ],
       "tags": [
         "LLM"
+      ]
+    },
+    {
+      "id": "zotero-jj9gnxe3",
+      "zoteroKey": "JJ9GNXE3",
+      "itemType": "preprint",
+      "title": "Explore or Confirm? LLM Agents Misallocate Measurements Under Noise",
+      "date": "2026-10-18",
+      "year": "2026",
+      "authors": [
+        "Abdul Karim",
+        "Matt Keon"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2610.25111",
+      "url": "https://doi.org/10.48550/arXiv.2610.25111",
+      "theme": "agent",
+      "topics": [
+        "agent"
+      ],
+      "tags": [
+        "Computer Science - Artificial Intelligence",
+        "AGENT",
+        "Computer Science - Multiagent Systems"
       ]
     },
     {
@@ -2051,6 +2479,30 @@
       ]
     },
     {
+      "id": "zotero-nh8pug9t",
+      "zoteroKey": "NH8PUG9T",
+      "itemType": "preprint",
+      "title": "Inherent limitations of zero-shot mutation prediction in protein engineering",
+      "date": "2026-10-12",
+      "year": "2026",
+      "authors": [
+        "Phillip R. Woolley",
+        "Aaron Feller",
+        "Andrew O. Ellington",
+        "Claus O. Wilke"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.06.04.730121",
+      "url": "https://doi.org/10.64898/2026.06.04.730121",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "LLM"
+      ]
+    },
+    {
       "id": "zotero-s8uahnd4",
       "zoteroKey": "S8UAHND4",
       "itemType": "journalArticle",
@@ -2268,6 +2720,37 @@
       ]
     },
     {
+      "id": "zotero-emjr5fzw",
+      "zoteroKey": "EMJR5FZW",
+      "itemType": "preprint",
+      "title": "Linear Fitness Subspace in Protein Language Models Enables Sample-Efficient Directed Evolution",
+      "date": "2026-10-06",
+      "year": "2026",
+      "authors": [
+        "SiYuan Ma",
+        "Canran Xiao",
+        "Zikai Xiao",
+        "Albert Gao",
+        "Liang He",
+        "Xuan-Yu Wang",
+        "Shuying Cao",
+        "Xiaojun Jia"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2610.07607",
+      "url": "https://doi.org/10.48550/arXiv.2610.07607",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "LLM",
+        "Computer Science - Artificial Intelligence",
+        "Computer Science - Machine Learning",
+        "Quantitative Biology - Quantitative Methods"
+      ]
+    },
+    {
       "id": "zotero-9mfbxhec",
       "zoteroKey": "9MFBXHEC",
       "itemType": "preprint",
@@ -2291,6 +2774,36 @@
       "tags": [
         "Computer Science - Artificial Intelligence",
         "AGENT"
+      ]
+    },
+    {
+      "id": "zotero-vtem498f",
+      "zoteroKey": "VTEM498F",
+      "itemType": "journalArticle",
+      "title": "Machine learning–assisted directed evolution of plant Rubisco",
+      "date": "2026-10-07",
+      "year": "2026",
+      "authors": [
+        "Julie L. McDonald",
+        "Jiacheng Lin",
+        "Yunlong Zhao",
+        "Brian L. Hie",
+        "Rosemary Birch",
+        "Mary Gehring",
+        "Bryan D. Bryson",
+        "Spencer M. Whitney",
+        "Matthew D. Shoulders",
+        "Robert H. Wilson"
+      ],
+      "venue": "Science Advances",
+      "doi": "10.1126/sciadv.aeh3246",
+      "url": "https://doi.org/10.1126/sciadv.aeh3246",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
       ]
     },
     {
@@ -2523,6 +3036,88 @@
         "enzyme kinetics",
         "kcatk_\\textcat prediction",
         "laccase"
+      ]
+    },
+    {
+      "id": "zotero-ynxgzfz3",
+      "zoteroKey": "YNXGZFZ3",
+      "itemType": "journalArticle",
+      "title": "PRIZM: Combining Low-N Data and Zero-shot Models to Design Enhanced Protein Variants",
+      "date": "2026-10-06",
+      "year": "2026",
+      "authors": [
+        "David Harding-Larsen",
+        "Brianna M Lax",
+        "Martina Escorial García",
+        "Catarina Mendonça",
+        "Felipe Mejia-Otalvaro",
+        "Ditte Hededam Welner",
+        "Stanislav Mazurenko"
+      ],
+      "venue": "Bioinformatics Advances",
+      "doi": "10.1093/bioadv/vbag299",
+      "url": "https://doi.org/10.1093/bioadv/vbag299",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
+      ]
+    },
+    {
+      "id": "zotero-kbgrkjvn",
+      "zoteroKey": "KBGRKJVN",
+      "itemType": "journalArticle",
+      "title": "Programmable design of functional proteins from natural language",
+      "date": "2026-10-21",
+      "year": "2026",
+      "authors": [
+        "Fengyuan Dai",
+        "Shiyang You",
+        "Yudian Zhu",
+        "Yuan Gao",
+        "Lihao Fu",
+        "Xibin Zhou",
+        "Jin Su",
+        "Chentong Wang",
+        "Yuliang Fan",
+        "Qingsong Tan",
+        "Xiaoxiao Ma",
+        "Xianjun Deng",
+        "Letong Yu",
+        "Hui Qian",
+        "Yan He",
+        "Yitao Ke",
+        "Zhe Zhang",
+        "Chenchen Han",
+        "Xing Chang",
+        "Liangzhen Zheng",
+        "Sheng Wang",
+        "Yuan Ji",
+        "Kexin Hao",
+        "Longxing Cao",
+        "Yajie Wang",
+        "Anping Zeng",
+        "Shunzhi Wang",
+        "Chunjun Zhan",
+        "Jing Zhao",
+        "Tong Si",
+        "Jianming Liu",
+        "Hongyuan Lu",
+        "Fajie Yuan"
+      ],
+      "venue": "Nature",
+      "doi": "10.1038/s41586-026-11205-z",
+      "url": "https://doi.org/10.1038/s41586-026-11205-z",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "LLM",
+        "Protein design",
+        "Bioinformatics"
       ]
     },
     {
@@ -2822,6 +3417,99 @@
       ]
     },
     {
+      "id": "zotero-gs847u2t",
+      "zoteroKey": "GS847U2T",
+      "itemType": "preprint",
+      "title": "Reliable and Efficient Agentic Protein Design with Toolset Harnessing",
+      "date": "2026-10-20",
+      "year": "2026",
+      "authors": [
+        "Jasper Butcher",
+        "Jie Chen",
+        "Andrew Hunt",
+        "Cyrus M. Haas",
+        "Wenzhao Dai",
+        "Shajesh Sharma",
+        "Raktim Mitra",
+        "Saman Salike",
+        "Jeremy Koob",
+        "Aiko Muraishi",
+        "Zhe Li",
+        "Harley Pyles",
+        "Michael D. Tyka",
+        "Magnus S. Bauer",
+        "Rafi I. Brent",
+        "Anant Mittal",
+        "Neil P. King",
+        "David Baker"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.10.19.759896",
+      "url": "https://doi.org/10.64898/2026.10.19.759896",
+      "theme": "agent",
+      "topics": [
+        "agent"
+      ],
+      "tags": [
+        "AGENT"
+      ]
+    },
+    {
+      "id": "zotero-nxkrpxug",
+      "zoteroKey": "NXKRPXUG",
+      "itemType": "preprint",
+      "title": "Retrieval-Augmented Multimodal Learning for Enzyme-Substrate Interaction Prediction Under Low-Homology Shift",
+      "date": "2026-06-22",
+      "year": "2026",
+      "authors": [
+        "Chen Liu",
+        "Bingxin Zhou",
+        "Xinyuan Wang",
+        "Ming Li",
+        "Guisheng Fan",
+        "Liang Hong"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2606.22823",
+      "url": "https://doi.org/10.48550/arXiv.2606.22823",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Computer Science - Machine Learning",
+        "Discovery",
+        "Quantitative Biology - Quantitative Methods"
+      ]
+    },
+    {
+      "id": "zotero-q3kmjx6w",
+      "zoteroKey": "Q3KMJX6W",
+      "itemType": "preprint",
+      "title": "RipplePLM: Structural and Property Decoupling for Protein Mutation Effect Generation",
+      "date": "2026-10-03",
+      "year": "2026",
+      "authors": [
+        "Liuzhenghao Lv",
+        "Yuyang Liu",
+        "Yuyang Gao",
+        "Li Yuan",
+        "Yonghong Tian"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2610.01891",
+      "url": "https://doi.org/10.48550/arXiv.2610.01891",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE",
+        "Quantitative Biology - Biomolecules",
+        "Computer Science - Computational Engineering, Finance, and Science"
+      ]
+    },
+    {
       "id": "zotero-vjh95vki",
       "zoteroKey": "VJH95VKI",
       "itemType": "journalArticle",
@@ -2985,6 +3673,37 @@
       ]
     },
     {
+      "id": "zotero-3pjuxpbl",
+      "zoteroKey": "3PJUXPBL",
+      "itemType": "preprint",
+      "title": "Trion-1: Unifying Language, Protein Sequence, and Structure with Diffusion Language Models",
+      "date": "2026-10-22",
+      "year": "2026",
+      "authors": [
+        "Tianyu Lu",
+        "Kaicheng Yang",
+        "Jiangtao Feng",
+        "Keyue Qiu",
+        "Yawen Ouyang",
+        "Yixin Wu",
+        "Xinbo Zhang",
+        "Lihao Wang",
+        "Wei-Ying Ma",
+        "Hao Zhou"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2610.31215",
+      "url": "https://doi.org/10.48550/arXiv.2610.31215",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "LLM",
+        "Computer Science - Artificial Intelligence"
+      ]
+    },
+    {
       "id": "zotero-bs8d5bdg",
       "zoteroKey": "BS8D5BDG",
       "itemType": "journalArticle",
@@ -3008,6 +3727,36 @@
         "LLM",
         "Computational biology and bioinformatics",
         "Mutation"
+      ]
+    },
+    {
+      "id": "zotero-8usmjl23",
+      "zoteroKey": "8USMJL23",
+      "itemType": "preprint",
+      "title": "Unified modeling of mutation-induced protein stability responses with OmegaTherm",
+      "date": "2026-09-28",
+      "year": "2026",
+      "authors": [
+        "Wenkang Wang",
+        "Yihang Zhou",
+        "Wentao Yu",
+        "Yifan Wu",
+        "Qiurong Yang",
+        "Fanding Xu",
+        "Ruiqing Zheng",
+        "Xiaoqiang Huang",
+        "Min Li",
+        "Yang Zhang"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.09.23.753709",
+      "url": "https://doi.org/10.64898/2026.09.23.753709",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
       ]
     },
     {
@@ -4582,6 +5331,48 @@
       ]
     },
     {
+      "id": "zotero-jm6ppyz7",
+      "zoteroKey": "JM6PPYZ7",
+      "itemType": "journalArticle",
+      "title": "Generalized biomolecular modeling and design with RoseTTAFold All-Atom",
+      "date": "2024-03-07",
+      "year": "2024",
+      "authors": [
+        "Rohith Krishna",
+        "Jue Wang",
+        "Woody Ahern",
+        "Pascal Sturmfels",
+        "Preetham Venkatesh",
+        "Indrek Kalvet",
+        "Gyu Rie Lee",
+        "Felix S. Morey-Burrows",
+        "Ivan Anishchenko",
+        "Ian R. Humphreys",
+        "Ryan McHugh",
+        "Dionne Vafeados",
+        "Xinting Li",
+        "George A. Sutherland",
+        "Andrew Hitchcock",
+        "C. Neil Hunter",
+        "Alex Kang",
+        "Evans Brackenbrough",
+        "Asim K. Bera",
+        "Minkyung Baek",
+        "Frank DiMaio",
+        "David Baker"
+      ],
+      "venue": "Science",
+      "doi": "10.1126/science.adl2528",
+      "url": "https://doi.org/10.1126/science.adl2528",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
+      ]
+    },
+    {
       "id": "zotero-7289t7ax",
       "zoteroKey": "7289T7AX",
       "itemType": "journalArticle",
@@ -4630,6 +5421,31 @@
       "tags": [
         "Protein function predictions",
         "Protein design",
+        "DE"
+      ]
+    },
+    {
+      "id": "zotero-rwnlsnzy",
+      "zoteroKey": "RWNLSNZY",
+      "itemType": "conferencePaper",
+      "title": "Kermut: Composite kernel regression for protein variant effects",
+      "date": "2024",
+      "year": "2024",
+      "authors": [
+        "Peter Mø rch Groth",
+        "Mads Herbert Kerrn",
+        "Lars Olsen",
+        "Jesper Salomon",
+        "Wouter Boomsma"
+      ],
+      "venue": "Advances in Neural Information Processing Systems",
+      "doi": "10.52202/079017-0929",
+      "url": "https://doi.org/10.52202/079017-0929",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
         "DE"
       ]
     },

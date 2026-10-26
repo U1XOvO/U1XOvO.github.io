@@ -302,8 +302,9 @@ const itemTypeLabels = { journalArticle: "Journal article", preprint: "Preprint"
 literature.records.forEach((record) => {
   const image = literatureImages.images[record.zoteroKey];
   if (!image) throw new Error(`Missing reviewed literature image: ${record.zoteroKey}`);
+  const sourceLabel = image.sourceType === "user-provided-image" ? "User-provided image" : `Source PDF page ${image.page}`;
   const figure = `<figure class="reading-figure">
-    <button class="reading-image-button" type="button" data-reading-image aria-haspopup="dialog" aria-controls="literature-viewer" aria-label="Enlarge ${escapeHtml(image.figureLabel)}: ${escapeHtml(record.title)}" data-figure-label="${escapeHtml(image.figureLabel)}" data-source-page="${image.page}">
+    <button class="reading-image-button" type="button" data-reading-image aria-haspopup="dialog" aria-controls="literature-viewer" aria-label="Enlarge ${escapeHtml(image.figureLabel)}: ${escapeHtml(record.title)}" data-figure-label="${escapeHtml(image.figureLabel)}" data-source-page="${image.page ?? ""}" data-source-label="${escapeHtml(sourceLabel)}">
     <img src="${escapeHtml(image.image)}" alt="${escapeHtml(image.imageAlt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
     <span class="reading-image-hint" aria-hidden="true">⤢ <span>Enlarge</span></span>
     </button>

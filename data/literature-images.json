@@ -3,8 +3,8 @@
     "graphical-abstract",
     "figure-1"
   ],
-  "sourceScope": "Original article PDFs attached to the Zotero AI+Protein collection; graphical abstract preferred, otherwise Figure 1.",
-  "coordinateSystem": "PDF points; crop [left, top, right, bottom] measured from the top-left of the source page.",
+  "sourceScope": "Original article PDFs attached to the Zotero AI+Protein collection; graphical abstract preferred, otherwise Figure 1. Explicit user-provided replacement images retain their own source type and provenance.",
+  "coordinateSystem": "PDF points; crop [left, top, right, bottom] measured from the top-left of the source page. User-provided images declare their pixel coordinate system per entry.",
   "images": {
     "DCQT7ZG2": {
       "image": "/images/literature/dcqt7zg2.webp",
@@ -4355,6 +4355,571 @@
       "graphicalAbstractCheck": "No graphical-abstract text marker found in the 21-page attached article PDF; visually reviewed pages 1, 2, 4, 21. Publisher website not checked.",
       "width": 1100,
       "height": 453
+    },
+    "YK3CX5SL": {
+      "image": "/images/literature/yk3cx5sl.webp",
+      "imageAlt": "Graphical abstract from AdventML: Advanced Enzyme Temperature Prediction with Transformer-Based Embeddings and Resampling Strategies: AdventML enzyme-temperature prediction using protein embeddings, CatBoost, and tail-focused resampling.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1021/acs.jcim.6c02109",
+      "attachmentKey": "LQFJN7M6",
+      "sourceSha256": "6ec68d044ac988d4b5a82eb9011af1c3bbdad8994782df7a404a8c61c0752150",
+      "page": 1,
+      "pageSize": [
+        607.41,
+        800.9
+      ],
+      "crop": [
+        312.21,
+        235.46,
+        556.99,
+        358
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "Visually verified the graphical abstract on page 1 of the 19-page attached article PDF; also inspected pages 1-2. Publisher website not checked.",
+      "width": 734,
+      "height": 367
+    },
+    "AM66RUQL": {
+      "image": "/images/literature/am66ruql.webp",
+      "imageAlt": "Figure 1 from Agent-guided epitope excision enables economical de novo binder design: Epitope-excision workflow, target structure, and compute-cost comparisons.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "",
+      "attachmentKey": "TVHRJ4DK",
+      "sourceSha256": "a092472589a0802f0cf198cf781e3a8352c1b6102738501401b2e5b1479f8dbf",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        77.39,
+        258.46,
+        515.51,
+        601.95
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 17-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1099,
+      "height": 862
+    },
+    "CMZSMCK5": {
+      "image": "/images/literature/cmzsmck5.webp",
+      "imageAlt": "Figure 1 from Atomic functional site scaffolding in biopolymers with RFdiffusion3: All-atom RFdiffusion3 trajectories, conditioning inputs, and biomolecular design examples.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1126/science.aeh2982",
+      "attachmentKey": "LFJQS76Q",
+      "sourceSha256": "4ca47a363da5491740bf98d036d52468a8858472b49b27f24908b23a607c6b10",
+      "page": 12,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        75.89,
+        71.28,
+        544.68,
+        616.97
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 18-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1100,
+      "height": 1280
+    },
+    "ZF6MVK76": {
+      "image": "/images/literature/zf6mvk76.webp",
+      "imageAlt": "Figure 1 from Biomolecular design through latent reasoning with RFD4-Proteina: RFD4-Proteina latent biomolecular representations, reasoning architecture, and sampling results.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "",
+      "attachmentKey": "9WVUIG5R",
+      "sourceSha256": "33f4efb4833763a76b84b6989b1e56c01cec0dd697ea83d056387feb821b8bcd",
+      "page": 5,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        38.1,
+        37.89,
+        535.75,
+        787.17
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 116-page attached article PDF; visually reviewed pages 1-2 and Figure 1 with its caption on page 6. Publisher website not checked.",
+      "captionPage": 6,
+      "width": 929,
+      "height": 1400
+    },
+    "8NFMFMGA": {
+      "image": "/images/literature/8nfmfmga.webp",
+      "imageAlt": "Figure 1 from BoltzGen: Toward Universal Binder Design: BoltzGen design pipeline, constraints, and protein, peptide, and small-molecule binding examples.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1101/2025.11.20.689494",
+      "attachmentKey": "U6F98C9T",
+      "sourceSha256": "f5010b75cff811d7505b8e51445a73428c736dc55ce515913fcb89645271b3e4",
+      "page": 3,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        80.78,
+        36.43,
+        529.99,
+        670.82
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 78-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 992,
+      "height": 1400
+    },
+    "YAZ82AA9": {
+      "image": "/images/literature/yaz82aa9.webp",
+      "imageAlt": "Figure 1 from Bridging the Evidence-to-Execution Gap:A Reflective Agent for Multi-Objective Peptide Design: EASER composable property controls, frozen-generator sampling, and agent-guided search.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2610.06190",
+      "attachmentKey": "K5LK7BWG",
+      "sourceSha256": "7cf0c48989c4b295c4c8b05af456f8fe277f85baf8605e3c7f0cb875e5064290",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        76.2,
+        75.77,
+        519.08,
+        322.44
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 24-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1099,
+      "height": 612
+    },
+    "R559MIIT": {
+      "image": "/images/literature/r559miit.webp",
+      "imageAlt": "Figure 1 from CatRange enables robust prediction of enzyme variant kinetic regimes: CatLog-27k dataset construction, EC class distributions, and kinetic landscape.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1093/pnasnexus/pgag309",
+      "attachmentKey": "NRB5SJX5",
+      "sourceSha256": "91aa960034ad2221ae253f6c7fb00ebccabf6b97bc2de9cc127e6a1647ecf3a2",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        782.36
+      ],
+      "crop": [
+        46.43,
+        53.98,
+        553.61,
+        341.89
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 14-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1100,
+      "height": 623
+    },
+    "JKGAS6T2": {
+      "image": "/images/literature/jkgas6t2.webp",
+      "imageAlt": "Figure 1 from Designing Protein Structures from Natural Language: Prompteina text-to-structure generation, agentic binder design, and evaluation.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2610.13917",
+      "attachmentKey": "74PA7DDZ",
+      "sourceSha256": "77b4d30faba0a0f9069d00efb8c430f8ba8ddd23abb8ea5faa44d9f90ec80b7e",
+      "page": 1,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        105.88,
+        460.94,
+        506.12,
+        639.94
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 53-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1100,
+      "height": 492
+    },
+    "QLMQ5RCX": {
+      "image": "/images/literature/qlmq5rcx.webp",
+      "imageAlt": "Figure 1 from Elucidating the Space of Enzymatic Reaction: A Unified Benchmark and Pretrained Model: VenusRX-Bench enzymatic reaction data and VenusRX pretraining framework.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2610.11694",
+      "attachmentKey": "YZ9V43DM",
+      "sourceSha256": "835468715b3d25ac29d80531fdddb16366d28d8424e048f89335816f66690dcc",
+      "page": 3,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        107.1,
+        80.78,
+        504.9,
+        375.41
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 27-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1099,
+      "height": 815
+    },
+    "JJ9GNXE3": {
+      "image": "/images/literature/jj9gnxe3.webp",
+      "imageAlt": "Figure 1 from Explore or Confirm? LLM Agents Misallocate Measurements Under Noise: Comparison of model re-testing allocation and final candidate value.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2610.25111",
+      "attachmentKey": "VGKJXGGZ",
+      "sourceSha256": "729786dcacd71f471e654e1f60998957a137fb2336da0c35b8fc3e896ca1b122",
+      "page": 3,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        70.38,
+        287.5,
+        542.84,
+        491.04
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 38-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1099,
+      "height": 473
+    },
+    "NH8PUG9T": {
+      "image": "/images/literature/nh8pug9t.webp",
+      "imageAlt": "Figure 1 from Inherent limitations of zero-shot mutation prediction in protein engineering: Conceptual comparison of zero-shot prediction assumptions and protein-fitness trade-offs.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.06.04.730121",
+      "attachmentKey": "GM3SZ9B5",
+      "sourceSha256": "f6791917fc730e0622baf9343ed84728341ba1a608e6846f4a224402684fc575",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        49.41,
+        45.46,
+        545.27,
+        189.43
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 34-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1100,
+      "height": 319
+    },
+    "EMJR5FZW": {
+      "image": "/images/literature/emjr5fzw.webp",
+      "imageAlt": "Figure 1 from Linear Fitness Subspace in Protein Language Models Enables Sample-Efficient Directed Evolution: Subspace-Guided Evolutionary Search initialization and iterative search loop.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2610.07607",
+      "attachmentKey": "VNKNC8MG",
+      "sourceSha256": "be886fc9b2ebbf9e77f309701cfa20e8f89cbcae3907eac74bce7761f3aadb0f",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        71.43,
+        67.35,
+        525.03,
+        281.19
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 22-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1099,
+      "height": 518
+    },
+    "VTEM498F": {
+      "image": "/images/literature/vtem498f.webp",
+      "imageAlt": "Figure 1 from Machine learning–assisted directed evolution of plant Rubisco: ESM-IF1 inputs, Rubisco structures, mutation recommendations, and conservation analysis.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1126/sciadv.aeh3246",
+      "attachmentKey": "K4EL5FGQ",
+      "sourceSha256": "944244d7735f0f47478c11a4490e865d66e7e6492c594a385d6ae1aae4991b5e",
+      "page": 3,
+      "pageSize": [
+        594,
+        756
+      ],
+      "crop": [
+        95.04,
+        56.7,
+        498.96,
+        612.36
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 15-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1019,
+      "height": 1400
+    },
+    "YNXGZFZ3": {
+      "image": "/images/literature/ynxgzfz3.webp",
+      "imageAlt": "Graphical abstract from PRIZM: Combining Low-N Data and Zero-shot Models to Design Enhanced Protein Variants: PRIZM model selection and variant ranking workflow.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1093/bioadv/vbag299",
+      "attachmentKey": "9E7JXM53",
+      "sourceSha256": "49e18feac28a9bf37700beec042166d428b750863fb64960b91c4f47fa1c4c1a",
+      "page": 15,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        116.89,
+        95.04,
+        524.48,
+        247.1
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "Visually verified the graphical abstract on page 15 of the 15-page attached article PDF; also inspected pages 1-2. Publisher website not checked.",
+      "width": 1099,
+      "height": 410
+    },
+    "KBGRKJVN": {
+      "image": "/images/literature/kbgrkjvn.webp",
+      "imageAlt": "Figure 1 from Programmable design of functional proteins from natural language: Pinal text-to-protein foundation-model architecture and sequence-structure representations.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41586-026-11205-z",
+      "attachmentKey": "P287Q59S",
+      "sourceSha256": "b4a2b16c55a98a82c1191c97b0cf0e548ff4b1d1c9d77dab194145838dbcdf62",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        50,
+        45.87,
+        551.23,
+        638.23
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 30-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1100,
+      "height": 1300
+    },
+    "GS847U2T": {
+      "image": "/images/literature/gs847u2t.webp",
+      "imageAlt": "Figure 1 from Reliable and Efficient Agentic Protein Design with Toolset Harnessing: Chaperone block interfaces, registry, agent workflow, and protein-design evaluations.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.10.19.759896",
+      "attachmentKey": "SKAYUQJP",
+      "sourceSha256": "e38f9ce352efd6978abc2664ea279a1de49b0518cc02f08c69d84557f82cf6c4",
+      "page": 11,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        36.72,
+        167.11,
+        575.28,
+        654.98
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 21-page attached article PDF; visually reviewed pages 1-2 and Figure 1 with its caption on page 12. Publisher website not checked.",
+      "captionPage": 12,
+      "width": 1099,
+      "height": 996
+    },
+    "NXKRPXUG": {
+      "image": "/images/literature/nxkrpxug.webp",
+      "imageAlt": "Figure 1 from Retrieval-Augmented Multimodal Learning for Enzyme-Substrate Interaction Prediction Under Low-Homology Shift: Substrate binding, enzyme-substrate complex formation, and product release.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2606.22823",
+      "attachmentKey": "IRHSK63L",
+      "sourceSha256": "966f0e0c1826ef820610ebd25feee8f58fc408842db2e33bd9445ab296fcbae6",
+      "page": 1,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        310.9,
+        205.92,
+        564.88,
+        285.12
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 13-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 761,
+      "height": 237
+    },
+    "Q3KMJX6W": {
+      "image": "/images/literature/q3kmjx6w.webp",
+      "imageAlt": "Figure 1 from RipplePLM: Structural and Property Decoupling for Protein Mutation Effect Generation: Comparison of mutation-effect representations and RipplePLM structural/property decoupling.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2610.01891",
+      "attachmentKey": "KCNYAULG",
+      "sourceSha256": "7bedaaa4ed37c5c56b712b97a7b00389563a7fc2f1041e708235b1871291dc7d",
+      "page": 2,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        105.26,
+        134.64,
+        492.66,
+        308.88
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 20-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1100,
+      "height": 494
+    },
+    "3PJUXPBL": {
+      "image": "/images/literature/3pjuxpbl.webp",
+      "imageAlt": "Figure 1 from Trion-1: Unifying Language, Protein Sequence, and Structure with Diffusion Language Models: Trion-1 radar chart comparing performance across protein and language tasks.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2610.31215",
+      "attachmentKey": "7249ATSA",
+      "sourceSha256": "c0ac618865c4e0950a2bade1d998a35f4667e4933f16b0332fc065188b044a99",
+      "page": 1,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        110.16,
+        463.32,
+        444.92,
+        693
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 21-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1003,
+      "height": 689
+    },
+    "8USMJL23": {
+      "image": "/images/literature/8usmjl23.webp",
+      "imageAlt": "Figure 1 from Unified modeling of mutation-induced protein stability responses with OmegaTherm: OmegaTherm sequence encoders, mutation-pair construction, contact encoding, and training stages.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.09.23.753709",
+      "attachmentKey": "XFP2QAL9",
+      "sourceSha256": "ae0e6a19485dc5c765e5e9e512ed6175a6e2455c055ce36598cdfa0973ee2050",
+      "page": 18,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        94.25,
+        100.58,
+        523.87,
+        514.8
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 22-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1099,
+      "height": 1060
+    },
+    "JM6PPYZ7": {
+      "image": "/images/literature/jm6ppyz7.webp",
+      "imageAlt": "Figure 1 from Generalized biomolecular modeling and design with RoseTTAFold All-Atom: RoseTTAFold All-Atom input molecular classes and model architecture.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1126/science.adl2528",
+      "attachmentKey": "2D8TLHJ2",
+      "sourceSha256": "0e335b785934a8cdb8900d9047ec245ec47a232f31d336a6494bb684874b8055",
+      "page": 3,
+      "pageSize": [
+        593.97,
+        756
+      ],
+      "crop": [
+        92.07,
+        49.14,
+        504.88,
+        462.67
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 12-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1099,
+      "height": 1102
+    },
+    "RWNLSNZY": {
+      "image": "/images/literature/rwnlsnzy.webp",
+      "imageAlt": "Figure 1 from Kermut: Composite kernel regression for protein variant effects: Kermut structure-kernel construction and example variant covariances.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.52202/079017-0929",
+      "attachmentKey": "W7D7JB8T",
+      "sourceSha256": "548d7473ea6bf59360dc99d17911219b5f12bc5f7220191c58dd74674321467e",
+      "page": 3,
+      "pageSize": [
+        612,
+        792
+      ],
+      "crop": [
+        104.04,
+        64.94,
+        507.96,
+        198
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found across the 52-page attached article PDF; visually reviewed pages 1-2 and Figure 1. Publisher website not checked.",
+      "width": 1099,
+      "height": 362
+    },
+    "IQKZEG8A": {
+      "image": "/images/literature/iqkzeg8a.webp",
+      "imageAlt": "Figure 1 from A Two-Stage ESM-Based Machine Learning Pipeline for Robust Hierarchically Evaluated Enzyme Function Prediction: ESM-ECForest workflow from UniProt protein sequences through ESM2 embeddings, enzyme classification, multi-label EC prediction, and genome-scale models.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.34133/csbj.0246",
+      "sourceType": "user-provided-image",
+      "sourceImage": "/images/literature/sources/iqkzeg8a.png",
+      "sourceImageSize": [
+        1193,
+        610
+      ],
+      "sourceSha256": "a1f86661ef884120a27afc019b12c60162085341c5afd7614f250384a22c233e",
+      "sourceNote": "User supplied and explicitly approved this Figure 1 image on 2026-10-26. The crop preserves the complete workflow and labels while excluding the caption. The supplied image's original PDF version and page are not verified.",
+      "attachmentKey": null,
+      "page": null,
+      "pageSize": null,
+      "coordinateSystem": "Source image pixels; crop [left, top, right, bottom] from the top-left.",
+      "crop": [
+        8,
+        24,
+        1184,
+        311
+      ],
+      "reviewedOn": "2026-10-26",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 36-page Zotero article PDF; visually inspected pages 1-2 and the Figure 1 placeholder on page 5. Publisher website not verified. User explicitly selected this supplied Figure 1 as the replacement.",
+      "unusablePdfAttachment": {
+        "attachmentKey": "JHHE8UBU",
+        "sourceSha256": "50a807097f65e9f5a9ad420f9b6e88366915bd827502a7c50f480a3aeff35c24",
+        "page": 5,
+        "reason": "Figure 1 is a 32 by 32 pixel missing-image placeholder in this PDF. It is not the exported image source."
+      },
+      "width": 1176,
+      "height": 287
     }
   }
 }

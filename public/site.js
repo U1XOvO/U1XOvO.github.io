@@ -420,7 +420,7 @@ if (imageViewer) {
     const source = button.querySelector("img");
     title.textContent = card.querySelector("h3").textContent;
     title.title = title.textContent;
-    meta.textContent = `${button.dataset.figureLabel} · Source PDF page ${button.dataset.sourcePage}`;
+    meta.textContent = `${button.dataset.figureLabel} · ${button.dataset.sourceLabel || `Source PDF page ${button.dataset.sourcePage}`}`;
     counter.textContent = `${index + 1} / ${entries.length}`;
     previous.disabled = index === 0;
     next.disabled = index === entries.length - 1;
@@ -601,7 +601,7 @@ if (hoverPreview && readingList) {
     hoverPreview.style.width = `${previewWidth}px`;
     previewImage.style.height = `${height}px`;
     previewImage.alt = source.alt;
-    previewLabel.textContent = `${button.dataset.figureLabel} · Page ${button.dataset.sourcePage}`;
+    previewLabel.textContent = `${button.dataset.figureLabel} · ${button.dataset.sourcePage ? `Page ${button.dataset.sourcePage}` : button.dataset.sourceLabel}`;
     previewImage.src = source.currentSrc || source.src;
     const decoded = typeof previewImage.decode === "function" ? previewImage.decode() : Promise.resolve();
     decoded.then(() => {

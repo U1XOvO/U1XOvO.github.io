@@ -4,6 +4,7 @@ import { access, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { jpegDimensions, isSteamLandscapeHeader } from "./image-utils.mjs";
+import { deduplicateLiteratureItems } from "./literature-dedup.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -99,8 +100,27 @@ assert.ok(Array.isArray(literature.source.excludedReviewKeys), "excludedReviewKe
 assert.equal(new Set(literature.source.excludedReviewKeys).size, literature.source.excludedReviewKeys.length, "excluded review keys must be unique");
 assert.equal(literature.source.excludedReviewKeys.length, literature.source.excludedReviewCount, "excluded review count must match excludedReviewKeys");
 assert.equal(literature.source.includedItems, literature.records.length, "included item count must match literature records");
-assert.equal(literature.source.totalItems, literature.source.includedItems + literature.source.excludedReviewCount, "total Zotero items must equal included records plus excluded reviews");
+const duplicateRecords = literature.source.duplicateRecords ?? [];
+const duplicateKeys = new Set(literature.source.excludedDuplicateKeys ?? []);
+assert.equal(duplicateRecords.length, literature.source.excludedDuplicateCount ?? 0, "duplicate exclusions must match their audit records");
+assert.equal(duplicateKeys.size, duplicateRecords.length, "duplicate exclusions must have unique keys");
+for (const duplicate of duplicateRecords) {
+  const kept = literature.records.find(({ zoteroKey }) => zoteroKey === duplicate.keptKey);
+  assert.ok(kept && duplicateKeys.has(duplicate.excludedKey), "duplicate audit must identify the retained and excluded keys");
+  assert.equal(kept.doi.toLowerCase(), duplicate.doi, "duplicate audit DOI must match its retained record");
+  assert.equal(kept.title.normalize("NFKC"), duplicate.title, "duplicate audit title must match its retained record");
+  assert.ok(!literature.records.some(({ zoteroKey }) => zoteroKey === duplicate.excludedKey), "excluded duplicate must not be rendered");
+  assert.ok(!literature.source.excludedReviewKeys.includes(duplicate.excludedKey), "review and duplicate exclusions must not overlap");
+}
+assert.equal(literature.source.totalItems, literature.source.includedItems + literature.source.excludedReviewCount + duplicateRecords.length, "total Zotero items must equal included records plus review and duplicate exclusions");
 assert.match(literature.source.exclusionRule, /Review/, "literature exclusion rule must name the Review tag");
+
+const duplicateFixture = (key, dateAdded, tag = "Denovo", DOI = "10.1234/example") => ({ data: { key, dateAdded, tags: [{ tag }], DOI, title: "Example paper" } });
+const olderFixture = duplicateFixture("AAAAAAAA", "2026-10-01T00:00:00Z");
+const newerFixture = duplicateFixture("BBBBBBBB", "2026-10-25T00:00:00Z", "Denovo", "https://doi.org/10.1234/EXAMPLE");
+assert.deepEqual(deduplicateLiteratureItems([newerFixture, olderFixture]).includedItems, [olderFixture], "duplicate resolution must retain the earlier key regardless of response order or DOI formatting");
+assert.throws(() => deduplicateLiteratureItems([olderFixture, duplicateFixture("CCCCCCCC", "2026-10-25T00:00:00Z", "AGENT")]), /Conflicting duplicate DOI/, "duplicates with changed topic tags must require review");
+assert.equal(deduplicateLiteratureItems([{ data: { key: "AAAAAAAA", title: "Example paper" } }, { data: { key: "BBBBBBBB", title: "Example paper" } }]).includedItems.length, 2, "missing DOIs must not be treated as a shared identifier");
 
 const topicIds = new Set(literature.topics.map((topic) => topic.id));
 assert.equal(topicIds.size, literature.topics.length, "literature topic ids must be unique");
@@ -145,15 +165,30 @@ for (const record of literature.records) {
   assert.ok(image.imageAlt?.includes(record.title), `${record.zoteroKey} image must identify its paper`);
   assert.ok(["graphical-abstract", "figure-1"].includes(image.kind), `${record.zoteroKey} needs an allowed source figure`);
   assert.equal(image.figureLabel, image.kind === "graphical-abstract" ? "Graphical abstract" : "Figure 1", `${record.zoteroKey} figure label must match its selection`);
-  assert.match(image.attachmentKey, /^[A-Z0-9]{8}$/, `${record.zoteroKey} needs its source attachment key`);
-  assert.match(image.sourceSha256, /^[a-f0-9]{64}$/, `${record.zoteroKey} needs its source PDF hash`);
+  const sourceType = image.sourceType ?? "zotero-pdf";
+  assert.ok(["zotero-pdf", "user-provided-image"].includes(sourceType), `${record.zoteroKey} needs a supported image source`);
+  assert.match(image.sourceSha256, /^[a-f0-9]{64}$/, `${record.zoteroKey} needs its source hash`);
+  if (sourceType === "user-provided-image") {
+    assert.equal(image.attachmentKey, null, `${record.zoteroKey} must not invent a Zotero attachment for a supplied image`);
+    assert.equal(image.page, null, `${record.zoteroKey} must not invent a PDF page for a supplied image`);
+    assert.equal(image.pageSize, null, `${record.zoteroKey} must not use PDF dimensions for a supplied image`);
+    assert.equal(image.coordinateSystem, "Source image pixels; crop [left, top, right, bottom] from the top-left.");
+    assert.equal(image.sourceImage, `/images/literature/sources/${record.zoteroKey.toLowerCase()}.png`);
+    const sourceBytes = await readFile(path.join(root, "public", image.sourceImage.slice(1)));
+    assert.equal(sourceBytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${record.zoteroKey} supplied source must be PNG`);
+    assert.deepEqual(image.sourceImageSize, [sourceBytes.readUInt32BE(16), sourceBytes.readUInt32BE(20)], `${record.zoteroKey} source dimensions must match its PNG`);
+    assert.equal(createHash("sha256").update(sourceBytes).digest("hex"), image.sourceSha256, `${record.zoteroKey} supplied source must match its hash`);
+    assert.ok(image.sourceNote, `${record.zoteroKey} needs a supplied-image provenance note`);
+  } else {
+    assert.match(image.attachmentKey, /^[A-Z0-9]{8}$/, `${record.zoteroKey} needs its source attachment key`);
+    assert.ok(Number.isInteger(image.page) && image.page > 0, `${record.zoteroKey} needs a 1-based source page`);
+  }
   assert.equal(image.sourceUrl, record.url, `${record.zoteroKey} image source must match the paper`);
-  assert.ok(Number.isInteger(image.page) && image.page > 0, `${record.zoteroKey} needs a 1-based source page`);
   assert.ok(image.reviewedOn && image.graphicalAbstractCheck, `${record.zoteroKey} needs a recorded source review`);
   assert.ok(image.width > 0 && image.height > 0, `${record.zoteroKey} needs image dimensions`);
   const [left, top, right, bottom] = image.crop;
-  const [pageWidth, pageHeight] = image.pageSize;
-  assert.ok(left >= 0 && top >= 0 && right > left && bottom > top && right <= pageWidth && bottom <= pageHeight, `${record.zoteroKey} crop must stay within the PDF page`);
+  const [sourceWidth, sourceHeight] = sourceType === "user-provided-image" ? image.sourceImageSize : image.pageSize;
+  assert.ok(left >= 0 && top >= 0 && right > left && bottom > top && right <= sourceWidth && bottom <= sourceHeight, `${record.zoteroKey} crop must stay within its source`);
   const bytes = await readFile(path.join(root, "public", image.image.slice(1)));
   assert.equal(bytes.toString("ascii", 0, 4), "RIFF", `${record.zoteroKey} image must be WebP`);
   assert.equal(bytes.toString("ascii", 8, 12), "WEBP", `${record.zoteroKey} image must be WebP`);
@@ -521,7 +556,8 @@ for (const [, key, card] of readingCards) {
   assert.ok(card.includes(`src="${source.image}"`), `${key} must render its own reviewed image`);
   assert.ok(card.includes(`alt="${escapeHtml(source.imageAlt)}"`), `${key} must preserve image alternative text`);
   assert.ok(card.includes(`width="${source.width}" height="${source.height}" loading="lazy"`), `${key} must reserve image dimensions and lazy load`);
-  assert.ok(card.includes(`data-figure-label="${source.figureLabel}" data-source-page="${source.page}"`), `${key} must retain figure provenance for the viewer`);
+  const sourceLabel = source.sourceType === "user-provided-image" ? "User-provided image" : `Source PDF page ${source.page}`;
+  assert.ok(card.includes(`data-figure-label="${source.figureLabel}" data-source-page="${source.page ?? ""}" data-source-label="${sourceLabel}"`), `${key} must retain figure provenance for the viewer`);
   assert.ok(card.includes(`<figcaption>${escapeHtml(source.figureLabel)}</figcaption>`), `${key} must visibly identify its source figure`);
   assert.ok(card.includes('class="reading-card-content"'), `${key} must group its paper metadata`);
   const record = literature.records.find(({ zoteroKey }) => zoteroKey === key);
