@@ -558,6 +558,61 @@ let enhancementsActive = true;
 window.addEventListener("pagehide", () => { enhancementsActive = false; });
 window.addEventListener("pageshow", () => { enhancementsActive = true; });
 
+// One shared viewport layer replaces the former footer-only glow. Pointer frames
+// update only a composited transform; scrolling and layout remain untouched.
+const pointerGlow = document.querySelector("[data-pointer-glow]");
+if (pointerGlow) {
+  const orb = pointerGlow.querySelector("[data-pointer-glow-orb]");
+  const position = { x: innerWidth / 2, y: innerHeight / 2 };
+  let frame = 0, target = null, active = false, lastFrameTime = 0;
+  const canFollow = () => enhancementsActive && !document.hidden && fineHover.matches && !reduceMotion.matches;
+  const paintGlow = (timestamp) => {
+    frame = 0;
+    if (!target || !canFollow()) { lastFrameTime = 0; return; }
+    const elapsed = lastFrameTime ? Math.min(64, timestamp - lastFrameTime) : 1000 / 60;
+    lastFrameTime = timestamp;
+    const blend = 1 - Math.exp(-elapsed / 65);
+    position.x += (target.x - position.x) * blend;
+    position.y += (target.y - position.y) * blend;
+    const unsettled = Math.abs(target.x - position.x) > .05 || Math.abs(target.y - position.y) > .05;
+    if (!unsettled) { position.x = target.x; position.y = target.y; }
+    orb.style.transform = `translate3d(${position.x.toFixed(2)}px,${position.y.toFixed(2)}px,0) translate(-50%,-50%)`;
+    if (unsettled) queueGlow();
+    else lastFrameTime = 0;
+  };
+  const queueGlow = () => {
+    if (!frame && target && canFollow()) frame = requestAnimationFrame(paintGlow);
+  };
+  const hideGlow = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    target = null;
+    active = false;
+    lastFrameTime = 0;
+    delete pointerGlow.dataset.active;
+  };
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch" || !canFollow()) return;
+    target = { x: event.clientX, y: event.clientY };
+    if (!active) {
+      position.x = target.x;
+      position.y = target.y;
+      active = true;
+      pointerGlow.dataset.active = "true";
+    }
+    queueGlow();
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", hideGlow);
+  document.addEventListener("pointercancel", hideGlow, { passive: true });
+  window.addEventListener("blur", hideGlow);
+  window.addEventListener("resize", hideGlow, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hideGlow(); });
+  fineHover.addEventListener("change", hideGlow);
+  reduceMotion.addEventListener("change", hideGlow);
+  window.addEventListener("pagehide", hideGlow);
+  window.addEventListener("pageshow", hideGlow);
+}
+
 const hoverPreview = document.querySelector("[data-reading-preview]");
 const readingList = document.querySelector("#reading-list");
 if (hoverPreview && readingList) {
@@ -675,11 +730,11 @@ if (revealItems.length && "IntersectionObserver" in window) {
   initializeReveals();
 }
 
-const footer = document.querySelector("[data-footer-glow]");
+const footer = document.querySelector("[data-site-footer]");
 if (footer) {
   const clock = footer.querySelector("[data-local-clock]");
   const japanese = document.documentElement.lang === "ja";
-  let clockTimer = 0, glowFrame = 0, glowPoint = null, bounds = null;
+  let clockTimer = 0;
   const updateClock = () => {
     clearTimeout(clockTimer);
     if (!clock || !enhancementsActive || document.hidden) return;
@@ -691,35 +746,8 @@ if (footer) {
     clock.title = japanese ? "上海 · UTC+08:00" : "Shanghai · UTC+08:00";
     clockTimer = setTimeout(updateClock, 60000 - now.getSeconds() * 1000 - now.getMilliseconds());
   };
-  const clearGlow = () => {
-    cancelAnimationFrame(glowFrame);
-    glowFrame = 0;
-    glowPoint = null;
-    bounds = null;
-    delete footer.dataset.glowActive;
-  };
-  footer.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "touch" && fineHover.matches && !reduceMotion.matches) bounds = footer.getBoundingClientRect();
-  });
-  footer.addEventListener("pointermove", (event) => {
-    if (!bounds || !fineHover.matches || reduceMotion.matches || !enhancementsActive || event.pointerType === "touch") return;
-    glowPoint = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-    if (!glowFrame) glowFrame = requestAnimationFrame(() => {
-      glowFrame = 0;
-      if (!glowPoint) return;
-      footer.style.setProperty("--glow-x", `${glowPoint.x}px`);
-      footer.style.setProperty("--glow-y", `${glowPoint.y}px`);
-      footer.dataset.glowActive = "true";
-    });
-  }, { passive: true });
-  footer.addEventListener("pointerleave", clearGlow);
-  footer.addEventListener("pointercancel", clearGlow);
-  fineHover.addEventListener("change", clearGlow);
-  reduceMotion.addEventListener("change", clearGlow);
-  window.addEventListener("scroll", clearGlow, { passive: true });
-  window.addEventListener("resize", clearGlow, { passive: true });
-  document.addEventListener("visibilitychange", () => { clearGlow(); updateClock(); });
-  window.addEventListener("pagehide", () => { clearGlow(); clearTimeout(clockTimer); });
+  document.addEventListener("visibilitychange", updateClock);
+  window.addEventListener("pagehide", () => { clearTimeout(clockTimer); });
   window.addEventListener("pageshow", updateClock);
   updateClock();
 }

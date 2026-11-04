@@ -262,15 +262,15 @@
     "profile": {
       "source": "User-provided Steam Community profile screenshot",
       "sourceUrl": "https://steamcommunity.com/id/U1X0217/",
-      "checkedOn": "2026-10-11",
+      "checkedOn": "2026-11-04",
       "handle": "U1X0217",
-      "screenshot": "/images/steam-profile-2026-10-11.png",
-      "screenshotAlt": "Steam Community profile header with an anime avatar, profile name, level badge, and illustrated background",
-      "screenshotWidth": 2558,
-      "screenshotHeight": 1108,
-      "sourceSha256": "0a86d8d3191edb124070f4d0df0c4c58a8069cdc454eac7b85f7ff258360277f",
-      "crop": { "x": 660, "y": 24, "width": 1220, "height": 256 },
-      "mobileCrop": { "x": 660, "y": 24, "width": 810, "height": 256 }
+      "screenshot": "/images/steam-profile-2026-11-04.jpg",
+      "screenshotAlt": "Steam Community profile with an anime avatar, level badge, profile statistics, and illustrated background",
+      "screenshotWidth": 1920,
+      "screenshotHeight": 821,
+      "sourceSha256": "e329e0bab282992de365d1ce37447ba606736c4fa8063426eca96fa0df1f2de7",
+      "crop": { "x": 249, "y": 11, "width": 1422, "height": 800 },
+      "mobileCrop": { "x": 498, "y": 11, "width": 924, "height": 800 }
     },
     "totalGames": 181,
     "games": [

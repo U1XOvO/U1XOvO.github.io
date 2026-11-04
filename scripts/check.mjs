@@ -252,16 +252,20 @@ for (const field of ["source", "sourceUrl", "checkedOn", "handle", "screenshot",
 assert.equal(acgn.steam.profile.sourceUrl, "https://steamcommunity.com/id/U1X0217/", "Steam profile URL must match the provided public profile");
 assert.match(acgn.steam.profile.checkedOn, /^\d{4}-\d{2}-\d{2}$/, "Steam profile checkedOn must be an ISO date");
 assert.equal(acgn.steam.profile.handle, "U1X0217", "Steam profile handle must match the public profile URL");
-assert.match(acgn.steam.profile.screenshot, /^\/images\/steam-profile-[\w-]+\.png$/, "Steam profile screenshot must use a local PNG path");
+assert.match(acgn.steam.profile.screenshot, /^\/images\/steam-profile-[\w-]+\.(?:png|jpe?g)$/i, "Steam profile screenshot must use a local PNG or JPEG path");
 assert.match(acgn.steam.profile.screenshotAlt, /\S/, "Steam profile screenshot needs meaningful alternative text");
 for (const field of ["screenshotWidth", "screenshotHeight"]) {
   assert.ok(Number.isInteger(acgn.steam.profile[field]) && acgn.steam.profile[field] > 0, `Steam profile ${field} must be a positive integer`);
 }
 const steamProfileBytes = await readFile(path.join(root, "public", acgn.steam.profile.screenshot.slice(1)));
 assert.equal(createHash("sha256").update(steamProfileBytes).digest("hex"), acgn.steam.profile.sourceSha256, "Steam profile screenshot must match its source hash");
-assert.equal(steamProfileBytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Steam profile screenshot must be PNG");
-assert.equal(steamProfileBytes.readUInt32BE(16), acgn.steam.profile.screenshotWidth, "Steam profile screenshot width must match the file");
-assert.equal(steamProfileBytes.readUInt32BE(20), acgn.steam.profile.screenshotHeight, "Steam profile screenshot height must match the file");
+const steamProfileIsPng = acgn.steam.profile.screenshot.toLowerCase().endsWith(".png");
+if (steamProfileIsPng) assert.equal(steamProfileBytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Steam profile PNG screenshot must have a PNG signature");
+const steamProfileDimensions = steamProfileIsPng
+  ? { width: steamProfileBytes.readUInt32BE(16), height: steamProfileBytes.readUInt32BE(20) }
+  : jpegDimensions(steamProfileBytes);
+assert.equal(steamProfileDimensions.width, acgn.steam.profile.screenshotWidth, "Steam profile screenshot width must match the file");
+assert.equal(steamProfileDimensions.height, acgn.steam.profile.screenshotHeight, "Steam profile screenshot height must match the file");
 for (const crop of [acgn.steam.profile.crop, acgn.steam.profile.mobileCrop]) {
   for (const field of ["x", "y", "width", "height"]) assert.ok(Number.isInteger(crop[field]) && crop[field] >= 0, `Steam profile crop ${field} must be a nonnegative integer`);
   assert.ok(crop.width > 0 && crop.height > 0, "Steam profile crop must have positive dimensions");

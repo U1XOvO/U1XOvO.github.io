@@ -105,6 +105,7 @@ function layout({ title, description, pathname, content, pageClass = "", languag
   </head>
   <body${pageClass ? ` class="${escapeHtml(pageClass)}"` : ""} data-ambiance="${({ "page-projects": "pink", "page-library": "blue", "page-paper": "mint", "page-acgn": "lavender", "page-anime": "lavender" })[pageClass] || "mint"}">
     <a class="skip-link" href="#main">${escapeHtml(ui.skipLink)}</a>
+    <div class="site-pointer-glow" data-pointer-glow aria-hidden="true"><span data-pointer-glow-orb></span></div>
     <header class="site-header shell">
       <a class="brand" href="/" aria-label="${escapeHtml(ui.brandLabel)}">
         <span class="brand-mark" aria-hidden="true">U</span>
@@ -116,7 +117,7 @@ function layout({ title, description, pathname, content, pageClass = "", languag
       <nav class="site-nav" id="site-nav" lang="${escapeHtml(navigationLanguage)}" aria-label="${escapeHtml(navigationUi.navigationLabel)}">${nav}</nav>
     </header>
     <main id="main">${content}</main>
-    <footer class="site-footer shell" data-footer-glow>
+    <footer class="site-footer shell" data-site-footer>
       <div class="footer-bottom"><p>© ${new Date().getFullYear()} ${escapeHtml(profile.name)}</p>
         <p class="footer-clock"><span>${escapeHtml(ui.localTime)}</span><time data-local-clock>UTC+08:00</time></p>
         <a class="footer-github" href="${escapeHtml(profile.github)}" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
