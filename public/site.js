@@ -563,49 +563,64 @@ window.addEventListener("pageshow", () => { enhancementsActive = true; });
 const pointerGlow = document.querySelector("[data-pointer-glow]");
 if (pointerGlow) {
   const orb = pointerGlow.querySelector("[data-pointer-glow-orb]");
-  const position = { x: innerWidth / 2, y: innerHeight / 2 };
-  let frame = 0, target = null, active = false, lastFrameTime = 0;
+  let viewportWidth = innerWidth, viewportHeight = innerHeight;
+  const position = { x: viewportWidth / 2, y: viewportHeight / 2 };
+  const target = { ...position };
+  let frame = 0, active = false, lastFrameTime = 0;
   const canFollow = () => enhancementsActive && !document.hidden && fineHover.matches && !reduceMotion.matches;
+  const renderGlow = () => {
+    orb.style.transform = `translate3d(${position.x.toFixed(2)}px,${position.y.toFixed(2)}px,0) translate(-50%,-50%)`;
+  };
   const paintGlow = (timestamp) => {
     frame = 0;
-    if (!target || !canFollow()) { lastFrameTime = 0; return; }
+    if (!active || !canFollow()) { hideGlow(); return; }
     const elapsed = lastFrameTime ? Math.min(64, timestamp - lastFrameTime) : 1000 / 60;
     lastFrameTime = timestamp;
-    const blend = 1 - Math.exp(-elapsed / 65);
+    const blend = 1 - Math.exp(-elapsed / 85);
     position.x += (target.x - position.x) * blend;
     position.y += (target.y - position.y) * blend;
-    const unsettled = Math.abs(target.x - position.x) > .05 || Math.abs(target.y - position.y) > .05;
+    const unsettled = Math.hypot(target.x - position.x, target.y - position.y) > .2;
     if (!unsettled) { position.x = target.x; position.y = target.y; }
-    orb.style.transform = `translate3d(${position.x.toFixed(2)}px,${position.y.toFixed(2)}px,0) translate(-50%,-50%)`;
+    renderGlow();
     if (unsettled) queueGlow();
     else lastFrameTime = 0;
   };
   const queueGlow = () => {
-    if (!frame && target && canFollow()) frame = requestAnimationFrame(paintGlow);
+    if (!frame && active && canFollow()) frame = requestAnimationFrame(paintGlow);
   };
   const hideGlow = () => {
     cancelAnimationFrame(frame);
     frame = 0;
-    target = null;
     active = false;
     lastFrameTime = 0;
     delete pointerGlow.dataset.active;
   };
   window.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch" || !canFollow()) return;
-    target = { x: event.clientX, y: event.clientY };
+    const x = Math.max(0, Math.min(viewportWidth, event.clientX));
+    const y = Math.max(0, Math.min(viewportHeight, event.clientY));
+    if (active && x === target.x && y === target.y) return;
+    target.x = x;
+    target.y = y;
     if (!active) {
       position.x = target.x;
       position.y = target.y;
+      // Position before fading in, including re-entry and back/forward restores.
+      renderGlow();
       active = true;
       pointerGlow.dataset.active = "true";
+      return;
     }
     queueGlow();
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", hideGlow);
   document.addEventListener("pointercancel", hideGlow, { passive: true });
   window.addEventListener("blur", hideGlow);
-  window.addEventListener("resize", hideGlow, { passive: true });
+  window.addEventListener("resize", () => {
+    viewportWidth = innerWidth;
+    viewportHeight = innerHeight;
+    hideGlow();
+  }, { passive: true });
   document.addEventListener("visibilitychange", () => { if (document.hidden) hideGlow(); });
   fineHover.addEventListener("change", hideGlow);
   reduceMotion.addEventListener("change", hideGlow);

@@ -55,7 +55,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* A viewport-fixed, composited glow stays behind all content and never owns input. */
+/* One viewport-sized canvas, above the static ambiance and behind all content.
+   Soft gradient stops supply the feathering without a costly animated blur. */
 .site-pointer-glow {
   position: fixed;
   inset: 0;
@@ -65,11 +66,11 @@ body {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 420ms ease, visibility 0s linear 420ms;
+  transition: opacity 480ms ease, visibility 0s linear 480ms;
 }
 .site-pointer-glow[data-active="true"] {
   visibility: visible;
-  opacity: .86;
+  opacity: .9;
   transition-delay: 0s;
 }
 .site-pointer-glow > span {
@@ -77,18 +78,18 @@ body {
   left: 0;
   top: 0;
   display: block;
-  width: clamp(480px, 70vw, 1040px);
-  aspect-ratio: 1.38;
-  border-radius: 48% 52% 44% 56% / 54% 46% 54% 46%;
+  width: clamp(360px, 80vmax, 1200px);
+  height: clamp(320px, 88vmin, 900px);
   background:
-    radial-gradient(ellipse 58% 68% at 31% 45%, rgba(248,220,230,.38), rgba(248,220,230,.19) 42%, transparent 74%),
-    radial-gradient(ellipse 60% 72% at 70% 35%, rgba(220,238,250,.36), rgba(220,238,250,.16) 45%, transparent 76%),
-    radial-gradient(ellipse 62% 58% at 54% 70%, rgba(232,225,248,.3), rgba(221,240,228,.14) 44%, transparent 76%);
+    radial-gradient(ellipse 46% 54% at 34% 42%, rgba(248,220,230,.46), rgba(248,220,230,.32) 24%, rgba(248,220,230,.12) 52%, rgba(248,220,230,0) 72%),
+    radial-gradient(ellipse 46% 52% at 66% 38%, rgba(220,238,250,.44), rgba(220,238,250,.28) 26%, rgba(220,238,250,.1) 54%, rgba(220,238,250,0) 73%),
+    radial-gradient(ellipse 44% 44% at 59% 64%, rgba(221,240,228,.34), rgba(221,240,228,.18) 30%, rgba(221,240,228,0) 75%),
+    radial-gradient(ellipse 48% 46% at 42% 62%, rgba(232,225,248,.38), rgba(232,225,248,.2) 28%, rgba(232,225,248,0) 76%);
   transform: translate3d(50vw,50vh,0) translate(-50%,-50%);
 }
 .site-pointer-glow[data-active="true"] > span { will-change: transform; }
 @media (max-width: 768px) {
-  .site-pointer-glow > span { width: clamp(360px,110vw,680px); aspect-ratio: 1.05; }
+  .site-pointer-glow > span { width: clamp(340px,120vw,760px); height: clamp(320px,88vmin,680px); }
 }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .site-pointer-glow { display: none; }
@@ -984,6 +985,8 @@ body::before, body::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   transition: opacity 600ms ease;
 }
+body::before { z-index: -3; }
+body::after { z-index: -2; }
 body::before { background: radial-gradient(ellipse at 8% 42%, rgba(248,220,230,.22), transparent 65%); opacity: 0; }
 body::after { background: radial-gradient(ellipse at 90% 30%, rgba(220,238,250,.22), transparent 65%); opacity: 0; }
 body[data-ambiance="pink"]::before, body[data-ambiance="lavender"]::before { opacity: 1; }
