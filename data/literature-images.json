@@ -4920,6 +4920,536 @@
       },
       "width": 1176,
       "height": 287
+    },
+    "S88Y24E3": {
+      "image": "/images/literature/s88y24e3.webp",
+      "imageAlt": "Figure 1 from A unified predictor of protein stability changes across all mutation types via implicit structure learning: UniStab architecture from ESM2-3B embeddings through folding trunk with LoRA adapters, structure module, and MLP regressor to predicted stability change, plus trunk, low-rank adaptation, and structure-module schematics.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1039/d6sc02103d",
+      "attachmentKey": "ZHNBFHJY",
+      "sourceSha256": "070b5a59a0fbfffcdba4b5ee348cb52aa91b2b0a32ee05900a7468b14ce9e58b",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        779.53
+      ],
+      "crop": [
+        49,
+        49,
+        547,
+        241
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 18-page attached article PDF; visually reviewed pages 1, 18, and Figure 1 on page 3. Publisher website not checked.",
+      "width": 1099,
+      "height": 423
+    },
+    "3X65GLE5": {
+      "image": "/images/literature/3x65gle5.webp",
+      "imageAlt": "Graphical abstract from Benchmarking and Experimental Validation of Machine Learning Strategies for Enzyme Engineering: EnzyArena workflow linking curated BRENDA, SABIO-RK, and literature data through condition matching to benchmark 20 zero-shot, kinetic, binding, and stability models and prospective wet-lab validation.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1021/acs.jcim.6c01200",
+      "attachmentKey": "6F8VSKMN",
+      "sourceSha256": "e12b86b1b6ebe154ff06acd16ccd06dfd4d3641c5519756083709cc0adcfeb7a",
+      "page": 1,
+      "pageSize": [
+        607.41,
+        800.9
+      ],
+      "crop": [
+        314,
+        234,
+        560,
+        356
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "Graphical abstract visually verified alongside the abstract on page 1 of the attached original article PDF; selected ahead of Figure 1.",
+      "width": 738,
+      "height": 366
+    },
+    "IFS9DRAH": {
+      "image": "/images/literature/ifs9drah.webp",
+      "imageAlt": "Figure 1 from Effective enzyme engineering through modeling kinetic parameter changes upon mutations with geometric deep learning: DeltaCata-DB benchmark construction workflow from BRENDA and SABIO-RK, dataset summary statistics, density plots of kinetic parameter changes, and mutation conservation and location comparisons.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41467-026-79287-x",
+      "attachmentKey": "VA3MRBRG",
+      "sourceSha256": "a3e691608eab221ba7c35aa01b7aca3f8b5ad9a6594284b5132178987bfb0b52",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        54,
+        251,
+        547,
+        604
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 17-page attached article PDF; visually reviewed pages 1, 17, and Figure 1 on page 2. Publisher website not checked.",
+      "width": 1100,
+      "height": 787
+    },
+    "68WPK7J8": {
+      "image": "/images/literature/68wpk7j8.webp",
+      "imageAlt": "Figure 1 from EnzymeRSI: A dual-loop recursive self-improvement system for enzyme design: Outer Harness RSI and inner Algorithm RSI loops coupled with evidence-and-trajectory tracking and closed-loop cloud-lab execution.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2611.06321",
+      "attachmentKey": "JJAS47H5",
+      "sourceSha256": "1468e69372dee3af7764e9c83dfb73391e335216deda3aca2ad988fdff43be15",
+      "page": 4,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        95,
+        146,
+        501,
+        410
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 28-page attached article PDF; visually reviewed pages 1, 28, and Figure 1 on page 4. Publisher website not checked.",
+      "width": 1099,
+      "height": 714
+    },
+    "2Q4DCHRB": {
+      "image": "/images/literature/2q4dchrb.webp",
+      "imageAlt": "Figure 1 from EnzyREx: deep learning enables reaction-based comprehensive enzyme screening: Three-panel overview of EnzyREx combining EnzymeCNN sequence-and-3Di enzyme classification with EnzymeCLIP contrastive enzyme-reaction retrieval.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1186/s13059-026-04312-7",
+      "attachmentKey": "L9QD4G98",
+      "sourceSha256": "093b57c2dd791d680d315ef673c506df0338c380b9d24b43e2f79e7e28e59f39",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        198,
+        56,
+        550,
+        505
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 16-page attached article PDF; visually reviewed pages 1-8 and Figure 1 on page 3. Publisher website not checked.",
+      "width": 1056,
+      "height": 1347
+    },
+    "ELAHNT4X": {
+      "image": "/images/literature/elahnt4x.webp",
+      "imageAlt": "Figure 1 from EnzySeek: Efficient Exploration of Enzyme Reaction Pathways Using AI Agents: Server-side knowledge base, skills, and modeling tools paired with client-side human-in-the-loop decision support and validation.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.03.02.708939",
+      "attachmentKey": "2KF2BQBU",
+      "sourceSha256": "1b699655c626e0301203ae4d65a8e3a81bfbee1d893772e62479cce14e59c7bf",
+      "page": 7,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        110,
+        70,
+        501,
+        296
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 19-page attached article PDF; visually reviewed pages 1, 19, and Figure 1 on page 7. Publisher website not checked.",
+      "width": 1099,
+      "height": 636
+    },
+    "Y58449AC": {
+      "image": "/images/literature/y58449ac.webp",
+      "imageAlt": "Figure 1 from ESMRank: learning-to-rank prediction of missense variant effects from deep mutational scanning data: Nine-panel overview showing MAVE soundness normalization, functional class separation, buried-versus-exposed substitution matrices, protein community network, and SCOP class composition.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s44320-026-00252-3",
+      "attachmentKey": "YGCEM3FG",
+      "sourceSha256": "03401b55b4111e85d6cfb302024f64f416c68af1079b448de3f3421180a743ad",
+      "page": 4,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        42,
+        79,
+        555,
+        530
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 17-page attached article PDF; visually reviewed pages 1, 3, 4, 5, 17 and Figure 1 on page 4 with its caption on page 5. Publisher website not checked.",
+      "captionPage": 5,
+      "width": 1099,
+      "height": 966
+    },
+    "HDR8QAUS": {
+      "image": "/images/literature/hdr8qaus.webp",
+      "imageAlt": "Graphical abstract from EZSolver: Template-Free Prediction of Polar Enzymatic Mechanisms via Bidirectional Flow Matching and Search: Overview of EZSolver combining the EZFlow single-step bond-electron matrix predictor with bidirectional beam search for enzymatic reaction mechanisms.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1021/jacs.6c14064",
+      "attachmentKey": "77QI8VU6",
+      "sourceSha256": "e0262d4a1f18165a053840150b7719cf8df71bcfde2c2486fe6cf7d6610b2780",
+      "page": 1,
+      "pageSize": [
+        607.41,
+        800.9
+      ],
+      "crop": [
+        377,
+        236,
+        560,
+        381
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "Graphical abstract visually verified alongside the abstract on page 1 of the attached original article PDF; selected ahead of Figure 1.",
+      "width": 549,
+      "height": 435
+    },
+    "P4W57SZ6": {
+      "image": "/images/literature/p4w57sz6.webp",
+      "imageAlt": "Graphical abstract from From Promiscuity to Specificity: Machine Learning-Driven Multidimensional Evolution of Tropinone Reductase for Challenging Substrates: Virtual screening and machine-learning-guided engineering workflow converting a promiscuous CoTR scaffold into selective variants for industrial asymmetric synthesis.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1021/acscatal.6c06644",
+      "attachmentKey": "Q39N4RG5",
+      "sourceSha256": "602a61acee19facd0b4ca376a470f006286e1cb81ffe37a552442d282a9165ad",
+      "page": 1,
+      "pageSize": [
+        607.64,
+        800.73
+      ],
+      "crop": [
+        327,
+        266,
+        559,
+        414
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "Graphical abstract visually verified alongside the abstract on page 1 of the attached original article PDF; selected ahead of Figure 1.",
+      "width": 696,
+      "height": 444
+    },
+    "TCZ3UYXI": {
+      "image": "/images/literature/tcz3uyxi.webp",
+      "imageAlt": "Figure 1 from Harnessing catalytic knowledge to guide enzyme discovery and evolution with AlphaEnzyme: Multi-panel overview of AlphaEnzyme spanning catalyst retrieval, kinetic ranking, prospective engineering cycles, multimodal model architecture, and experimental transaminase validation.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.11.04.764416",
+      "attachmentKey": "D9LVWPF9",
+      "sourceSha256": "73424898dc482025e0d597dc2c098801a5f4e13bad49dc5c61591fb04c5b3ce9",
+      "page": 4,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        70,
+        64,
+        540,
+        503
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 23-page attached article PDF; visually reviewed pages 1, 23, and Figure 1 on page 4. Publisher website not checked.",
+      "width": 1100,
+      "height": 1027
+    },
+    "6AIWCZFU": {
+      "image": "/images/literature/6aiwczfu.webp",
+      "imageAlt": "Figure 1 from ProtAgent: Post-Training Compact Protein Tool Agents with Interaction-Level Credit Assignment: Overview of SFT and step-level reinforcement learning post-training over interactive bioinformatics tool-use trajectories and composite reward composition.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2610.33746",
+      "attachmentKey": "WE94CENS",
+      "sourceSha256": "fe6a9b9fce52352996cb0e2872eef812de5b8e72a37cc97aed7095660c46c05a",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        81,
+        69,
+        514,
+        312
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 20-page attached article PDF; visually reviewed pages 1, 20, and Figure 1 on page 3. Publisher website not checked.",
+      "width": 1100,
+      "height": 616
+    },
+    "BWV4NCCP": {
+      "image": "/images/literature/bwv4nccp.webp",
+      "imageAlt": "Figure 1 from ProTEUS: A mutation-resolved world model for closed-loop protein evolution: Five-panel overview of the ProTEUS world model covering state transitions, state-space exploration, closed-loop experimental campaigns, mutation-resolved attention, and the MutationFormer multi-modality encoder.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2611.13348",
+      "attachmentKey": "H5F22ZMY",
+      "sourceSha256": "f355287e9e0412b06a81c118865a0161df4cb883d7a2ffae8608d8aca3901c6c",
+      "page": 22,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        4,
+        4,
+        608,
+        696
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 64-page attached article PDF; visually reviewed pages 1, 64, and Figure 1 on page 22 with its caption on page 23. Publisher website not checked.",
+      "captionPage": 23,
+      "width": 1099,
+      "height": 1260
+    },
+    "CLESGERY": {
+      "image": "/images/literature/clesgery.webp",
+      "imageAlt": "Figure 1 from Reinforcement learning with evolutionary priors unlocks multi-site enzyme optimization from sparse experimental feedback: AlphaVariant four-step workflow combining mutation-space definition, VariantGPT reinforcement learning, space-constrained generation, and library screening.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.10.19.760152",
+      "attachmentKey": "8KQRJ9PJ",
+      "sourceSha256": "52dedbe59007a48725c5cbd78cfb3e1fcc6cdc4b3bf646c43db1d09eb3fb92d6",
+      "page": 5,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        52,
+        122,
+        566,
+        434
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 85-page attached article PDF; visually reviewed pages 1, 85, and Figure 1 on page 5. Publisher website not checked.",
+      "width": 1099,
+      "height": 666
+    },
+    "HJ38F48A": {
+      "image": "/images/literature/hj38f48a.webp",
+      "imageAlt": "Figure 1 from RIVER: Evidence-guided multi-agent retrieval for enzyme--reaction discovery: Bidirectional enzyme-reaction retrieval tasks, two-stage multi-agent prescreening and reflective reranking architecture, and mean reciprocal rank comparison.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2611.07757",
+      "attachmentKey": "8XDZUS6S",
+      "sourceSha256": "d73a61df2065fa100ce78d4150c519709c89582c713fa7c9c6ee6d46aedd251d",
+      "page": 4,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        70,
+        136,
+        542,
+        514
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 20-page attached article PDF; visually reviewed pages 1, 20, and Figure 1 on page 4. Publisher website not checked.",
+      "width": 1099,
+      "height": 881
+    },
+    "448N5FJ3": {
+      "image": "/images/literature/448n5fj3.webp",
+      "imageAlt": "Figure 1 from TALK: One-Shot Batch Design for Protein Variant Effect Prediction: Four-panel ProteinGym-MM benchmark curves comparing ITL, VTL, and baseline acquisition strategies across canonical cold-start, mixed-order pool, and singles-premeasured protocols.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2611.11141",
+      "attachmentKey": "S3E6AYB3",
+      "sourceSha256": "17e59ea1add1e6aa6b9f04a99d235c565d0ce906f33a92b5970bda9ae19624f8",
+      "page": 7,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        124,
+        70,
+        485,
+        297
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 37-page attached article PDF; visually reviewed pages 1, 37, and Figure 1 on page 7. Publisher website not checked.",
+      "width": 1083,
+      "height": 681
+    },
+    "8CE4BN5Q": {
+      "image": "/images/literature/8ce4bn5q.webp",
+      "imageAlt": "Figure 1 from Generalizable and scalable protein stability prediction with rewired protein generative models: SPURS architecture rewiring ESM2 and ProteinMPNN via adapter layers to predict single- and higher-order mutation stability changes and downstream applications.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41467-025-67609-4",
+      "attachmentKey": "X36VNR5S",
+      "sourceSha256": "6494b421925214ef625399a630ae762bafe5ee2edcd7d93aa68a4131e1cb25e0",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        55,
+        353,
+        542,
+        648
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 17-page attached article PDF; visually reviewed pages 1, 17, and Figure 1 on page 2. Publisher website not checked.",
+      "width": 1099,
+      "height": 666
+    },
+    "E3KADMHJ": {
+      "image": "/images/literature/e3kadmhj.webp",
+      "imageAlt": "Figure 1 from Protein stability models fail to capture epistatic interactions of double point mutations: ThermoMPNN-D Siamese framework combining ProteinMPNN feature extraction and thermodynamic-cycle over-and-back data augmentation for double-mutant stability prediction.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1002/pro.70003",
+      "attachmentKey": "LCJATR7U",
+      "sourceSha256": "5e2119e384037e7c0b208df649bad3c7b72683c5f978f5348228ce0d4682604c",
+      "page": 29,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        69,
+        100,
+        540,
+        368
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 31-page attached article PDF; visually reviewed pages 1, 31, and Figure 1 on page 29. Publisher website not checked.",
+      "width": 1099,
+      "height": 625
+    },
+    "RL7QURCS": {
+      "image": "/images/literature/rl7qurcs.webp",
+      "imageAlt": "Graphical abstract from Structure-based self-supervised learning enables ultrafast protein stability prediction upon mutation: Pythia workflow linking experimental protein structures, self-supervised geometric deep learning, ultrafast mutation stability prediction, and large-scale experimental verification.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1016/j.xinn.2024.100750",
+      "attachmentKey": "2VPQLXWG",
+      "sourceSha256": "d79a5227c29957450f69764d545a9ce2843a9596160fb5f83d9dfe313f8e0c4c",
+      "page": 1,
+      "pageSize": [
+        602.99,
+        782.99
+      ],
+      "crop": [
+        49,
+        159,
+        554,
+        493
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "Graphical abstract visually verified on page 1 of the attached original article PDF; selected ahead of Figure 1.",
+      "width": 1100,
+      "height": 727
+    },
+    "R3IKSVSH": {
+      "image": "/images/literature/r3iksvsh.webp",
+      "imageAlt": "Figure 1 from Transfer learning to leverage larger datasets for improved prediction of protein stability changes: ThermoMPNN architecture built on ProteinMPNN embeddings alongside Megascale and Fireprot dataset curation, sparsity, length, and residue-composition statistics.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1073/pnas.2314853121",
+      "attachmentKey": "S6V5Q5QN",
+      "sourceSha256": "8523a8675c8a0845478318d1230c3c5e49bafabcde9910ffd896b7d33a48f22d",
+      "page": 3,
+      "pageSize": [
+        584.78,
+        783.0
+      ],
+      "crop": [
+        36,
+        35,
+        528,
+        429
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 10-page attached article PDF; visually reviewed pages 1, 10, and Figure 1 on page 3. Publisher website not checked.",
+      "width": 1100,
+      "height": 880
+    },
+    "4ED2L2UE": {
+      "image": "/images/literature/4ed2l2ue.webp",
+      "imageAlt": "Figure 1 from Predicting a Protein's Stability under a Million Mutations: Schematic of Mutate Everything predicting folding thermodynamic stability changes across single and double mutations in a single inference step.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2310.12979",
+      "attachmentKey": "SHC58CLF",
+      "sourceSha256": "9c58a213dca1173241aea6df89ef41e2711a606e318b7f769a0a1a9c24c80e95",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        112,
+        75,
+        499,
+        200
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 19-page attached article PDF; visually reviewed pages 1, 19, and Figure 1 on page 2. Publisher website not checked.",
+      "width": 1099,
+      "height": 355
+    },
+    "X5IHFJA3": {
+      "image": "/images/literature/x5ihfja3.webp",
+      "imageAlt": "Graphical abstract from DDGun: an untrained predictor of protein stability changes upon amino acid variants: Summary of sequence-based DDGun and structure-based DDGun3D linear score combinations for predicting protein stability changes.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1093/nar/gkac325",
+      "attachmentKey": "ZKKJKLLJ",
+      "sourceSha256": "5b8c43bfc68e1e77e7071323be017468e49fc85d5c5d10eae2df775f8e9bd6ce",
+      "page": 1,
+      "pageSize": [
+        612.28,
+        790.87
+      ],
+      "crop": [
+        304,
+        300,
+        558,
+        458
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "Graphical abstract visually verified on page 1 of the attached original article PDF; selected ahead of Figure 1.",
+      "width": 762,
+      "height": 474
+    },
+    "ICIJWTHE": {
+      "image": "/images/literature/icijwthe.webp",
+      "imageAlt": "Figure 1 from FireProt: Energy- and Evolution-Based Computational Design of Thermostable Multiple-Point Mutants: Dual energy-based and evolution-based computational filtering and experimental validation workflow for designing combined stabilizing mutants.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1371/journal.pcbi.1004556",
+      "attachmentKey": "RNP6HIPX",
+      "sourceSha256": "2e15e5330dde561af1c5e81c68b9c9f42571a952f3c39d0d884f707676b70562",
+      "page": 4,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        34,
+        75,
+        435,
+        499
+      ],
+      "reviewedOn": "2026-11-14",
+      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 20-page attached article PDF; visually reviewed pages 1, 20, and Figure 1 on page 4. Publisher website not checked.",
+      "width": 1099,
+      "height": 1163
     }
   }
 }

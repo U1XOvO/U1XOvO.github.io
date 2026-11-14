@@ -6,6 +6,7 @@ node_modules/
 .wrangler/
 *.log
 .idea/
+.workbuddy/
 
 # Local environment files and credentials
 .env
