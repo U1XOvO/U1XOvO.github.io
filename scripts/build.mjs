@@ -189,7 +189,7 @@ const home = layout({
       <button class="hero-mascot" type="button" data-hero-remix aria-label="${escapeHtml(profile.heroMascot.interactionLabel)}" title="${escapeHtml(profile.heroMascot.interactionLabel)}" disabled>${heroMascot}</button>
       <p class="sr-only" data-lab-status role="status"></p>
       <aside class="profile-information hero-profile">
-        <a class="hero-avatar" href="${escapeHtml(profile.github)}" rel="noreferrer" aria-label="Open ${escapeHtml(profile.handle)} on GitHub"><img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.handle)} GitHub avatar" width="1149" height="1149" fetchpriority="high" decoding="async"></a>
+        <a class="hero-avatar" href="${escapeHtml(profile.github)}" rel="noreferrer" aria-label="Open ${escapeHtml(profile.handle)} on GitHub"><img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.avatarAlt)}" width="1149" height="1149" fetchpriority="high" decoding="async"></a>
         <p class="portrait-caption">Personal profile</p>
         <div class="identity-copy"><strong>${escapeHtml(profileValues.Name || profile.name)}</strong><span>${escapeHtml(profileValues.Affiliation || "Affiliation to be added")}</span></div>
         ${profileValues.Location ? `<p class="profile-location">${escapeHtml(profileValues.Location)}</p>` : ""}
