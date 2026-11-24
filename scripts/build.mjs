@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,6 +33,18 @@ const thumbnailPicture = ({ image, alt, width, height }) => `<picture>
   <source type="image/webp" srcset="${escapeHtml(thumbnailVariant(image, "webp"))}">
   <img src="${escapeHtml(image)}" alt="${escapeHtml(alt)}"${width && height ? ` width="${escapeHtml(width)}" height="${escapeHtml(height)}"` : ""} loading="lazy" decoding="async">
 </picture>`;
+
+const optionalOptimizedPicture = (image, imgTag) => {
+  const sources = [
+    ["avif", "image/avif"],
+    ["webp", "image/webp"]
+  ]
+    .map(([ext, mime]) => [thumbnailVariant(image, ext), mime])
+    .filter(([variant]) => existsSync(path.join(root, "public", variant.slice(1))))
+    .map(([variant, mime]) => `<source type="${mime}" srcset="${escapeHtml(variant)}">`)
+    .join("");
+  return sources ? `<picture>${sources}${imgTag}</picture>` : imgTag;
+};
 
 const site = await readJson("data/site.json");
 const profile = await readJson("data/profile.json");
@@ -99,7 +112,7 @@ function layout({ title, description, pathname, content, pageClass = "", languag
     <meta name="twitter:image" content="${site.url}/images/og.png">
     <link rel="canonical" href="${canonical}">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>${pageClass === "page-home" ? `\n    <link rel="preload" href="${escapeHtml(profile.heroMascot.image)}" as="image" type="image/webp" fetchpriority="high">` : ""}
     <link rel="stylesheet" href="/styles.css">${pageClass === "page-home" ? `\n    <script>try{const n=performance.getEntriesByType("navigation")[0]?.type;if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&(n==="reload"||!sessionStorage.getItem("u1x-overture"))){document.documentElement.dataset.overture="active"}}catch{}</script>` : ""}
     <title>${escapeHtml(pageTitle)}</title>
   </head>
@@ -112,7 +125,6 @@ function layout({ title, description, pathname, content, pageClass = "", languag
       <span class="ambient-orb ambient-orb-lavender"></span>
       <span class="ambient-grid"></span>
     </div>
-    <div class="site-pointer-glow" data-pointer-glow aria-hidden="true"><span data-pointer-glow-orb></span></div>
     <header class="site-header shell" data-site-header>
       <a class="brand" href="/" aria-label="${escapeHtml(ui.brandLabel)}">
         <span class="brand-mark" aria-hidden="true">U</span>
@@ -131,7 +143,7 @@ function layout({ title, description, pathname, content, pageClass = "", languag
         <a class="footer-github" href="${escapeHtml(profile.github)}" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
-    <script type="module" src="/site.js"></script>
+    <script type="module" src="/site.js"></script>${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
   </body>
 </html>`;
 }
@@ -177,10 +189,10 @@ const heroMascot = `<span class="hero-mascot-entry" data-mascot-entry>
   <span class="hero-mascot-idle">
     <img class="hero-mascot-art" data-hero-mascot-art src="${escapeHtml(profile.heroMascot.image)}" alt="${escapeHtml(profile.heroMascot.imageAlt)}" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="high">
     <span class="mascot-rig" aria-hidden="true">
-      <span class="mascot-rig-hair mascot-rig-motion"><img data-mascot-part src="${escapeHtml(profile.heroMascot.rig.hair)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async"></span>
-      <img class="mascot-rig-body" data-mascot-part src="${escapeHtml(profile.heroMascot.rig.body)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async">
+      <span class="mascot-rig-hair mascot-rig-motion"><img data-mascot-part src="${escapeHtml(profile.heroMascot.rig.hair)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low"></span>
+      <img class="mascot-rig-body" data-mascot-part src="${escapeHtml(profile.heroMascot.rig.body)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low">
       <img class="mascot-rig-arm" data-mascot-part src="${escapeHtml(profile.heroMascot.image)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async">
-      <img class="mascot-rig-blink mascot-rig-motion" data-mascot-part src="${escapeHtml(profile.heroMascot.rig.blink)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async">
+      <img class="mascot-rig-blink mascot-rig-motion" data-mascot-part src="${escapeHtml(profile.heroMascot.rig.blink)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low">
     </span>
   </span>
 </span>`;
@@ -203,7 +215,6 @@ const home = layout({
       <button class="overture-skip" type="button" data-overture-skip aria-label="Skip intro animation">Skip <span aria-hidden="true">✦</span></button>
     </div>
     <div class="home-scroll-bar" aria-hidden="true"><span data-home-scroll-bar></span></div>
-    <div class="home-cursor" data-home-cursor aria-hidden="true"><span class="home-cursor-ring"></span></div>
     <nav class="home-chapter-rail" data-home-rail aria-label="Homepage chapters">
       <span class="chapter-rail-track" aria-hidden="true"><span data-chapter-fill></span></span>
       <a class="chapter-rail-link is-active" href="#hero-stage" data-chapter-target="hero" data-magnetic aria-current="location"><span class="chapter-rail-num">01</span><span class="chapter-rail-label">Profile</span></a>
@@ -229,7 +240,7 @@ const home = layout({
       <p class="sr-only" data-lab-status role="status"></p>
       <aside class="profile-information hero-profile" data-spotlight data-tilt-card>
         <span class="holo-glare" aria-hidden="true"></span>
-        <a class="hero-avatar" href="${escapeHtml(profile.github)}" rel="noreferrer" aria-label="Open ${escapeHtml(profile.handle)} on GitHub"><img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.avatarAlt)}" width="1149" height="1149" fetchpriority="high" decoding="async"></a>
+        <a class="hero-avatar" href="${escapeHtml(profile.github)}" rel="noreferrer" aria-label="Open ${escapeHtml(profile.handle)} on GitHub">${optionalOptimizedPicture(profile.avatar, `<img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.avatarAlt)}" width="1149" height="1149" fetchpriority="high" decoding="async">`)}</a>
         <div class="profile-details-group">
           <p class="portrait-caption">Personal profile</p>
           <div class="identity-copy"><strong>${escapeHtml(profileValues.Name || profile.name)}</strong><span>${escapeHtml(profileValues.Affiliation || "Affiliation to be added")}</span></div>
@@ -541,7 +552,7 @@ const paperCards = papersData.papers.length
       return `<article class="paper-card">
         <figure class="paper-figure">
           <div class="paper-image">
-            <img src="${escapeHtml(paper.image)}" alt="${escapeHtml(paper.imageAlt)}" width="520" height="337">
+            <img src="${escapeHtml(paper.image)}" alt="${escapeHtml(paper.imageAlt)}" width="520" height="337" decoding="async">
           </div>
           <figcaption>
             <span class="paper-figure-label">Visual abstract</span>
@@ -618,7 +629,7 @@ const acgnPage = layout({
     <section class="game-platform steam-platform" aria-labelledby="steam-games-title">
       <h2 class="game-platform-title steam-platform-title" id="steam-games-title" data-reveal>Steam Games</h2>
       <a class="steam-profile-card" href="${escapeHtml(steamProfile.sourceUrl)}" aria-label="Visit ${escapeHtml(steamProfile.handle)} on Steam" style="${steamProfileStyle}">
-        <span class="steam-profile-shot"><img class="steam-profile-screenshot" src="${escapeHtml(steamProfile.screenshot)}" alt="${escapeHtml(steamProfile.screenshotAlt)}" width="${steamProfile.screenshotWidth}" height="${steamProfile.screenshotHeight}" decoding="async" draggable="false"></span>
+        <span class="steam-profile-shot">${optionalOptimizedPicture(steamProfile.screenshot, `<img class="steam-profile-screenshot" src="${escapeHtml(steamProfile.screenshot)}" alt="${escapeHtml(steamProfile.screenshotAlt)}" width="${steamProfile.screenshotWidth}" height="${steamProfile.screenshotHeight}" decoding="async" draggable="false">`)}</span>
         <span class="steam-profile-action" aria-hidden="true">Steam profile <span>↗</span></span>
       </a>
       <div class="game-grid" aria-label="Steam game collection" data-collection-grid>${steamGames}</div>

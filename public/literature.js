@@ -20,11 +20,23 @@ if (readingList) {
   const recordIndex = records.map((node) => ({
     node,
     topics: node.dataset.readingTopics.split(" "),
+    year: node.dataset.readingYear,
+    featured: node.dataset.readingFeatured === "true",
     search: normalize(node.dataset.readingSearch),
+  }));
+  const yearNavByYear = new Map(yearNavLinks.map((link) => [link.dataset.readingYearLink, link]));
+  const groupMeta = yearGroups.map((group) => ({
+    group,
+    year: group.dataset.readingYearGroup,
+    countNode: group.querySelector("[data-reading-year-count]"),
+    navLink: yearNavByYear.get(group.dataset.readingYearGroup),
   }));
   let activeTopic = null;
   let searchTimer = null;
   let yearFrame = null;
+  let yearMetricsDirty = true;
+  let visibleYearOffsets = [];
+  let lastActiveYear = null;
 
   const syncYearPicker = () => {
     const selected = yearOptions.find((option) => option.dataset.readingYearOption === yearSelect.value);
@@ -36,15 +48,24 @@ if (readingList) {
     yearTrigger.setAttribute("aria-expanded", String(open));
     yearMenu.hidden = !open;
   };
+  const measureYearGroups = () => {
+    visibleYearOffsets = groupMeta
+      .filter(({ group }) => !group.hidden)
+      .map(({ group, year }) => ({ year, top: group.getBoundingClientRect().top + scrollY }));
+    yearMetricsDirty = false;
+  };
   const updateActiveYear = () => {
     yearFrame = null;
-    const visible = yearGroups.filter((group) => !group.hidden);
-    let current = visible[0];
-    visible.forEach((group) => {
-      if (group.getBoundingClientRect().top <= Math.min(160, innerHeight * 0.22)) current = group;
-    });
+    if (yearMetricsDirty) measureYearGroups();
+    const threshold = scrollY + Math.min(160, innerHeight * 0.22);
+    let activeYear = visibleYearOffsets[0]?.year || null;
+    for (const entry of visibleYearOffsets) {
+      if (entry.top <= threshold) activeYear = entry.year;
+    }
+    if (activeYear === lastActiveYear) return;
+    lastActiveYear = activeYear;
     yearNavLinks.forEach((link) => {
-      const active = current?.dataset.readingYearGroup === link.dataset.readingYearLink;
+      const active = activeYear !== null && activeYear === link.dataset.readingYearLink;
       link.classList.toggle("is-active", active);
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -75,25 +96,33 @@ if (readingList) {
     const q = normalize(searchInput.value);
     const year = yearSelect.value;
     const starred = featuredFilter.getAttribute("aria-pressed") === "true";
+    const yearCounts = new Map();
     let count = 0;
-    recordIndex.forEach(({ node, topics, search }) => {
-      node.hidden = Boolean(
+    recordIndex.forEach(({ node, topics, year: itemYear, featured, search }) => {
+      const shouldHide = Boolean(
         (activeTopic && !topics.includes(activeTopic)) ||
-        (year && node.dataset.readingYear !== year) ||
-        (starred && node.dataset.readingFeatured !== "true") ||
+        (year && itemYear !== year) ||
+        (starred && !featured) ||
         (q && !search.includes(q))
       );
-      if (!node.hidden) count += 1;
+      if (node.hidden !== shouldHide) node.hidden = shouldHide;
+      if (!shouldHide) {
+        count += 1;
+        yearCounts.set(itemYear, (yearCounts.get(itemYear) || 0) + 1);
+      }
     });
-    yearGroups.forEach((group) => {
-      const n = group.querySelectorAll(".reading-list-item:not([hidden])").length;
-      group.hidden = n === 0;
-      group.querySelector("[data-reading-year-count]").textContent = `${n} ${n === 1 ? "paper" : "papers"}`;
-      const link = yearNavLinks.find((item) => item.dataset.readingYearLink === group.dataset.readingYearGroup);
-      link.classList.toggle("is-unavailable", n === 0);
-      link.setAttribute("aria-disabled", String(n === 0));
-      if (n === 0) link.setAttribute("tabindex", "-1");
-      else link.removeAttribute("tabindex");
+    groupMeta.forEach(({ group, year: groupYear, countNode, navLink }) => {
+      const n = yearCounts.get(groupYear) || 0;
+      const groupHidden = n === 0;
+      if (group.hidden !== groupHidden) group.hidden = groupHidden;
+      const countText = `${n} ${n === 1 ? "paper" : "papers"}`;
+      if (countNode.textContent !== countText) countNode.textContent = countText;
+      if (navLink) {
+        navLink.classList.toggle("is-unavailable", groupHidden);
+        navLink.setAttribute("aria-disabled", String(groupHidden));
+        if (groupHidden) navLink.setAttribute("tabindex", "-1");
+        else navLink.removeAttribute("tabindex");
+      }
     });
     readingEmpty.hidden = count !== 0;
     const detail = [
@@ -105,6 +134,8 @@ if (readingList) {
     readingStatus.textContent = `Showing ${count} of ${records.length} papers${detail ? ` ${detail}` : ""}`;
     resetFilters.forEach((button) => { button.disabled = !(q || year || activeTopic || starred); });
     topicFilters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.topicFilter === (activeTopic || "all"))));
+    yearMetricsDirty = true;
+    lastActiveYear = null;
     requestYearUpdate();
     if (persist) persistFilters();
   };
@@ -174,7 +205,8 @@ if (readingList) {
     if (link.getAttribute("aria-disabled") === "true") event.preventDefault();
   }));
   window.addEventListener("scroll", requestYearUpdate, { passive: true });
-  window.addEventListener("resize", requestYearUpdate);
+  window.addEventListener("resize", () => { yearMetricsDirty = true; requestYearUpdate(); }, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(() => { yearMetricsDirty = true; requestYearUpdate(); }).observe(readingList);
   const restoreFilters = () => {
     clearTimeout(searchTimer);
     const params = new URL(location.href).searchParams;

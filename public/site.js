@@ -3,11 +3,25 @@ const toggle = document.querySelector(".nav-toggle");
 const navigation = document.querySelector(".site-nav");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// Shared scroll-activity flag suppresses accidental hover measurements/decodes while wheel-scrolling.
+let isScrolling = false;
+let scrollIdleTimer = 0;
+window.addEventListener("scroll", () => {
+  isScrolling = true;
+  clearTimeout(scrollIdleTimer);
+  scrollIdleTimer = setTimeout(() => { isScrolling = false; }, 120);
+}, { passive: true });
+
 if (siteHeader) {
   let scrollTick = 0;
+  let lastScrolled = null;
   const syncHeaderScroll = () => {
     scrollTick = 0;
-    siteHeader.dataset.scrolled = String(window.scrollY > 18);
+    const scrolled = window.scrollY > 18;
+    if (scrolled !== lastScrolled) {
+      lastScrolled = scrolled;
+      siteHeader.dataset.scrolled = String(scrolled);
+    }
   };
   window.addEventListener("scroll", () => {
     if (!scrollTick) scrollTick = requestAnimationFrame(syncHeaderScroll);
@@ -47,7 +61,7 @@ if (heroPlayground) {
   const cancelBurst = () => { burst.forEach((animation) => animation.cancel()); burst = []; };
   const updateMotion = () => {
     const overtureState = document.documentElement.dataset.overture;
-    const curtainHolding = overtureState === "active" || (overtureState === "revealing" && !remix.dataset.crystallized);
+    const curtainHolding = overtureState === "active" || overtureState === "revealing";
     const foreground = visible && pageActive && !document.hidden && !curtainHolding;
     if (mascotReady && foreground && !mascotEntered) {
       mascotEntered = true;
@@ -63,9 +77,10 @@ if (heroPlayground) {
     });
   };
   window.addEventListener("u1x:overture-crystallize", () => {
+    mascotEntered = true;
+    heroPlayground.dataset.mascotEntered = "true";
     heroPlayground.dataset.particleCrystallized = "true";
     remix.dataset.crystallized = "true";
-    updateMotion();
   }, { once: true });
   window.addEventListener("u1x:overture-done", () => {
     delete remix.dataset.crystallized;
@@ -211,22 +226,18 @@ const glassLab = document.querySelector("[data-glass-lab]");
 if (glassLab) {
   const trigger = glassLab.querySelector("[data-hero-remix]");
   const character = glassLab.querySelector("[data-mascot-entry]");
+  const heroCopyNode = glassLab.querySelector(".hero-copy");
   const pulse = glassLab.querySelector("[data-lab-pulse]");
   const front = glassLab.querySelector(".lab-ribbon-front");
-  const ribbonLayers = [glassLab.querySelector(".lab-ribbon-back"), front, glassLab.querySelector(".lab-energy")];
+  const ribbonLayers = [glassLab.querySelector(".lab-ribbon-back"), front, glassLab.querySelector(".lab-energy")].filter(Boolean);
   const orbit = glassLab.querySelector(".lab-orbit");
   const status = glassLab.querySelector("[data-lab-status]");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   let frame = 0, bounds = null, point = null, inView = true, pageActive = true;
   let measurePending = true, animations = [], awakeCount = 0, lastFrameTime = 0;
+  let lastCopyTransform = "";
   const position = { x: 0, y: 0, scroll: 0 };
   const layerTransforms = new Map();
-  const written = new Map();
-  const write = (key, value) => {
-    if (written.get(key) === value) return;
-    glassLab.style.setProperty(key, value);
-    written.set(key, value);
-  };
   const stopAwakening = () => {
     animations.forEach((animation) => animation.cancel());
     animations = [];
@@ -246,6 +257,10 @@ if (glassLab) {
       x: point ? Math.max(-1, Math.min(1, (point.x - bounds.left) / bounds.width * 2 - 1)) * 14 : 0,
       y: point ? Math.max(-1, Math.min(1, (point.y - (bounds.top - scrollY)) / bounds.height * 2 - 1)) * 9 : 0
     };
+    if (!point && Math.abs(target.scroll - position.scroll) < .0003 && Math.abs(position.x) < .015 && Math.abs(position.y) < .015) {
+      lastFrameTime = 0;
+      return;
+    }
     // Time-based damping feels the same on 60/120/144 Hz displays. Stop once settled.
     const elapsed = lastFrameTime ? Math.min(64, timestamp - lastFrameTime) : 1000 / 60;
     lastFrameTime = timestamp;
@@ -256,9 +271,14 @@ if (glassLab) {
       if (Math.abs(target[key] - position[key]) < (key === "scroll" ? .0003 : .015)) position[key] = target[key];
       else settling = true;
     }
-    // Pointer movement changes only composited layer transforms, not inherited
-    // variables or gradient paint coordinates across the entire hero subtree.
-    write("--lab-scroll", position.scroll.toFixed(3));
+    // Write directly to composited layer transforms rather than an inherited hero custom property.
+    if (heroCopyNode) {
+      const copyTransform = `translate3d(0,${(position.scroll * -22).toFixed(2)}px,0)`;
+      if (copyTransform !== lastCopyTransform) {
+        heroCopyNode.style.transform = copyTransform;
+        lastCopyTransform = copyTransform;
+      }
+    }
     const transform = `perspective(1200px) translate3d(${position.x.toFixed(2)}px,${(position.y - position.scroll * 75).toFixed(2)}px,0) rotateY(${(position.x * .06).toFixed(3)}deg) rotate(${(-position.scroll * 7).toFixed(3)}deg) scale(${(1 - position.scroll * .065).toFixed(4)})`;
     ribbonLayers.forEach((layer) => {
       if (layerTransforms.get(layer) === transform) return;
@@ -269,7 +289,7 @@ if (glassLab) {
     else lastFrameTime = 0;
   };
   const queue = () => { if (!frame && motionAllowed() && inView) frame = requestAnimationFrame(paint); };
-  const clearPointer = () => { point = null; queue(); };
+  const clearPointer = () => { point = null; if (inView) queue(); };
   const synchronize = () => {
     glassLab.dataset.labComposited = String(motionAllowed() && inView);
     if (!motionAllowed()) {
@@ -279,14 +299,17 @@ if (glassLab) {
       lastFrameTime = 0;
       position.x = position.y = position.scroll = 0;
       stopAwakening();
-      write("--lab-scroll", "0");
+      if (heroCopyNode) {
+        heroCopyNode.style.removeProperty("transform");
+        lastCopyTransform = "";
+      }
       ribbonLayers.forEach((layer) => layer.style.removeProperty("transform"));
       layerTransforms.clear();
     } else { measurePending = true; queue(); }
   };
-  glassLab.addEventListener("pointerenter", () => { measurePending = true; queue(); });
+  glassLab.addEventListener("pointerenter", () => { if (!isScrolling) { measurePending = true; queue(); } });
   glassLab.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || !finePointer.matches || !motionAllowed()) return;
+    if (isScrolling || event.pointerType === "touch" || !finePointer.matches || !motionAllowed()) return;
     point = { x: event.clientX, y: event.clientY };
     queue();
   }, { passive: true });
@@ -335,7 +358,6 @@ if (glassLab) {
   trigger.addEventListener("click", () => {
     if (!trigger.disabled) playLabPulse(true);
   });
-  window.addEventListener("u1x:overture-crystallize", () => playLabPulse(false), { once: true });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
@@ -648,91 +670,31 @@ let enhancementsActive = true;
 window.addEventListener("pagehide", () => { enhancementsActive = false; });
 window.addEventListener("pageshow", () => { enhancementsActive = true; });
 
-// One shared viewport layer replaces the former footer-only glow. Pointer frames
-// update only a composited transform; scrolling and layout remain untouched.
-const pointerGlow = document.querySelector("[data-pointer-glow]");
-if (pointerGlow) {
-  const orb = pointerGlow.querySelector("[data-pointer-glow-orb]");
-  let viewportWidth = innerWidth, viewportHeight = innerHeight;
-  const position = { x: viewportWidth / 2, y: viewportHeight / 2 };
-  const target = { ...position };
-  let frame = 0, active = false, lastFrameTime = 0;
-  const canFollow = () => enhancementsActive && !document.hidden && fineHover.matches && !reduceMotion.matches;
-  const renderGlow = () => {
-    orb.style.transform = `translate3d(${position.x.toFixed(2)}px,${position.y.toFixed(2)}px,0) translate(-50%,-50%)`;
-  };
-  const paintGlow = (timestamp) => {
-    frame = 0;
-    if (!active || !canFollow()) { hideGlow(); return; }
-    const elapsed = lastFrameTime ? Math.min(64, timestamp - lastFrameTime) : 1000 / 60;
-    lastFrameTime = timestamp;
-    const blend = 1 - Math.exp(-elapsed / 85);
-    position.x += (target.x - position.x) * blend;
-    position.y += (target.y - position.y) * blend;
-    const unsettled = Math.hypot(target.x - position.x, target.y - position.y) > .2;
-    if (!unsettled) { position.x = target.x; position.y = target.y; }
-    renderGlow();
-    if (unsettled) queueGlow();
-    else lastFrameTime = 0;
-  };
-  const queueGlow = () => {
-    if (!frame && active && canFollow()) frame = requestAnimationFrame(paintGlow);
-  };
-  const hideGlow = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    active = false;
-    lastFrameTime = 0;
-    delete pointerGlow.dataset.active;
-  };
-  window.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || !canFollow()) return;
-    const x = Math.max(0, Math.min(viewportWidth, event.clientX));
-    const y = Math.max(0, Math.min(viewportHeight, event.clientY));
-    if (active && x === target.x && y === target.y) return;
-    target.x = x;
-    target.y = y;
-    if (!active) {
-      position.x = target.x;
-      position.y = target.y;
-      // Position before fading in, including re-entry and back/forward restores.
-      renderGlow();
-      active = true;
-      pointerGlow.dataset.active = "true";
-      return;
-    }
-    queueGlow();
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", hideGlow);
-  document.addEventListener("pointercancel", hideGlow, { passive: true });
-  window.addEventListener("blur", hideGlow);
-  window.addEventListener("resize", () => {
-    viewportWidth = innerWidth;
-    viewportHeight = innerHeight;
-    hideGlow();
-  }, { passive: true });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) hideGlow(); });
-  fineHover.addEventListener("change", hideGlow);
-  reduceMotion.addEventListener("change", hideGlow);
-  window.addEventListener("pagehide", hideGlow);
-  window.addEventListener("pageshow", hideGlow);
-}
-
 const hoverPreview = document.querySelector("[data-reading-preview]");
 const readingList = document.querySelector("#reading-list");
 if (hoverPreview && readingList) {
   const previewImage = hoverPreview.querySelector("[data-preview-image]");
   const previewLabel = hoverPreview.querySelector("[data-preview-label]");
-  let sourceButton = null, generation = 0, frame = 0, point = null;
+  let sourceButton = null, pendingButton = null, hoverTimer = 0, generation = 0, frame = 0, point = null;
   let previewWidth = 0, previewHeight = 0, viewportWidth = innerWidth, viewportHeight = innerHeight;
+  let observingFilters = false;
+  // Filtering is owned by literature.js; observe hidden attributes only while a preview is active.
+  const filterObserver = new MutationObserver(() => { if (sourceButton || pendingButton) hidePreview(); });
   const hidePreview = () => {
     ++generation;
+    clearTimeout(hoverTimer);
+    hoverTimer = 0;
+    pendingButton = null;
     sourceButton = null;
     point = null;
     cancelAnimationFrame(frame);
     frame = 0;
-    hoverPreview.hidden = true;
-    previewImage.removeAttribute("src");
+    if (observingFilters) {
+      filterObserver.disconnect();
+      observingFilters = false;
+    }
+    if (!hoverPreview.hidden) hoverPreview.hidden = true;
+    if (previewImage.hasAttribute("src")) previewImage.removeAttribute("src");
   };
   const paintPreview = () => {
     frame = 0;
@@ -744,39 +706,54 @@ if (hoverPreview && readingList) {
   };
   const queuePreview = () => { if (!frame) frame = requestAnimationFrame(paintPreview); };
   readingList.addEventListener("pointerover", (event) => {
+    if (isScrolling) return;
     const button = event.target.closest("[data-reading-image]");
-    if (!button || button === sourceButton || button.contains(event.relatedTarget)
+    if (!button || button === sourceButton || button === pendingButton || button.contains(event.relatedTarget)
       || event.pointerType === "touch" || !fineHover.matches || !enhancementsActive
       || imageViewer?.open || button.closest("[hidden]")) return;
     hidePreview();
     const source = button.querySelector("img");
     if (!source || !source.complete || !source.naturalWidth) return;
     const token = ++generation;
-    sourceButton = button;
+    pendingButton = button;
     point = { x: event.clientX, y: event.clientY };
-    const scale = Math.min(296 / source.naturalWidth, 220 / source.naturalHeight, 1);
-    const width = source.naturalWidth * scale, height = source.naturalHeight * scale;
-    previewWidth = width + 24;
-    previewHeight = height + 48;
-    hoverPreview.style.width = `${previewWidth}px`;
-    previewImage.style.height = `${height}px`;
-    previewImage.alt = source.alt;
-    previewLabel.textContent = `${button.dataset.figureLabel} · ${button.dataset.sourcePage ? `Page ${button.dataset.sourcePage}` : button.dataset.sourceLabel}`;
-    previewImage.src = source.currentSrc || source.src;
-    const decoded = typeof previewImage.decode === "function" ? previewImage.decode() : Promise.resolve();
-    decoded.then(() => {
-      if (generation !== token || sourceButton !== button || !fineHover.matches || !enhancementsActive || imageViewer?.open) return;
-      hoverPreview.hidden = false;
-      queuePreview();
-    }).catch(() => { if (generation === token) hidePreview(); });
+    if (!observingFilters) {
+      filterObserver.observe(readingList, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      observingFilters = true;
+    }
+    hoverTimer = setTimeout(() => {
+      hoverTimer = 0;
+      if (generation !== token || pendingButton !== button || isScrolling || !fineHover.matches || !enhancementsActive || imageViewer?.open || button.closest("[hidden]")) {
+        hidePreview();
+        return;
+      }
+      pendingButton = null;
+      sourceButton = button;
+      const scale = Math.min(296 / source.naturalWidth, 220 / source.naturalHeight, 1);
+      const width = source.naturalWidth * scale, height = source.naturalHeight * scale;
+      previewWidth = width + 24;
+      previewHeight = height + 48;
+      hoverPreview.style.width = `${previewWidth}px`;
+      previewImage.style.height = `${height}px`;
+      previewImage.alt = source.alt;
+      previewLabel.textContent = `${button.dataset.figureLabel} · ${button.dataset.sourcePage ? `Page ${button.dataset.sourcePage}` : button.dataset.sourceLabel}`;
+      previewImage.src = source.currentSrc || source.src;
+      const decoded = typeof previewImage.decode === "function" ? previewImage.decode() : Promise.resolve();
+      decoded.then(() => {
+        if (generation !== token || sourceButton !== button || !fineHover.matches || !enhancementsActive || imageViewer?.open) return;
+        hoverPreview.hidden = false;
+        queuePreview();
+      }).catch(() => { if (generation === token) hidePreview(); });
+    }, 85);
   });
   readingList.addEventListener("pointermove", (event) => {
-    if (!sourceButton || event.pointerType === "touch") return;
+    if ((!sourceButton && !pendingButton) || event.pointerType === "touch") return;
     point = { x: event.clientX, y: event.clientY };
-    queuePreview();
+    if (sourceButton) queuePreview();
   }, { passive: true });
   readingList.addEventListener("pointerout", (event) => {
-    if (sourceButton && sourceButton.contains(event.target) && !sourceButton.contains(event.relatedTarget)) hidePreview();
+    const active = sourceButton || pendingButton;
+    if (active && active.contains(event.target) && !active.contains(event.relatedTarget)) hidePreview();
   });
   readingList.addEventListener("pointercancel", hidePreview);
   document.addEventListener("pointerdown", hidePreview, { passive: true, capture: true });
@@ -792,9 +769,6 @@ if (hoverPreview && readingList) {
   window.addEventListener("popstate", hidePreview);
   window.addEventListener("pagehide", hidePreview);
   fineHover.addEventListener("change", hidePreview);
-  // Filtering is owned by literature.js; observing only hidden attributes keeps that contract independent.
-  const filterObserver = new MutationObserver(() => { if (sourceButton) hidePreview(); });
-  filterObserver.observe(readingList, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
   if (imageViewer) new MutationObserver(() => { if (imageViewer.open) hidePreview(); }).observe(imageViewer, { attributes: true, attributeFilter: ["open"] });
 }
 
@@ -813,16 +787,22 @@ if (revealItems.length && "IntersectionObserver" in window) {
         if (entry.isIntersecting && !entry.target.closest("[hidden]")) reveal(entry.target);
       });
     }, { rootMargin: "0px 0px 48px 0px", threshold: 0.01 });
+    // Batch all geometry reads before mutating styles/attributes to avoid N forced reflows.
+    const viewLimit = innerHeight - 20;
     const siblings = new Map();
+    const plan = [];
     revealItems.forEach((item) => {
       if (item.dataset.revealState === "visible") return;
       const position = siblings.get(item.parentElement) || 0;
       siblings.set(item.parentElement, position + 1);
-      item.style.setProperty("--reveal-delay", `${(position % 5) * 45}ms`);
-      // Do not conceal above-the-fold content or an item currently removed by filtering.
-      if (item.closest("[hidden]") || item.getBoundingClientRect().top < innerHeight - 20) { reveal(item); return; }
-      revealObserver.observe(item);
+      const immediate = Boolean(item.closest("[hidden]")) || item.getBoundingClientRect().top < viewLimit;
+      plan.push({ item, delay: `${(position % 5) * 45}ms`, immediate });
+    });
+    plan.forEach(({ item, delay, immediate }) => {
+      item.style.setProperty("--reveal-delay", delay);
+      if (immediate) { reveal(item); return; }
       item.dataset.revealState = "pending";
+      revealObserver.observe(item);
     });
   };
   document.addEventListener("focusin", (event) => {
@@ -865,6 +845,7 @@ if (filmstrip) {
   const previous = filmstrip.querySelector("[data-project-prev]");
   const next = filmstrip.querySelector("[data-project-next]");
   const progress = filmstrip.querySelector("[data-project-progress]");
+  const meterFill = filmstrip.querySelector(".project-strip-meter > span");
   const desktop = window.matchMedia("(min-width: 901px)");
   let trackFrame = 0, offsets = [], maximum = 0, current = 0, active = false;
   const updateTrack = () => {
@@ -877,7 +858,7 @@ if (filmstrip) {
     next.disabled = !active || position >= maximum - 2;
     const label = `${cards.length ? current + 1 : 0} / ${cards.length}`;
     if (progress.textContent !== label) progress.textContent = label;
-    filmstrip.style.setProperty("--project-progress", String(maximum > 0 ? position / maximum : 0));
+    if (meterFill) meterFill.style.transform = `scaleX(${(maximum > 0 ? position / maximum : 0).toFixed(4)})`;
   };
   const queueTrack = () => { if (!trackFrame && enhancementsActive) trackFrame = requestAnimationFrame(updateTrack); };
   const measureTrack = () => {
@@ -1100,7 +1081,7 @@ if (spotlightCards.length) {
   };
   spotlightCards.forEach((card) => {
     card.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
+      if (isScrolling || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
       if (activeCard && activeCard !== card) activeCard.style.setProperty("--spot-opacity", "0");
       activeCard = card;
       cardBounds = card.getBoundingClientRect();
@@ -1139,13 +1120,62 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
   const ctx = canvas?.getContext("2d", { alpha: true }) || null;
   const TAU = Math.PI * 2;
   const RING_COUNT = 20;
-  const TOTAL = window.innerWidth < 768 ? 1260 : 2100;
+  const TOTAL = window.innerWidth < 768 ? 960 : 1600;
   const CLOUD_PALETTE = [
     [226, 146, 175], // blush rose pearl
     [164, 142, 214], // soft lavender pearl
     [124, 175, 212], // sky cerulean pearl
     [128, 184, 152]  // mint celadon pearl
   ];
+
+  // Single-texture GPU sprite atlas: eliminates 1,600 per-frame arc() path tessellations
+  // and ~1,600 dynamic "rgb(...)" string allocations + CSS color parses during the morph.
+  const CELL = 16;
+  const MAX_SPRITES = 1024;
+  const SPRITE_SCALE = 8 / 6;
+  const atlas = document.createElement("canvas");
+  atlas.width = 512;
+  atlas.height = 512;
+  const actx = atlas.getContext("2d");
+  const spriteU = new Uint16Array(MAX_SPRITES);
+  const spriteV = new Uint16Array(MAX_SPRITES);
+  const paintAtlasSprite = (slot, r, g, b) => {
+    const u = (slot & 31) << 4;
+    const v = (slot >> 5) << 4;
+    spriteU[slot] = u;
+    spriteV[slot] = v;
+    if (!actx) return;
+    actx.fillStyle = `rgb(${r},${g},${b})`;
+    actx.beginPath();
+    actx.arc(u + 8, v + 8, 6, 0, TAU);
+    actx.fill();
+  };
+  // Slots 0..511: 8x8x8 continuous RGB morph cube; slots 512..515: exact cloud pearls.
+  for (let slot = 0; slot < 512; slot += 1) {
+    paintAtlasSprite(
+      slot,
+      Math.round(((slot >> 6) & 7) * 255 / 7),
+      Math.round(((slot >> 3) & 7) * 255 / 7),
+      Math.round((slot & 7) * 255 / 7)
+    );
+  }
+  for (let c = 0; c < 4; c += 1) {
+    paintAtlasSprite(512 + c, CLOUD_PALETTE[c][0], CLOUD_PALETTE[c][1], CLOUD_PALETTE[c][2]);
+  }
+  let nextPortraitSlot = 516;
+  const portraitSlotByKey = new Map();
+  const getPortraitSprite = (r, g, b) => {
+    const key = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
+    let slot = portraitSlotByKey.get(key);
+    if (slot !== undefined) return slot;
+    if (nextPortraitSlot < MAX_SPRITES) {
+      slot = nextPortraitSlot++;
+      paintAtlasSprite(slot, r, g, b);
+      portraitSlotByKey.set(key, slot);
+      return slot;
+    }
+    return ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+  };
 
   const sx = new Float32Array(TOTAL);
   const sy = new Float32Array(TOTAL);
@@ -1155,8 +1185,15 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
   const tz = new Float32Array(TOTAL);
   const baseSize = new Float32Array(TOTAL);
   const targetSize = new Float32Array(TOTAL);
-  const phase = new Float32Array(TOTAL);
   const delay = new Float32Array(TOTAL);
+  const sinPh1 = new Float32Array(TOTAL);
+  const cosPh1 = new Float32Array(TOTAL);
+  const sinPh13 = new Float32Array(TOTAL);
+  const cosPh13 = new Float32Array(TOTAL);
+  const sinPh07 = new Float32Array(TOTAL);
+  const cosPh07 = new Float32Array(TOTAL);
+  const sinPh17 = new Float32Array(TOTAL);
+  const cosPh17 = new Float32Array(TOTAL);
   const cr = new Uint8Array(TOTAL);
   const cg = new Uint8Array(TOTAL);
   const cb = new Uint8Array(TOTAL);
@@ -1164,8 +1201,9 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
   const pg = new Uint8Array(TOTAL);
   const pb = new Uint8Array(TOTAL);
   const pa = new Float32Array(TOTAL);
-  const cloudCss = new Array(TOTAL);
-  const portraitCss = new Array(TOTAL);
+  const cloudSprite = new Uint16Array(TOTAL);
+  const portraitSprite = new Uint16Array(TOTAL);
+  const ringCloudCss = CLOUD_PALETTE.map(([r, g, b]) => `rgb(${r},${g},${b})`);
 
   let vw = Math.max(window.innerWidth, 320);
   let vh = Math.max(window.innerHeight, 480);
@@ -1204,27 +1242,40 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
     vh = Math.max(window.innerHeight, 480);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (canvas && ctx) {
-      canvas.width = Math.round(vw * dpr);
-      canvas.height = Math.round(vh * dpr);
+      const nextW = Math.round(vw * dpr);
+      const nextH = Math.round(vh * dpr);
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     measureMascotRect();
   };
 
-  // Initialize 3D ambient coordinates + graceful fallback chibi silhouette targets.
+  // Initialize 3D ambient coordinates + precomputed phase trig tables + fallback chibi targets.
   for (let i = 0; i < TOTAL; i += 1) {
-    const pal = CLOUD_PALETTE[i % 4];
+    const palIndex = i & 3;
+    const pal = CLOUD_PALETTE[palIndex];
     cr[i] = pal[0];
     cg[i] = pal[1];
     cb[i] = pal[2];
-    cloudCss[i] = `rgb(${pal[0]},${pal[1]},${pal[2]})`;
+    cloudSprite[i] = 512 + palIndex;
 
     sx[i] = (rand() - 0.5) * vw * 1.42;
     sy[i] = (rand() - 0.5) * vh * 1.34;
     sz[i] = 45 + rand() * 480;
-    phase[i] = rand() * TAU;
-    baseSize[i] = i < RING_COUNT ? 2.6 : 1.15 + rand() * 1.45;
-    delay[i] = i < RING_COUNT ? 0.03 + (i / RING_COUNT) * 0.14 : rand() * 0.38;
+    const ph = rand() * TAU;
+    sinPh1[i] = Math.sin(ph);
+    cosPh1[i] = Math.cos(ph);
+    sinPh13[i] = Math.sin(ph * 1.3);
+    cosPh13[i] = Math.cos(ph * 1.3);
+    sinPh07[i] = Math.sin(ph * 0.7);
+    cosPh07[i] = Math.cos(ph * 0.7);
+    sinPh17[i] = Math.sin(ph * 1.7);
+    cosPh17[i] = Math.cos(ph * 1.7);
+    baseSize[i] = i < RING_COUNT ? 2.6 : 1.2 + rand() * 1.5;
+    delay[i] = i < RING_COUNT ? 0.03 + (i / RING_COUNT) * 0.14 : rand() * 0.36;
 
     // Fallback silhouette (head + coat bell) replaced as soon as mascotImg decodes.
     const isHead = i % 10 < 6;
@@ -1233,12 +1284,12 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
     tx[i] = 0.5 + Math.cos(angle) * rad * (isHead ? 0.24 : 0.28);
     ty[i] = isHead ? 0.36 + Math.sin(angle) * rad * 0.22 : 0.72 + Math.sin(angle) * rad * 0.2;
     tz[i] = (0.5 - rad) * 24;
-    targetSize[i] = 1.85;
+    targetSize[i] = 1.95;
     pr[i] = pal[0];
     pg[i] = pal[1];
     pb[i] = pal[2];
     pa[i] = 0.88;
-    portraitCss[i] = cloudCss[i];
+    portraitSprite[i] = cloudSprite[i];
   }
 
   const sampleMascotSilhouette = () => {
@@ -1286,25 +1337,27 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
             db *= 0.87;
           }
 
+          const rr = Math.max(0, Math.min(255, Math.round(dr)));
+          const gg = Math.max(0, Math.min(255, Math.round(dg)));
+          const bb = Math.max(0, Math.min(255, Math.round(db)));
           const entry = {
             nx,
             ny,
             nz: ((255 - lum) / 255 - 0.35) * 26,
-            r: Math.max(0, Math.min(255, Math.round(dr))),
-            g: Math.max(0, Math.min(255, Math.round(dg))),
-            b: Math.max(0, Math.min(255, Math.round(db))),
+            r: rr,
+            g: gg,
+            b: bb,
             a: Math.min(0.96, (a / 255) * (isEdge ? 0.96 : 0.88)),
-            s: isEdge ? 1.95 : 1.7 + (1 - lum / 255) * 0.55
+            s: isEdge ? 2.1 : 1.82 + (1 - lum / 255) * 0.58,
+            slot: getPortraitSprite(rr, gg, bb)
           };
           candidates.push(entry);
-          // Duplicate silhouette boundary entries once so contours read crisply.
           if (isEdge) candidates.push(entry);
         }
       }
 
       if (candidates.length > 80) {
         portraitSampled = true;
-        // Deterministic Fisher-Yates shuffle + even stride across all silhouette candidates.
         for (let i = candidates.length - 1; i > 0; i -= 1) {
           const j = Math.floor(rand() * (i + 1));
           const tmp = candidates[i];
@@ -1322,7 +1375,7 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
           pb[i] = pick.b;
           pa[i] = pick.a;
           targetSize[i] = pick.s;
-          portraitCss[i] = `rgb(${pick.r},${pick.g},${pick.b})`;
+          portraitSprite[i] = pick.slot;
         }
       }
     } catch {
@@ -1333,6 +1386,7 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
   resizeCanvas();
   if (mascotImg?.complete && mascotImg.naturalWidth > 0) sampleMascotSilhouette();
   else mascotImg?.addEventListener("load", sampleMascotSilhouette, { once: true });
+  document.fonts?.ready.then(() => { if (!settled) measureMascotRect(); });
 
   requestAnimationFrame(() => {
     if (settled) return;
@@ -1365,6 +1419,7 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
     if (settled) return;
     cancelAnimationFrame(overtureFrame);
     clearTimeout(safetyTimer);
+    clearTimeout(cleanupTimer);
     window.removeEventListener("keydown", onOvertureKey);
     try { sessionStorage.setItem("u1x-overture", "1"); } catch { /* Optional session hint */ }
     if (immediate || reduceMotion.matches) {
@@ -1376,7 +1431,7 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
     if (canvas) canvas.dataset.dissolve = "true";
     rootEl.dataset.overture = "revealing";
     triggerCrystallize();
-    cleanupTimer = setTimeout(completeOverture, 620);
+    cleanupTimer = setTimeout(completeOverture, 600);
   };
 
   const onOvertureKey = (event) => {
@@ -1416,26 +1471,21 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
       if (halo) halo.dataset.releasing = "true";
     }
 
-    // Re-measure chibi layout box right before particles lock onto her coordinates.
-    if (!mascotMeasuredAtMorph && elapsed >= 3040) {
+    if (!mascotMeasuredAtMorph && elapsed >= 3020) {
       mascotMeasuredAtMorph = true;
-      sampleMascotSilhouette();
+      if (!portraitSampled) sampleMascotSilhouette();
       measureMascotRect();
     }
 
-    // Beat 4: Dissolve backdrop & unleash optical de-blur typography ("AI for biology") + header.
+    // Beat 4: Dissolve backdrop & unleash composited hero typography + header.
     if (!revealingStarted && elapsed >= 3920) {
       revealingStarted = true;
       rootEl.dataset.overture = "revealing";
     }
 
-    // Beat 5: Cross-fade high-res articulated chibi rig underneath converged pastel pointillism.
-    if (!crystallized && elapsed >= 4740) {
+    // Beat 5: Cross-fade high-res chibi rig directly underneath converged pastel silhouette.
+    if (!crystallized && elapsed >= 4700) {
       triggerCrystallize();
-    }
-    if (!dissolving && elapsed >= 4920) {
-      dissolving = true;
-      if (canvas) canvas.dataset.dissolve = "true";
     }
 
     if (ctx) {
@@ -1452,33 +1502,49 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
       const formation = clamp01((elapsed - 3100) / 1720);
       const ringRadius = (vw <= 460 ? 46 : 58) * (0.74 + 0.26 * ringIntro);
 
+      // Frame-level trig constants replace 6,400+ per-particle Math.sin/Math.cos calls.
+      const s068 = Math.sin(tSec * 0.68), c068 = Math.cos(tSec * 0.68);
+      const s058 = Math.sin(tSec * 0.58), c058 = Math.cos(tSec * 0.58);
+      const s050 = Math.sin(tSec * 0.5), c050 = Math.cos(tSec * 0.5);
+      const s230 = Math.sin(tSec * 2.3), c230 = Math.cos(tSec * 2.3);
+
       for (let i = TOTAL - 1; i >= 0; i -= 1) {
         const d = delay[i];
-        const localForm = clamp01((formation - d) / (1 - d));
-        const formEase = easeOutCubic(localForm);
+        const localForm = formation <= d ? 0 : formation >= 1 ? 1 : (formation - d) / (1 - d);
+        const formEase = localForm <= 0 ? 0 : localForm >= 1 ? 1 : easeOutCubic(localForm);
         const cloudWeight = 1 - formEase;
-
-        // Ambient 3D drift gradually stills as particles converge into the chibi researcher.
-        const ph = phase[i];
-        const driftX = Math.sin(tSec * 0.68 + ph) * 14 * cloudWeight;
-        const driftY = Math.cos(tSec * 0.58 + ph * 1.3) * 12 * cloudWeight;
-        const driftZ = Math.sin(tSec * 0.5 + ph * 0.7) * 24 * cloudWeight;
 
         const targetX = (tx[i] - 0.5) * mWidth;
         const targetY = (ty[i] - 0.5) * mHeight;
         const targetZ = tz[i];
 
-        const lx = (sx[i] + driftX) * cloudWeight + targetX * formEase;
-        const ly = (sy[i] + driftY) * cloudWeight + targetY * formEase;
-        const lz = (sz[i] + driftZ) * cloudWeight + targetZ * formEase;
+        let rx, ry, rz;
+        if (cloudWeight <= 0.0005) {
+          rx = targetX;
+          ry = targetY;
+          rz = targetZ;
+        } else {
+          const driftX = (s068 * cosPh1[i] + c068 * sinPh1[i]) * 14 * cloudWeight;
+          const driftY = (c058 * cosPh13[i] - s058 * sinPh13[i]) * 12 * cloudWeight;
+          const driftZ = (s050 * cosPh07[i] + c050 * sinPh07[i]) * 24 * cloudWeight;
+          const lx = (sx[i] + driftX) * cloudWeight + targetX * formEase;
+          const ly = (sy[i] + driftY) * cloudWeight + targetY * formEase;
+          const lz = (sz[i] + driftZ) * cloudWeight + targetZ * formEase;
 
-        // C1-continuous 3D Y-axis vortex swirl: 0 rad in ambient cloud -> helical arc -> 0 rad at target.
-        const swirl = Math.sin(localForm * Math.PI) * (1 - localForm * 0.32) * 1.65;
-        const cosS = Math.cos(swirl);
-        const sinS = Math.sin(swirl);
-        const rx = lx * cosS - lz * sinS;
-        const rz = lx * sinS + lz * cosS;
-        const ry = ly + Math.sin(localForm * Math.PI) * Math.cos(ph) * 14;
+          if (localForm <= 0.0005) {
+            rx = lx;
+            ry = ly;
+            rz = lz;
+          } else {
+            const sinArc = Math.sin(localForm * Math.PI);
+            const swirl = sinArc * (1 - localForm * 0.32) * 1.65;
+            const cosS = Math.cos(swirl);
+            const sinS = Math.sin(swirl);
+            rx = lx * cosS - lz * sinS;
+            rz = lx * sinS + lz * cosS;
+            ry = ly + sinArc * cosPh1[i] * 14;
+          }
+        }
 
         const persp = fov / Math.max(140, fov + rz);
         const ax = cx + (mcx - cx) * formEase;
@@ -1500,24 +1566,25 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
           const r = morphR * (1 - ringMix) + ringPearlR * ringMix;
           const ringAlpha = (0.42 + wave * 0.54) * ringIntro;
           const alpha = pa[i] * (1 - ringMix) + ringAlpha * ringMix;
+          const palCss = ringCloudCss[i & 3];
 
-          // Soft pastel halo + pearl core + white specular glint on wave crests.
           if (ringMix > 0.18 && wave > 0.25) {
             ctx.globalAlpha = alpha * 0.22 * ringMix;
-            ctx.fillStyle = cloudCss[i];
+            ctx.fillStyle = palCss;
             ctx.beginPath();
             ctx.arc(px, py, r * 2.15, 0, TAU);
             ctx.fill();
           }
+          const slot = formEase <= 0.02
+            ? cloudSprite[i]
+            : formEase >= 0.98
+              ? portraitSprite[i]
+              : (((cr[i] * cloudWeight + pr[i] * formEase) >> 5) << 6)
+                | (((cg[i] * cloudWeight + pg[i] * formEase) >> 5) << 3)
+                | ((cb[i] * cloudWeight + pb[i] * formEase) >> 5);
+          const half = r * SPRITE_SCALE;
           ctx.globalAlpha = alpha;
-          ctx.fillStyle = formEase <= 0.01
-            ? cloudCss[i]
-            : formEase >= 0.99
-              ? portraitCss[i]
-              : `rgb(${(cr[i] * cloudWeight + pr[i] * formEase) | 0},${(cg[i] * cloudWeight + pg[i] * formEase) | 0},${(cb[i] * cloudWeight + pb[i] * formEase) | 0})`;
-          ctx.beginPath();
-          ctx.arc(px, py, r, 0, TAU);
-          ctx.fill();
+          ctx.drawImage(atlas, spriteU[slot], spriteV[slot], CELL, CELL, px - half, py - half, half * 2, half * 2);
 
           if (ringMix > 0.25 && wave > 0.45) {
             ctx.globalAlpha = 0.72 * ringMix * wave;
@@ -1529,40 +1596,54 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
           continue;
         }
 
-        // Cull offscreen ambient particles early to save fill bandwidth.
         if (px < -12 || px > vw + 12 || py < -12 || py > vh + 12) continue;
 
-        const twinkle = 0.3 + 0.42 * (0.5 + 0.5 * Math.sin(tSec * 2.3 + ph * 1.7));
-        let cloudAlpha = twinkle * Math.min(1, persp * 1.08);
-        // Keep center spinner & "0%->100%" counter completely unoccluded while ring is active.
-        if (ringMix > 0.1) {
-          const dxC = px - cx, dyC = py - cy;
-          const distSq = dxC * dxC + dyC * dyC;
-          if (distSq < 7400) {
-            const clear = Math.max(0, (Math.sqrt(distSq) - 38) / 48);
-            cloudAlpha *= 1 - ringMix * (1 - clear);
+        let alpha;
+        if (cloudWeight <= 0.0005) {
+          alpha = pa[i];
+        } else {
+          const twinkle = 0.3 + 0.42 * (0.5 + 0.5 * (s230 * cosPh17[i] + c230 * sinPh17[i]));
+          let cloudAlpha = twinkle * Math.min(1, persp * 1.08);
+          if (ringMix > 0.1) {
+            const dxC = px - cx, dyC = py - cy;
+            const distSq = dxC * dxC + dyC * dyC;
+            if (distSq < 7400) {
+              const clear = Math.max(0, (Math.sqrt(distSq) - 38) / 48);
+              cloudAlpha *= 1 - ringMix * (1 - clear);
+            }
           }
+          alpha = cloudAlpha * cloudWeight + pa[i] * formEase;
         }
-
-        const alpha = cloudAlpha * cloudWeight + pa[i] * formEase;
         if (alpha < 0.025) continue;
 
         const r = (baseSize[i] * persp) * cloudWeight + (targetSize[i] * scaleFactor) * formEase;
+        const slot = formEase <= 0.02
+          ? cloudSprite[i]
+          : formEase >= 0.98
+            ? portraitSprite[i]
+            : (((cr[i] * cloudWeight + pr[i] * formEase) >> 5) << 6)
+              | (((cg[i] * cloudWeight + pg[i] * formEase) >> 5) << 3)
+              | ((cb[i] * cloudWeight + pb[i] * formEase) >> 5);
+        const half = r * SPRITE_SCALE;
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = formEase <= 0.01
-          ? cloudCss[i]
-          : formEase >= 0.99
-            ? portraitCss[i]
-            : `rgb(${(cr[i] * cloudWeight + pr[i] * formEase) | 0},${(cg[i] * cloudWeight + pg[i] * formEase) | 0},${(cb[i] * cloudWeight + pb[i] * formEase) | 0})`;
-        ctx.beginPath();
-        ctx.arc(px, py, r, 0, TAU);
-        ctx.fill();
+        ctx.drawImage(atlas, spriteU[slot], spriteV[slot], CELL, CELL, px - half, py - half, half * 2, half * 2);
       }
       ctx.globalAlpha = 1;
     }
 
-    if (elapsed < 5520) overtureFrame = requestAnimationFrame(renderOverture);
-    else completeOverture();
+    // Once formation reaches 100% (elapsed >= 4840ms), every particle is stationary at its
+    // converged portrait coordinate: freeze the bitmap and let the GPU compositor dissolve it
+    // at 0% JS/Canvas cost for a seamless handoff to the homepage.
+    if (elapsed >= 4840) {
+      if (!dissolving) {
+        dissolving = true;
+        if (canvas) canvas.dataset.dissolve = "true";
+      }
+      cleanupTimer = setTimeout(completeOverture, 600);
+      return;
+    }
+
+    overtureFrame = requestAnimationFrame(renderOverture);
   };
 
   const safetyTimer = setTimeout(() => skipOverture(true), 7400);
@@ -1577,16 +1658,19 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
   delete document.documentElement.dataset.overture;
 }
 
-// Homepage Act II: Interactive Expanding Accordion Triptych
+// Homepage Act II: Triptych Card Highlight
 const workTriptych = document.querySelector("[data-work-triptych]");
 if (workTriptych) {
   const workCards = [...workTriptych.querySelectorAll("[data-work-card]")];
+  let activeWork = workCards.find((card) => card.classList.contains("is-active")) || null;
   const activateWorkCard = (target) => {
+    if (target === activeWork) return;
+    activeWork = target;
     workCards.forEach((card) => card.classList.toggle("is-active", card === target));
   };
   workCards.forEach((card) => {
     card.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "touch" && fineHover.matches) activateWorkCard(card);
+      if (!isScrolling && event.pointerType !== "touch" && fineHover.matches) activateWorkCard(card);
     });
     card.addEventListener("focusin", () => activateWorkCard(card));
   });
@@ -1594,12 +1678,14 @@ if (workTriptych) {
 
 // Homepage Scroll Progress Bar, 4-Act Chapter Rail & Scroll-Scrub Depth
 if (document.body.classList.contains("page-home")) {
-  const rootEl = document.documentElement;
+  const scrollBarFill = document.querySelector("[data-home-scroll-bar]");
+  const chapterRailFill = document.querySelector("[data-chapter-fill]");
   const chapterSections = [...document.querySelectorAll("[data-home-chapter]")];
   const railLinks = [...document.querySelectorAll("[data-chapter-target]")];
   const scrubSections = [...document.querySelectorAll("[data-scroll-scrub]")];
   let scrollFrame = 0, metricsDirty = true;
   let maxScroll = 1, viewH = innerHeight;
+  let lastProgressText = "", lastActiveChapterId = null;
   let chapterOffsets = [], scrubOffsets = [];
 
   const measureHomeScroll = () => {
@@ -1611,7 +1697,7 @@ if (document.body.classList.contains("page-home")) {
     }));
     scrubOffsets = scrubSections.map((section) => {
       const rect = section.getBoundingClientRect();
-      return { node: section, top: rect.top + scrollY, height: rect.height };
+      return { node: section, top: rect.top + scrollY, height: rect.height, lastValue: "" };
     });
     metricsDirty = false;
   };
@@ -1622,7 +1708,14 @@ if (document.body.classList.contains("page-home")) {
     if (metricsDirty) measureHomeScroll();
     const y = scrollY;
     const progress = Math.max(0, Math.min(1, y / maxScroll));
-    rootEl.style.setProperty("--home-progress", progress.toFixed(4));
+    const progressText = progress.toFixed(4);
+    // Write directly to the two leaf progress indicators instead of documentElement,
+    // avoiding full-document inherited custom property invalidation on every scroll frame.
+    if (progressText !== lastProgressText) {
+      lastProgressText = progressText;
+      if (scrollBarFill) scrollBarFill.style.transform = `scaleX(${progressText})`;
+      if (chapterRailFill) chapterRailFill.style.transform = `scaleY(${progressText})`;
+    }
 
     if (chapterOffsets.length && railLinks.length) {
       const triggerLine = y + viewH * 0.36;
@@ -1631,20 +1724,27 @@ if (document.body.classList.contains("page-home")) {
         if (item.top <= triggerLine) activeId = item.id;
       }
       if (y >= maxScroll - 8) activeId = chapterOffsets.at(-1).id;
-      railLinks.forEach((link) => {
-        const active = link.dataset.chapterTarget === activeId;
-        link.classList.toggle("is-active", active);
-        if (active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
+      if (activeId !== lastActiveChapterId) {
+        lastActiveChapterId = activeId;
+        railLinks.forEach((link) => {
+          const active = link.dataset.chapterTarget === activeId;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }
     }
 
     if (!reduceMotion.matches) {
-      scrubOffsets.forEach(({ node, top }) => {
+      scrubOffsets.forEach((entryObj) => {
+        const { node, top } = entryObj;
         const entry = Math.max(0, Math.min(1, (y + viewH - top) / (viewH * 0.58)));
-        const eased = 1 - Math.pow(1 - entry, 2.4);
-        node.dataset.scrubReady = "true";
-        node.style.setProperty("--scrub", eased.toFixed(3));
+        const easedText = (1 - Math.pow(1 - entry, 2.4)).toFixed(3);
+        if (node.dataset.scrubReady !== "true") node.dataset.scrubReady = "true";
+        if (entryObj.lastValue !== easedText) {
+          entryObj.lastValue = easedText;
+          node.style.setProperty("--scrub", easedText);
+        }
       });
     }
   };
@@ -1694,7 +1794,7 @@ if (tiltCards.length) {
   };
   tiltCards.forEach((card) => {
     card.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
+      if (isScrolling || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
       if (tiltActive && tiltActive !== card) resetTilt();
       tiltActive = card;
       tiltRect = card.getBoundingClientRect();
@@ -1713,9 +1813,9 @@ if (tiltCards.length) {
   reduceMotion.addEventListener("change", resetTilt);
 }
 
-// Collector shelves (Gamer & Anime): diagonal deal-in cascade plus a delegated,
-// pointer-tracked 3D tilt and foil sheen. One listener set per grid serves every
-// card; bounds are cached on entry and all writes are batched into one frame.
+// Collector shelves (Gamer & Anime): above-the-fold cards paint immediately without
+// concealing initial viewport content; below-the-fold cards deal in smoothly and
+// release their CSS animations once settled.
 const collectionGrids = [...document.querySelectorAll("[data-collection-grid]")];
 if (collectionGrids.length) {
   const cardSelector = "[data-collect-card]";
@@ -1725,14 +1825,22 @@ if (collectionGrids.length) {
   const revealAllCards = () => {
     dealObserver?.disconnect();
     dealObserver = null;
-    allCards.forEach((card) => { card.dataset.collect = "in"; });
+    allCards.forEach((card) => {
+      card.dataset.collect = "done";
+      card.style.removeProperty("--deal-delay");
+    });
   };
 
   if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    // Batch-read initial viewport visibility before arming [data-collect-armed="true"].
+    const foldLimit = innerHeight - 16;
+    const initialStates = allCards.map((card) => ({
+      card,
+      visible: card.getBoundingClientRect().top < foldLimit && card.dataset.collectCard !== "summon"
+    }));
     dealObserver = new IntersectionObserver((entries) => {
       const arriving = entries.filter((entry) => entry.isIntersecting);
       if (!arriving.length) return;
-      // Order the batch by visual row, then column, to send a diagonal wave across the shelf.
       arriving.sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left));
       let row = -1, column = 0, rowTop = -Infinity, summonIndex = 0;
       arriving.forEach((entry) => {
@@ -1740,21 +1848,28 @@ if (collectionGrids.length) {
         const { top } = entry.boundingClientRect;
         if (top - rowTop > 12) { row += 1; column = 0; rowTop = top; } else column += 1;
         const delay = card.dataset.collectCard === "summon"
-          ? Math.min(900, summonIndex++ * 120)
-          : Math.min(640, (row * 2 + column) * 34);
+          ? Math.min(600, summonIndex++ * 95)
+          : Math.min(220, (row * 2 + column) * 24);
         card.style.setProperty("--deal-delay", `${delay}ms`);
         card.dataset.collect = "in";
+        card.addEventListener("animationend", () => {
+          card.dataset.collect = "done";
+          card.style.removeProperty("--deal-delay");
+        }, { once: true });
         dealObserver?.unobserve(card);
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+    }, { rootMargin: "0px 0px -4% 0px", threshold: 0.01 });
+    initialStates.forEach(({ card, visible }) => {
+      if (visible) card.dataset.collect = "done";
+      else dealObserver.observe(card);
+    });
     collectionGrids.forEach((grid) => { grid.dataset.collectArmed = "true"; });
-    allCards.forEach((card) => dealObserver.observe(card));
   }
   reduceMotion.addEventListener("change", () => { if (reduceMotion.matches) revealAllCards(); });
   window.addEventListener("pagehide", () => { if (dealObserver) revealAllCards(); });
 
   let tiltCard = null, tiltRect = null, tiltPoint = null, tiltFrame = 0;
-  const canTilt = (event) => event.pointerType !== "touch" && fineHover.matches && !reduceMotion.matches && enhancementsActive;
+  const canTilt = (event) => !isScrolling && event.pointerType !== "touch" && fineHover.matches && !reduceMotion.matches && enhancementsActive;
   const paintCardTilt = () => {
     tiltFrame = 0;
     if (!tiltCard || !tiltRect || !tiltPoint) return;
@@ -1779,23 +1894,23 @@ if (collectionGrids.length) {
   };
 
   collectionGrids.forEach((grid) => {
-    const trackCard = (event) => {
+    grid.addEventListener("pointerover", (event) => {
       if (!canTilt(event)) return;
       const card = event.target.closest(cardSelector);
-      if (!card || !grid.contains(card)) return;
-      if (card !== tiltCard) {
-        releaseCardTilt();
-        tiltCard = card;
-        tiltRect = card.getBoundingClientRect();
-        card.dataset.tilting = "true";
-      } else if (!tiltRect) {
-        tiltRect = card.getBoundingClientRect();
-      }
+      if (!card || !grid.contains(card) || card === tiltCard) return;
+      releaseCardTilt();
+      tiltCard = card;
+      tiltRect = card.getBoundingClientRect();
+      card.dataset.tilting = "true";
       tiltPoint = { x: event.clientX, y: event.clientY };
       queueCardTilt();
-    };
-    grid.addEventListener("pointerover", trackCard);
-    grid.addEventListener("pointermove", trackCard, { passive: true });
+    });
+    // O(1) pointer tracking without closest() DOM traversal on 1,000 Hz mouse move events.
+    grid.addEventListener("pointermove", (event) => {
+      if (!tiltCard || isScrolling || event.pointerType === "touch") return;
+      tiltPoint = { x: event.clientX, y: event.clientY };
+      queueCardTilt();
+    }, { passive: true });
     grid.addEventListener("pointerout", (event) => {
       if (tiltCard && !tiltCard.contains(event.relatedTarget)) releaseCardTilt();
     });
@@ -1833,7 +1948,7 @@ if (magneticControls.length) {
   };
   magneticControls.forEach((node) => {
     node.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
+      if (isScrolling || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
       if (magNode && magNode !== node) resetMagnetic();
       magNode = node;
       magRect = node.getBoundingClientRect();
@@ -1851,60 +1966,3 @@ if (magneticControls.length) {
   window.addEventListener("scroll", resetMagnetic, { passive: true });
   reduceMotion.addEventListener("change", resetMagnetic);
 }
-
-// Spring-Physics Kawaii Glass Cursor Halo (Homepage, fine-pointer only, 0% idle CPU)
-const homeCursor = document.querySelector("[data-home-cursor]");
-if (homeCursor) {
-  const pos = { x: innerWidth / 2, y: innerHeight / 2 };
-  const goal = { ...pos };
-  let cursorFrame = 0, cursorVisible = false, lastCursorTime = 0;
-  const cursorAllowed = () => enhancementsActive && !document.hidden && fineHover.matches && !reduceMotion.matches;
-  const renderCursor = () => {
-    homeCursor.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0)`;
-  };
-  const hideCursor = () => {
-    cancelAnimationFrame(cursorFrame);
-    cursorFrame = 0;
-    cursorVisible = false;
-    lastCursorTime = 0;
-    delete homeCursor.dataset.visible;
-    delete homeCursor.dataset.interactive;
-  };
-  const stepCursor = (timestamp) => {
-    cursorFrame = 0;
-    if (!cursorVisible || !cursorAllowed()) { hideCursor(); return; }
-    const elapsed = lastCursorTime ? Math.min(64, timestamp - lastCursorTime) : 1000 / 60;
-    lastCursorTime = timestamp;
-    const blend = 1 - Math.exp(-elapsed / 52);
-    pos.x += (goal.x - pos.x) * blend;
-    pos.y += (goal.y - pos.y) * blend;
-    const moving = Math.hypot(goal.x - pos.x, goal.y - pos.y) > 0.18;
-    if (!moving) { pos.x = goal.x; pos.y = goal.y; }
-    renderCursor();
-    if (moving) cursorFrame = requestAnimationFrame(stepCursor);
-    else lastCursorTime = 0;
-  };
-  window.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || !cursorAllowed()) return;
-    goal.x = event.clientX;
-    goal.y = event.clientY;
-    const interactive = Boolean(event.target?.closest?.("a, button, summary, [data-work-card]"));
-    homeCursor.dataset.interactive = String(interactive);
-    if (!cursorVisible) {
-      pos.x = goal.x;
-      pos.y = goal.y;
-      renderCursor();
-      cursorVisible = true;
-      homeCursor.dataset.visible = "true";
-      return;
-    }
-    if (!cursorFrame) cursorFrame = requestAnimationFrame(stepCursor);
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", hideCursor);
-  window.addEventListener("blur", hideCursor);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) hideCursor(); });
-  fineHover.addEventListener("change", hideCursor);
-  reduceMotion.addEventListener("change", hideCursor);
-}
-
-import "./literature.js";
