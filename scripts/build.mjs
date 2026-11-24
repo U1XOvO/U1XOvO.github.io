@@ -100,16 +100,23 @@ function layout({ title, description, pathname, content, pageClass = "", languag
     <link rel="canonical" href="${canonical}">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css">${pageClass === "page-home" ? `\n    <script>try{const n=performance.getEntriesByType("navigation")[0]?.type;if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&(n==="reload"||!sessionStorage.getItem("u1x-overture"))){document.documentElement.dataset.overture="active"}}catch{}</script>` : ""}
     <title>${escapeHtml(pageTitle)}</title>
   </head>
   <body${pageClass ? ` class="${escapeHtml(pageClass)}"` : ""} data-ambiance="${({ "page-projects": "pink", "page-library": "blue", "page-paper": "mint", "page-acgn": "lavender", "page-anime": "lavender" })[pageClass] || "mint"}">
     <a class="skip-link" href="#main">${escapeHtml(ui.skipLink)}</a>
+    <div class="site-ambient" aria-hidden="true">
+      <span class="ambient-orb ambient-orb-blush"></span>
+      <span class="ambient-orb ambient-orb-sky"></span>
+      <span class="ambient-orb ambient-orb-mint"></span>
+      <span class="ambient-orb ambient-orb-lavender"></span>
+      <span class="ambient-grid"></span>
+    </div>
     <div class="site-pointer-glow" data-pointer-glow aria-hidden="true"><span data-pointer-glow-orb></span></div>
-    <header class="site-header shell">
+    <header class="site-header shell" data-site-header>
       <a class="brand" href="/" aria-label="${escapeHtml(ui.brandLabel)}">
         <span class="brand-mark" aria-hidden="true">U</span>
-        <span>U1X<span class="brand-dot">.</span></span>
+        <span class="brand-wordmark">U1X<span class="brand-dot">.</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span><span class="sr-only">${escapeHtml(ui.navToggle)}</span>
@@ -118,8 +125,9 @@ function layout({ title, description, pathname, content, pageClass = "", languag
     </header>
     <main id="main">${content}</main>
     <footer class="site-footer shell" data-site-footer>
-      <div class="footer-bottom"><p>© ${new Date().getFullYear()} ${escapeHtml(profile.name)}</p>
-        <p class="footer-clock"><span>${escapeHtml(ui.localTime)}</span><time data-local-clock>UTC+08:00</time></p>
+      <div class="footer-bottom">
+        <p class="footer-brand-copy"><span class="footer-sparkle" aria-hidden="true">✦</span><span>© ${new Date().getFullYear()} ${escapeHtml(profile.name)}</span></p>
+        <p class="footer-clock"><span class="footer-clock-dot" aria-hidden="true"></span><span>${escapeHtml(ui.localTime)}</span><time data-local-clock>UTC+08:00</time></p>
         <a class="footer-github" href="${escapeHtml(profile.github)}" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
@@ -142,13 +150,19 @@ const projectVisual = (project) => {
 const homeProjectCards = profile.featuredProjectIds.map((id, index) => {
   const project = projectsData.projects.find((entry) => entry.id === id);
   if (!project) throw new Error(`Unknown featured project: ${id}`);
-  return `<article class="home-work-card tone-${["blue", "green", "pink"][index % 3]}" data-reveal>
+  const tags = project.tags.slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("");
+  return `<article class="home-work-card tone-${["blue", "green", "pink"][index % 3]}${index === 0 ? " is-active" : ""}" data-reveal data-spotlight data-work-card>
     ${projectVisual(project)}<div class="home-work-content">
-    <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><a class="text-link" href="/projects/#${escapeHtml(project.id)}">Explore project</a></div>
+    <div class="home-work-tags">${tags}</div>
+    <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><a class="text-link" href="/projects/#${escapeHtml(project.id)}" data-magnetic>Explore project</a></div>
   </article>`;
 }).join("");
 const homePaper = papersData.papers.find(({ id }) => id === profile.featuredPaperId);
 if (!homePaper) throw new Error(`Unknown featured publication: ${profile.featuredPaperId}`);
+const homePortalTopics = literature.topics
+  .filter(({ id }) => id !== "all")
+  .map((topic, index) => `<a class="portal-topic-pill tone-${escapeHtml(topic.tone)}" style="--pill-index:${index}" href="/library/?topic=${escapeHtml(topic.id)}" data-magnetic><span>${escapeHtml(topic.label)}</span><strong>${topic.count}</strong></a>`)
+  .join("");
 const heroMascot = `<span class="hero-mascot-entry" data-mascot-entry>
   <span class="hero-mascot-effects" aria-hidden="true">
     <span class="mascot-arrival-flash"></span><span class="mascot-arrival-ring"></span>
@@ -177,10 +191,35 @@ const home = layout({
   pathname: "/",
   pageClass: "page-home",
   content: `
-    <div class="hero-scroll" data-hero-scroll data-section-ambiance="mint">
-    <section class="home-profile editorial-hero shell" data-hero-playground data-glass-lab aria-labelledby="profile-title">
+    <div class="home-overture" data-home-overture>
+      <div class="overture-backdrop" aria-hidden="true">
+        <span class="overture-grain"></span>
+      </div>
+      <canvas class="overture-particle-canvas" data-overture-canvas aria-hidden="true"></canvas>
+      <div class="overture-center" aria-hidden="true">
+        <span class="overture-ring-halo" data-overture-halo></span>
+        <span class="overture-count" data-overture-counter>0%</span>
+      </div>
+      <button class="overture-skip" type="button" data-overture-skip aria-label="Skip intro animation">Skip <span aria-hidden="true">✦</span></button>
+    </div>
+    <div class="home-scroll-bar" aria-hidden="true"><span data-home-scroll-bar></span></div>
+    <div class="home-cursor" data-home-cursor aria-hidden="true"><span class="home-cursor-ring"></span></div>
+    <nav class="home-chapter-rail" data-home-rail aria-label="Homepage chapters">
+      <span class="chapter-rail-track" aria-hidden="true"><span data-chapter-fill></span></span>
+      <a class="chapter-rail-link is-active" href="#hero-stage" data-chapter-target="hero" data-magnetic aria-current="location"><span class="chapter-rail-num">01</span><span class="chapter-rail-label">Profile</span></a>
+      <a class="chapter-rail-link" href="#home-work-section" data-chapter-target="work" data-magnetic><span class="chapter-rail-num">02</span><span class="chapter-rail-label">${escapeHtml(profile.workHeading)}</span></a>
+      <a class="chapter-rail-link" href="#home-publication-section" data-chapter-target="paper" data-magnetic><span class="chapter-rail-num">03</span><span class="chapter-rail-label">Paper</span></a>
+      <a class="chapter-rail-link" href="#home-library-section" data-chapter-target="library" data-magnetic><span class="chapter-rail-num">04</span><span class="chapter-rail-label">Literature</span></a>
+    </nav>
+    <div class="hero-scroll" data-hero-scroll data-section-ambiance="mint" data-home-chapter="hero">
+    <section class="home-profile editorial-hero shell" id="hero-stage" data-hero-playground data-glass-lab aria-labelledby="profile-title">
       <div class="lab-ribbon lab-ribbon-back" aria-hidden="true"><img src="/images/lab-ribbon-back.svg" alt="" width="1400" height="850" decoding="async" fetchpriority="high"></div>
       <div class="lab-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hero-pedestal" aria-hidden="true">
+        <span class="pedestal-ring pedestal-ring-outer"></span>
+        <span class="pedestal-ring pedestal-ring-inner"></span>
+        <span class="pedestal-glow"></span>
+      </div>
       <div class="hero-copy">
         <h1 class="hero-title" id="profile-title" aria-label="${escapeHtml(researchWords.join(" "))}">${researchHeading}</h1>
       </div>
@@ -188,25 +227,53 @@ const home = layout({
       <svg class="lab-energy" viewBox="0 0 1400 850" preserveAspectRatio="none" fill="none" aria-hidden="true"><path data-lab-pulse pathLength="1" d="M-80 642C180 750 353 611 473 343C590 82 802 56 972 207C1140 356 1110 532 963 570C806 610 690 465 810 333C921 212 1178 208 1490 294"/></svg>
       <button class="hero-mascot" type="button" data-hero-remix aria-label="${escapeHtml(profile.heroMascot.interactionLabel)}" title="${escapeHtml(profile.heroMascot.interactionLabel)}" disabled>${heroMascot}</button>
       <p class="sr-only" data-lab-status role="status"></p>
-      <aside class="profile-information hero-profile">
+      <aside class="profile-information hero-profile" data-spotlight data-tilt-card>
+        <span class="holo-glare" aria-hidden="true"></span>
         <a class="hero-avatar" href="${escapeHtml(profile.github)}" rel="noreferrer" aria-label="Open ${escapeHtml(profile.handle)} on GitHub"><img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.avatarAlt)}" width="1149" height="1149" fetchpriority="high" decoding="async"></a>
-        <p class="portrait-caption">Personal profile</p>
-        <div class="identity-copy"><strong>${escapeHtml(profileValues.Name || profile.name)}</strong><span>${escapeHtml(profileValues.Affiliation || "Affiliation to be added")}</span></div>
-        ${profileValues.Location ? `<p class="profile-location">${escapeHtml(profileValues.Location)}</p>` : ""}
-        ${contactEmail ? `<p class="profile-email">email: ${escapeHtml(contactEmail)}</p>` : ""}
+        <div class="profile-details-group">
+          <p class="portrait-caption">Personal profile</p>
+          <div class="identity-copy"><strong>${escapeHtml(profileValues.Name || profile.name)}</strong><span>${escapeHtml(profileValues.Affiliation || "Affiliation to be added")}</span></div>
+          <div class="profile-meta-list">
+            ${profileValues.Location ? `<p class="profile-location">${escapeHtml(profileValues.Location)}</p>` : ""}
+            ${contactEmail ? `<p class="profile-email">email: ${escapeHtml(contactEmail)}</p>` : ""}
+          </div>
+        </div>
       </aside>
+      <a class="hero-scroll-cue" href="#home-work-section" data-magnetic aria-label="Scroll to ${escapeHtml(profile.workHeading)}">
+        <span class="scroll-cue-mouse" aria-hidden="true"><span></span></span>
+        <span>${escapeHtml(profile.workHeading)}</span>
+      </a>
     </section>
     <div class="lab-growth" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M850-20C850 90 500 15 500 150"/><path d="M874-20C874 114 524 39 524 150"/></svg><span></span></div>
     </div>
-    <section class="home-work shell" aria-labelledby="home-work-title" data-section-ambiance="pink">
-      <div class="section-heading editorial-section-heading"><div><h2 id="home-work-title">${escapeHtml(profile.workHeading)}</h2></div></div>
-      <div class="home-work-grid">${homeProjectCards}</div>
+    <section class="home-work shell" id="home-work-section" aria-labelledby="home-work-title" data-section-ambiance="pink" data-home-chapter="work">
+      <div class="section-heading editorial-section-heading">
+        <div class="chapter-heading-group"><span class="chapter-index" aria-hidden="true">02</span><h2 id="home-work-title">${escapeHtml(profile.workHeading)}</h2></div>
+        <a class="text-link" href="/projects/" data-magnetic>Projects</a>
+      </div>
+      <div class="home-work-grid" data-work-triptych>${homeProjectCards}</div>
     </section>
-    <section class="home-publication shell" aria-labelledby="home-publication-title" data-reveal data-section-ambiance="mint">
-      <figure class="home-publication-figure"><img src="${escapeHtml(homePaper.image)}" alt="${escapeHtml(homePaper.imageAlt)}" width="520" height="337" loading="lazy" decoding="async"><figcaption>${escapeHtml(homePaper.imageCredit)}</figcaption></figure>
-      <div class="home-publication-copy"><h2 id="home-publication-title">${escapeHtml(homePaper.title)}</h2><p>${escapeHtml(homePaper.citation)}</p><a class="text-link" href="/paper/">Explore publication</a></div>
+    <section class="home-publication shell" id="home-publication-section" aria-labelledby="home-publication-title" data-reveal data-spotlight data-scroll-scrub data-section-ambiance="mint" data-home-chapter="paper">
+      <figure class="home-publication-figure" data-tilt-card><span class="holo-glare" aria-hidden="true"></span><div class="home-publication-frame"><img src="${escapeHtml(homePaper.image)}" alt="${escapeHtml(homePaper.imageAlt)}" width="520" height="337" loading="lazy" decoding="async"></div><figcaption>${escapeHtml(homePaper.imageCredit)}</figcaption></figure>
+      <div class="home-publication-copy">
+        <div class="home-pub-meta"><span class="chapter-index" aria-hidden="true">03</span><span class="paper-year">${escapeHtml(homePaper.year)}</span><span class="paper-venue">${escapeHtml(homePaper.venue)}</span></div>
+        <h2 id="home-publication-title">${escapeHtml(homePaper.title)}</h2>
+        <p class="home-publication-citation">${escapeHtml(homePaper.citation)}</p>
+        <a class="text-link" href="/paper/" data-magnetic>Explore publication</a>
+      </div>
     </section>
-    <section class="home-library shell" aria-labelledby="home-library-title" data-reveal data-section-ambiance="blue"><div><p class="eyebrow">Reading collection</p><h2 id="home-library-title">${escapeHtml(literature.source.collection.replaceAll("+", " + "))}</h2><p>${literature.records.length} papers · ${literature.topics.filter(({ id }) => id !== "all").length} topics</p></div><a class="button button-quiet" href="/library/">Explore Literature</a></section>`
+    <section class="home-library shell" id="home-library-section" aria-labelledby="home-library-title" data-reveal data-spotlight data-scroll-scrub data-section-ambiance="blue" data-home-chapter="library">
+      <div class="portal-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="home-library-header">
+        <div class="home-library-copy">
+          <div class="chapter-heading-group"><span class="chapter-index" aria-hidden="true">04</span><p class="eyebrow">Reading collection</p></div>
+          <h2 id="home-library-title">${escapeHtml(literature.source.collection.replaceAll("+", " + "))}</h2>
+          <p class="home-library-stats">${literature.records.length} papers · ${literature.topics.filter(({ id }) => id !== "all").length} topics</p>
+        </div>
+        <a class="button button-primary portal-cta" href="/library/" data-magnetic>Explore Literature</a>
+      </div>
+      <div class="portal-topic-cloud" aria-label="Explore literature by topic">${homePortalTopics}</div>
+    </section>`
 });
 
 const pageTitle = (title, sizeClass = "") => `
@@ -229,7 +296,7 @@ const orderAnimeWorks = (works) => [...works].sort((left, right) =>
   right.firstReleased.localeCompare(left.firstReleased) || left.id.localeCompare(right.id, "ja")
 );
 
-const animeCard = (work, variant = "") => `<article class="anime-card${variant ? ` ${variant}` : ""} tone-${escapeHtml(work.tone)}" data-anime-id="${escapeHtml(work.id)}">
+const animeCard = (work, variant = "") => `<article class="anime-card${variant ? ` ${variant}` : ""} tone-${escapeHtml(work.tone)}" data-anime-id="${escapeHtml(work.id)}" data-collect-card${variant ? "=\"summon\"" : ""}>
   <div class="anime-cover">
     ${thumbnailPicture({ image: work.image, alt: `『${work.title}』のキービジュアル` })}
   </div>
@@ -248,7 +315,7 @@ const projectCards = projectsData.projects.length ? projectsData.projects.map((p
   const workflow = `<dl class="project-workflow">${project.workflow.map(({ label, value }) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>`;
   const example = project.example;
   const exampleMarkup = `<figure class="project-showcase-visual">${projectVisual(project)}<figcaption><strong>${escapeHtml(project.cover?.label || example.label)}</strong><p>${escapeHtml(example.caption)}</p></figcaption></figure>`;
-  return `<article class="project-card tone-${["blue", "green", "pink"][index % 3]}" id="${escapeHtml(project.id)}" data-project-item>
+  return `<article class="project-card tone-${["blue", "green", "pink"][index % 3]}" id="${escapeHtml(project.id)}" data-project-item data-spotlight>
     <div class="project-showcase-copy"><div class="project-meta"><span>${String(index + 1).padStart(2, "0")}</span><span>${escapeHtml(project.status)}</span></div>
     <h2>${escapeHtml(project.title)}</h2>
     <p>${escapeHtml(project.description)}</p>
@@ -522,7 +589,7 @@ const shelfCards = acgn.shelves.length ? acgn.shelves.map((shelf) => {
 }).join("") : "";
 
 const gameCards = (games, platform) => games.length
-  ? games.map((game) => `<figure class="game-card ${platform}-game-card">
+  ? games.map((game) => `<figure class="game-card ${platform}-game-card" data-collect-card>
       <div class="game-cover ${platform}-game-cover">
         ${thumbnailPicture({ image: game.image, alt: game.imageAlt })}
       </div>
@@ -554,11 +621,11 @@ const acgnPage = layout({
         <span class="steam-profile-shot"><img class="steam-profile-screenshot" src="${escapeHtml(steamProfile.screenshot)}" alt="${escapeHtml(steamProfile.screenshotAlt)}" width="${steamProfile.screenshotWidth}" height="${steamProfile.screenshotHeight}" decoding="async" draggable="false"></span>
         <span class="steam-profile-action" aria-hidden="true">Steam profile <span>↗</span></span>
       </a>
-      <div class="game-grid" aria-label="Steam game collection">${steamGames}</div>
+      <div class="game-grid" aria-label="Steam game collection" data-collection-grid>${steamGames}</div>
     </section>
     <section class="game-platform switch-platform" aria-labelledby="switch-games-title">
       <h2 class="game-platform-title switch-platform-title" id="switch-games-title" data-reveal>Nintendo Switch</h2>
-      <div class="game-grid" aria-label="Nintendo Switch game collection">${switchGames}</div>
+      <div class="game-grid" aria-label="Nintendo Switch game collection" data-collection-grid>${switchGames}</div>
     </section>
     ${shelfCards ? `<section class="shelf-grid" aria-label="Other ACGN collection categories">${shelfCards}</section>` : ""}
   </div>`
@@ -584,13 +651,13 @@ const animePage = layout({
         <p class="anime-deity-label">${escapeHtml(anime.deity.heading)}</p>
         <h2 id="anime-deity-title">${escapeHtml(anime.deity.title)}</h2>
       </div>
-      <div class="anime-grid anime-deity-grid" aria-label="${escapeHtml(anime.deity.title)}">${animeDeityCards}</div>
+      <div class="anime-grid anime-deity-grid" aria-label="${escapeHtml(anime.deity.title)}" data-collection-grid="summon">${animeDeityCards}</div>
     </section>
     <section class="anime-section anime-favorites-section" aria-labelledby="anime-favorites-title">
       <div class="anime-section-heading" data-reveal>
         <h2 id="anime-favorites-title">${escapeHtml(anime.favoritesHeading)}</h2>
       </div>
-      <div class="anime-grid" aria-label="${escapeHtml(anime.favoritesHeading)}">${animeFavoriteCards}</div>
+      <div class="anime-grid" aria-label="${escapeHtml(anime.favoritesHeading)}" data-collection-grid>${animeFavoriteCards}</div>
     </section>
   </div>`
 });
@@ -601,17 +668,20 @@ const notFound = layout({
   pathname: "/404.html",
   pageClass: "page-404",
   content: `<div class="shell not-found" data-lost-playground>
-    <button class="lost-molecule" type="button" data-lost-remix aria-label="Remix the molecule" disabled>
-      <svg viewBox="0 0 240 160" fill="none" aria-hidden="true" focusable="false">
-        <path d="M60 80 100 38 150 48 182 100 126 126 60 80M100 38 126 126M60 80 182 100" stroke="#a8bab7" stroke-width="2"/>
-        <g data-lost-atom><circle cx="60" cy="80" r="19" fill="#dceefa" stroke="#78a8c7" stroke-width="2"/></g>
-        <g data-lost-atom><circle cx="100" cy="38" r="15" fill="#ddf0e4" stroke="#79aa8a" stroke-width="2"/></g>
-        <g data-lost-atom><circle cx="150" cy="48" r="12" fill="#e8e1f8" stroke="#9a82c1" stroke-width="2"/></g>
-        <g data-lost-atom><circle cx="182" cy="100" r="20" fill="#f8dce6" stroke="#d99bb1" stroke-width="2"/></g>
-        <g data-lost-atom><circle cx="126" cy="126" r="14" fill="#ddf0e4" stroke="#79aa8a" stroke-width="2"/></g>
-      </svg>
-    </button>
-    <p class="section-kicker">404</p><h1>This page has not grown yet.</h1><p>Return home or wander through the literature garden.</p><div class="hero-actions"><a class="button button-primary" href="/">Back home</a><a class="button button-quiet" href="/library/">Literature garden</a></div></div>`
+    <div class="not-found-card" data-spotlight>
+      <button class="lost-molecule" type="button" data-lost-remix aria-label="Remix the molecule" disabled>
+        <svg viewBox="0 0 240 160" fill="none" aria-hidden="true" focusable="false">
+          <path d="M60 80 100 38 150 48 182 100 126 126 60 80M100 38 126 126M60 80 182 100" stroke="#a8bab7" stroke-width="2"/>
+          <g data-lost-atom><circle cx="60" cy="80" r="19" fill="#dceefa" stroke="#78a8c7" stroke-width="2"/></g>
+          <g data-lost-atom><circle cx="100" cy="38" r="15" fill="#ddf0e4" stroke="#79aa8a" stroke-width="2"/></g>
+          <g data-lost-atom><circle cx="150" cy="48" r="12" fill="#e8e1f8" stroke="#9a82c1" stroke-width="2"/></g>
+          <g data-lost-atom><circle cx="182" cy="100" r="20" fill="#f8dce6" stroke="#d99bb1" stroke-width="2"/></g>
+          <g data-lost-atom><circle cx="126" cy="126" r="14" fill="#ddf0e4" stroke="#79aa8a" stroke-width="2"/></g>
+        </svg>
+      </button>
+      <p class="section-kicker">404</p><h1>This page has not grown yet.</h1><p class="not-found-lead">Return home or wander through the literature garden.</p><div class="hero-actions"><a class="button button-primary" href="/">Back home</a><a class="button button-quiet" href="/library/">Literature garden</a></div>
+    </div>
+  </div>`
 });
 
 const pages = [
