@@ -958,7 +958,7 @@ code {
    6. Module 1: Homepage — Overture, 4-Act Spatial Stage, Triptych & Portal
    ========================================================================== */
 
-/* 6A. Ingrassia-Inspired 3D Pastel Particle Ring -> Chibi Swirl Overture */
+/* 6A. Prismatic Folding Overture — 3D Celestial Astrolabe -> Chibi Crystallization */
 .home-overture {
   display: none;
 }
@@ -974,8 +974,9 @@ html[data-overture="revealing"] .home-overture {
   z-index: 110;
   display: grid;
   place-items: center;
+  contain: strict;
   pointer-events: none;
-  animation: overture-failsafe 7.8s linear forwards;
+  animation: overture-failsafe 8.6s linear forwards;
 }
 
 .overture-backdrop {
@@ -983,30 +984,35 @@ html[data-overture="revealing"] .home-overture {
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 22% 24%, rgba(248, 220, 230, 0.62), transparent 50%),
-    radial-gradient(circle at 78% 26%, rgba(220, 238, 250, 0.62), transparent 52%),
-    radial-gradient(circle at 28% 78%, rgba(221, 240, 228, 0.54), transparent 52%),
-    radial-gradient(circle at 74% 76%, rgba(232, 225, 248, 0.58), transparent 54%),
+    radial-gradient(ellipse 64% 56% at 20% 22%, rgba(248, 220, 230, 0.58), transparent 56%),
+    radial-gradient(ellipse 68% 58% at 80% 24%, rgba(220, 238, 250, 0.6), transparent 58%),
+    radial-gradient(ellipse 62% 54% at 24% 80%, rgba(221, 240, 228, 0.52), transparent 56%),
+    radial-gradient(ellipse 66% 58% at 76% 78%, rgba(232, 225, 248, 0.58), transparent 58%),
     var(--paper);
-  transition: opacity 820ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+  transition: opacity 880ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-overture="revealing"] .overture-backdrop {
   opacity: 0;
 }
 
-/* Subtle pearlescent film grain (viewport-bounded for zero 9x overdraw) */
+html[data-overture-skipping="true"] .overture-backdrop {
+  transition-duration: 440ms;
+}
+
+/* Subtle pearlescent lattice (single-layer, no mask pass or overdraw) */
 .overture-grain {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   background-image:
-    radial-gradient(rgba(122, 96, 162, 0.14) 1px, transparent 0),
-    radial-gradient(rgba(217, 155, 177, 0.14) 1px, transparent 0);
-  background-size: 34px 34px;
-  background-position: 0 0, 17px 17px;
-  opacity: 0.26;
+    radial-gradient(rgba(122, 96, 162, 0.11) 1px, transparent 0),
+    radial-gradient(rgba(217, 155, 177, 0.1) 1px, transparent 0);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+  opacity: 0.24;
 }
 
 .overture-particle-canvas {
@@ -1017,7 +1023,8 @@ html[data-overture="revealing"] .overture-backdrop {
   height: 100%;
   display: block;
   opacity: 0;
-  transition: opacity 680ms ease-in-out;
+  will-change: opacity;
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .overture-particle-canvas[data-ready="true"] {
@@ -1026,7 +1033,7 @@ html[data-overture="revealing"] .overture-backdrop {
 
 .overture-particle-canvas[data-dissolve="true"] {
   opacity: 0;
-  transition: opacity 580ms ease-out;
+  transition: opacity 460ms ease-out;
 }
 
 .overture-center {
@@ -1034,27 +1041,31 @@ html[data-overture="revealing"] .overture-backdrop {
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 168px;
-  height: 168px;
+  width: 240px;
+  height: 240px;
   pointer-events: none;
 }
 
-/* Whisper-delicate liquid-glass ring halo framing the 20-pearl spinner */
+/* Whisper-delicate liquid-glass sanctuary halo framing the centered crest */
 .overture-ring-halo {
   position: absolute;
-  width: 138px;
-  height: 138px;
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  width: 184px;
+  height: 184px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom-color: rgba(154, 130, 193, 0.22);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.38), rgba(248, 220, 230, 0.14) 62%, transparent 76%);
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.62), rgba(248, 220, 230, 0.16) 52%, rgba(232, 225, 248, 0.12) 72%, transparent 84%);
   box-shadow:
-    0 14px 38px rgba(138, 108, 158, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    0 22px 54px rgba(122, 96, 162, 0.11),
+    0 0 0 14px rgba(255, 255, 255, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(122, 96, 162, 0.08);
   opacity: 0;
-  transform: scale(0.86);
+  transform: scale(0.8);
   transition:
-    opacity 650ms ease,
-    transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 920ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .overture-ring-halo[data-visible="true"] {
@@ -1064,32 +1075,57 @@ html[data-overture="revealing"] .overture-backdrop {
 
 .overture-ring-halo[data-releasing="true"] {
   opacity: 0;
-  transform: scale(1.26);
+  transform: scale(1.42);
+  transition:
+    opacity 540ms ease-out,
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Minimalist centered optical-blur tabular percentage (0% -> 100%) */
-.overture-count {
+/* Monumental quiet typographic crest (composited transform + opacity only) */
+.overture-crest {
   position: relative;
   z-index: 1;
-  color: var(--purple-ink);
-  font-family: var(--sans);
-  font-size: clamp(0.9rem, 1.08vw, 1.06rem);
-  font-weight: 640;
-  font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: 0.04em;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
   opacity: 0;
-  filter: blur(10px);
-  transform: scale(0.96);
+  transform: translate3d(0, 10px, 0) scale(0.94);
   transition:
-    opacity 580ms ease,
-    filter 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 820ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.overture-count[data-entered="true"] {
+.overture-crest[data-entered="true"] {
   opacity: 1;
-  filter: blur(0px);
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.overture-crest[data-exiting="true"] {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(1.05);
+  transition:
+    opacity 460ms ease-out,
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.overture-wordmark {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 620;
+  line-height: 0.92;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+}
+
+.overture-tagline {
+  color: var(--purple-ink);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 620;
+  letter-spacing: 0.08em;
+  opacity: 0.84;
 }
 
 .overture-skip {
@@ -1103,13 +1139,11 @@ html[data-overture="revealing"] .overture-backdrop {
   align-items: center;
   gap: 7px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.94);
   border-bottom-color: var(--glass-edge);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: 0 10px 24px rgba(72, 88, 120, 0.09), inset 0 1px 0 #ffffff;
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
-  backdrop-filter: blur(16px) saturate(145%);
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 720;
@@ -1118,13 +1152,12 @@ html[data-overture="revealing"] .overture-backdrop {
     transform 200ms var(--liquid-ease),
     color 180ms ease,
     background-color 180ms ease,
-    opacity 360ms ease,
-    filter 360ms ease;
+    opacity 320ms ease;
 }
 
 .overture-skip:hover {
   transform: translateY(-1.5px);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--pink-ink);
 }
 
@@ -1135,13 +1168,26 @@ html[data-overture="revealing"] .overture-skip {
 }
 
 @media (max-width: 460px) {
+  .overture-center {
+    width: 184px;
+    height: 184px;
+  }
+
   .overture-ring-halo {
-    width: 110px;
-    height: 110px;
+    width: 146px;
+    height: 146px;
+  }
+
+  .overture-wordmark {
+    font-size: 1.55rem;
+  }
+
+  .overture-tagline {
+    font-size: 0.7rem;
   }
 }
 
-/* Hold Hero stage while preloader ring runs; unleash composited reveal on "revealing" */
+/* Hold Hero stage while orbital sanctuary opens; unleash opacity/transform-only GPU reveal on "revealing" */
 html[data-overture="active"] .page-home :is(.site-header, .hero-letter > span, .profile-information.hero-profile, .hero-scroll-cue, .home-chapter-rail) {
   animation-play-state: paused;
   opacity: 0;
@@ -1152,7 +1198,16 @@ html[data-overture="active"] .page-home :is(.hero-pedestal, .lab-ribbon, .lab-or
 }
 
 html[data-overture="revealing"] .page-home :is(.hero-pedestal, .lab-ribbon, .lab-orbit) {
-  transition: opacity 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+  transition: opacity 860ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-overture="revealing"] .page-home :is(.site-header, .hero-letter > span, .profile-information.hero-profile) {
+  will-change: transform, opacity;
+}
+
+html[data-overture-skipping="true"] .page-home :is(.hero-pedestal, .lab-ribbon, .lab-orbit) {
+  transition-duration: 440ms;
 }
 
 html[data-overture="active"] .page-home .hero-mascot,
@@ -1162,7 +1217,46 @@ html[data-overture="revealing"] .page-home .hero-mascot:not([data-crystallized="
 
 html[data-overture="revealing"] .page-home .hero-mascot[data-crystallized="true"] {
   opacity: 1;
-  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-overture-skipping="true"] .page-home .hero-mascot[data-crystallized="true"] {
+  transition-duration: 440ms;
+}
+
+/* Musical 4-wave stage choreography synchronized with the Prismatic Folding Overture */
+html[data-overture] .page-home .site-header {
+  animation-duration: 740ms;
+  animation-delay: 80ms;
+}
+
+html[data-overture] .page-home .hero-letter > span {
+  animation-duration: 920ms;
+  animation-delay: calc(130ms + var(--letter-index) * 32ms);
+}
+
+html[data-overture] .page-home .profile-information.hero-profile {
+  animation-duration: 860ms;
+  animation-delay: 280ms;
+}
+
+html[data-overture] .page-home .home-chapter-rail {
+  animation-duration: 880ms;
+  animation-delay: 380ms;
+}
+
+html[data-overture] .page-home .hero-scroll-cue {
+  animation-duration: 900ms;
+  animation-delay: 440ms;
+}
+
+html[data-overture-skipping="true"] .page-home :is(.site-header, .profile-information.hero-profile, .home-chapter-rail, .hero-scroll-cue) {
+  animation-delay: 40ms;
+}
+
+html[data-overture-skipping="true"] .page-home .hero-letter > span {
+  animation-duration: 620ms;
+  animation-delay: calc(var(--letter-index) * 14ms);
 }
 
 /* 6B. Top Scroll Hairline, Spring Cursor Halo & Floating 4-Act Chapter Rail */
@@ -1357,7 +1451,7 @@ html[data-overture="revealing"] .page-home .hero-mascot[data-crystallized="true"
 
 /* 6C. Act I — Living Prismatic Atrium Hero Stage */
 html[data-overture] .page-home .site-header {
-  animation: hero-header-drop 580ms var(--liquid-ease) both;
+  animation: hero-header-drop 740ms 80ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .page-home .hero-scroll {
@@ -1925,10 +2019,10 @@ html[data-overture] .page-home .site-header {
 .mascot-ambient-star-5 { right: 12%; bottom: 17%; animation-duration: 6.5s; animation-delay: -4.5s; }
 
 [data-mascot-entered="true"] .hero-mascot-entry { animation: mascot-arrive-character 1150ms cubic-bezier(0.2, 0.8, 0.25, 1) both; animation-play-state: paused; }
-[data-particle-crystallized="true"][data-mascot-entered="true"] .hero-mascot-entry { animation: none; }
 [data-mascot-entered="true"] .mascot-arrival-flash { animation: mascot-arrive-flash 900ms ease-out both; animation-play-state: paused; }
 [data-mascot-entered="true"] .mascot-arrival-ring { animation: mascot-arrive-ring 1100ms 120ms ease-out both; animation-play-state: paused; }
 [data-mascot-entered="true"] .mascot-spark { animation: mascot-arrive-spark 1000ms var(--spark-delay) ease-out both; animation-play-state: paused; }
+[data-particle-crystallized="true"][data-mascot-entered="true"] :is(.hero-mascot-entry, .mascot-arrival-flash, .mascot-arrival-ring, .mascot-spark) { animation: none; }
 .hero-mascot-entry, .mascot-arrival-flash, .mascot-arrival-ring, .mascot-spark { animation-play-state: paused; }
 
 [data-hero-playground][data-motion-active="true"] :is(.hero-mascot-entry, .hero-mascot-idle, .hero-mascot-art, .mascot-arrival-flash, .mascot-arrival-ring, .mascot-spark, .mascot-molecule, .mascot-ambient-orbit, .mascot-ambient-cell, .mascot-ambient-star),
@@ -4757,8 +4851,8 @@ html.image-viewer-open {
 @keyframes viewer-exit { to { opacity: 0; transform: translateY(5px) scale(0.99); } }
 @keyframes viewer-backdrop { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hero-letter-enter {
-  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
-  62% { opacity: 1; }
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.96); }
+  58% { opacity: 1; }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes overture-failsafe {
@@ -4766,11 +4860,11 @@ html.image-viewer-open {
   100% { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 @keyframes hero-header-drop {
-  from { opacity: 0; transform: translate3d(0, -10px, 0); }
+  from { opacity: 0; transform: translate3d(0, -14px, 0); }
   to { opacity: 1; transform: none; }
 }
 @keyframes hero-stage-rise {
-  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.988); }
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
 @keyframes scroll-cue-drop {

@@ -113,7 +113,7 @@ function layout({ title, description, pathname, content, pageClass = "", languag
     <link rel="canonical" href="${canonical}">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>${pageClass === "page-home" ? `\n    <link rel="preload" href="${escapeHtml(profile.heroMascot.image)}" as="image" type="image/webp" fetchpriority="high">` : ""}
-    <link rel="stylesheet" href="/styles.css">${pageClass === "page-home" ? `\n    <script>try{const n=performance.getEntriesByType("navigation")[0]?.type;if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&(n==="reload"||!sessionStorage.getItem("u1x-overture"))){document.documentElement.dataset.overture="active"}}catch{}</script>` : ""}
+    <link rel="stylesheet" href="/styles.css">${pageClass === "page-home" ? `\n    <script>try{const n=performance.getEntriesByType("navigation")[0]?.type;if(!location.hash&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&(n==="reload"||!sessionStorage.getItem("u1x-overture"))){document.documentElement.dataset.overture="active"}}catch{}</script>` : ""}
     <title>${escapeHtml(pageTitle)}</title>
   </head>
   <body${pageClass ? ` class="${escapeHtml(pageClass)}"` : ""} data-ambiance="${({ "page-projects": "pink", "page-library": "blue", "page-paper": "mint", "page-acgn": "lavender", "page-anime": "lavender" })[pageClass] || "mint"}">
@@ -210,7 +210,10 @@ const home = layout({
       <canvas class="overture-particle-canvas" data-overture-canvas aria-hidden="true"></canvas>
       <div class="overture-center" aria-hidden="true">
         <span class="overture-ring-halo" data-overture-halo></span>
-        <span class="overture-count" data-overture-counter>0%</span>
+        <div class="overture-crest" data-overture-crest>
+          <span class="overture-wordmark">U1X<span class="brand-dot">.</span></span>
+          <span class="overture-tagline">${escapeHtml(researchWords.join(" "))}</span>
+        </div>
       </div>
       <button class="overture-skip" type="button" data-overture-skip aria-label="Skip intro animation">Skip <span aria-hidden="true">✦</span></button>
     </div>

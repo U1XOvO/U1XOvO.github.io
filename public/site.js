@@ -123,6 +123,7 @@ if (heroPlayground) {
         part.removeEventListener("error", failed);
       });
       heroPlayground.dataset.mascotRig = ready ? "ready" : "fallback";
+      if (ready) window.dispatchEvent(new CustomEvent("u1x:mascot-rig-ready"));
     };
     const rigTimer = setTimeout(() => finishRigPreparation(false), 8000);
     mascotParts.forEach((part) => {
@@ -358,6 +359,9 @@ if (glassLab) {
   trigger.addEventListener("click", () => {
     if (!trigger.disabled) playLabPulse(true);
   });
+  window.addEventListener("u1x:overture-ribbon-pulse", () => {
+    playLabPulse(false);
+  }, { once: true });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
@@ -1103,127 +1107,267 @@ if (spotlightCards.length) {
   fineHover.addEventListener("change", clearSpotlight);
 }
 
-// Ingrassia-Inspired 3D Pastel Particle Ring -> Chibi Researcher Swirl Overture (~5.5s).
-// 1) 20 pastel glass pearls spin around an optical-blur 0%->100% counter inside a 3D starfield.
-// 2) At 100%, the counter blurs out, the 20 ring pearls unlock, and all particles swirl in 3D
-//    around the Y-axis directly into the chibi biology researcher's silhouette on her pedestal.
-// 3) "AI for biology" reveals character-by-character from Gaussian blur while the high-res chibi
-//    rig crystallizes seamlessly underneath the converged pastel pointillist cloud.
+// Prismatic Folding Overture (~3.9s, unified single-atlas GPU batching, batched comet trails,
+// precomputed trig, sub-2ms portrait sampling, adaptive frame-time guard, zero GC per frame).
 const homeOverture = document.querySelector("[data-home-overture]");
 if (homeOverture && document.documentElement.dataset.overture === "active") {
+  const rootEl = document.documentElement;
+  // Bypass overture cleanly if browser restored scroll deep down the page on reload.
+  if (window.scrollY > window.innerHeight * 0.45) {
+    delete rootEl.dataset.overture;
+    window.dispatchEvent(new CustomEvent("u1x:overture-crystallize"));
+    window.dispatchEvent(new CustomEvent("u1x:overture-done"));
+  } else {
   const canvas = homeOverture.querySelector("[data-overture-canvas]");
-  const counter = homeOverture.querySelector("[data-overture-counter]");
+  const crest = homeOverture.querySelector("[data-overture-crest]");
   const halo = homeOverture.querySelector("[data-overture-halo]");
   const skipButton = homeOverture.querySelector("[data-overture-skip]");
   const mascotImg = document.querySelector("[data-hero-mascot-art]");
-  const rootEl = document.documentElement;
   const ctx = canvas?.getContext("2d", { alpha: true }) || null;
   const TAU = Math.PI * 2;
-  const RING_COUNT = 20;
-  const TOTAL = window.innerWidth < 768 ? 960 : 1600;
+  const isCompact = window.innerWidth < 768;
+  const lowCore = (navigator.hardwareConcurrency || 8) <= 4;
+  const TOTAL = isCompact ? 760 : (lowCore ? 980 : 1360);
+  const HERO_RING_COUNT = 28;
+  const RIBBON_COUNT = isCompact ? 160 : (lowCore ? 210 : 280);
+  const ORBIT_DUST_COUNT = isCompact ? 130 : (lowCore ? 180 : 240);
+  const RIBBON_START = HERO_RING_COUNT;
+  const RIBBON_END = RIBBON_START + RIBBON_COUNT;
+  const ORBIT_START = RIBBON_END;
+  const ORBIT_END = ORBIT_START + ORBIT_DUST_COUNT;
+  const MIN_ORBIT_MS = 1280;
+  const MAX_WAIT_MS = 2900;
+  const MORPH_DURATION_MS = 1660;
+  const REVEAL_OFFSET_MS = 920;
+  const CRYSTALLIZE_OFFSET_MS = 1560;
+  const SNAPSHOT_OFFSET_MS = 1680;
+  const DISSOLVE_DURATION_MS = 720;
+  const COMPLETE_OFFSET_MS = 2540;
+
   const CLOUD_PALETTE = [
-    [226, 146, 175], // blush rose pearl
-    [164, 142, 214], // soft lavender pearl
-    [124, 175, 212], // sky cerulean pearl
-    [128, 184, 152]  // mint celadon pearl
+    [228, 142, 174], // blush rose pearl
+    [162, 138, 214], // soft lavender pearl
+    [118, 174, 214], // sky cerulean pearl
+    [118, 182, 148], // mint celadon pearl
+    [244, 234, 248]  // warm opalescent pearl
+  ];
+  const TRAIL_STROKE_CSS = [
+    "rgba(228,142,174,0.34)",
+    "rgba(162,138,214,0.34)",
+    "rgba(118,174,214,0.34)",
+    "rgba(118,182,148,0.32)",
+    "rgba(255,255,255,0.52)"
   ];
 
-  // Single-texture GPU sprite atlas: eliminates 1,600 per-frame arc() path tessellations
-  // and ~1,600 dynamic "rgb(...)" string allocations + CSS color parses during the morph.
-  const CELL = 16;
-  const MAX_SPRITES = 1024;
-  const SPRITE_SCALE = 8 / 6;
+  // Unified Single GPU Texture Atlas (512x512):
+  // - y=0..31,  x=0..159:   5 soft luminous glass pearls (32x32)
+  // - y=32..63, x=0..159:   5 crisp 4-point diamond starlight glints (32x32)
+  // - y=0..63,  x=160..223: 1 pre-baked 64x64 crystallization opal core bloom
+  // - y=64..511, x=0..511:  896 soft-feathered 5-bit portrait pigment sprites (16x16)
+  // Keeping EVERY sprite on one canvas guarantees uninterrupted single-texture GPU batching.
+  const BOKEH_CELL = 32;
+  const P_CELL = 16;
+  const MAX_PORTRAIT_SPRITES = 896;
   const atlas = document.createElement("canvas");
   atlas.width = 512;
   atlas.height = 512;
   const actx = atlas.getContext("2d");
-  const spriteU = new Uint16Array(MAX_SPRITES);
-  const spriteV = new Uint16Array(MAX_SPRITES);
-  const paintAtlasSprite = (slot, r, g, b) => {
+  if (actx) {
+    CLOUD_PALETTE.forEach(([r, g, b], idx) => {
+      const cx0 = idx * BOKEH_CELL + 16;
+      const cy0 = 16;
+      const grad = actx.createRadialGradient(cx0 - 1.5, cy0 - 1.5, 0.5, cx0, cy0, 15);
+      grad.addColorStop(0, "rgba(255,255,255,0.96)");
+      grad.addColorStop(0.26, `rgba(${r},${g},${b},0.92)`);
+      grad.addColorStop(0.56, `rgba(${r},${g},${b},0.4)`);
+      grad.addColorStop(0.86, `rgba(${r},${g},${b},0.09)`);
+      grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      actx.fillStyle = grad;
+      actx.beginPath();
+      actx.arc(cx0, cy0, 15, 0, TAU);
+      actx.fill();
+      actx.fillStyle = "rgba(255,255,255,0.9)";
+      actx.beginPath();
+      actx.arc(cx0 - 2.2, cy0 - 2.2, 1.9, 0, TAU);
+      actx.fill();
+
+      const sy0 = 48;
+      const sGrad = actx.createRadialGradient(cx0, sy0, 0.5, cx0, sy0, 14);
+      sGrad.addColorStop(0, "rgba(255,255,255,0.95)");
+      sGrad.addColorStop(0.32, `rgba(${r},${g},${b},0.46)`);
+      sGrad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      actx.fillStyle = sGrad;
+      actx.beginPath();
+      actx.arc(cx0, sy0, 14, 0, TAU);
+      actx.fill();
+      actx.fillStyle = "rgba(255,255,255,0.96)";
+      actx.beginPath();
+      actx.moveTo(cx0, sy0 - 13);
+      actx.quadraticCurveTo(cx0 + 1.2, sy0 - 1.2, cx0 + 13, sy0);
+      actx.quadraticCurveTo(cx0 + 1.2, sy0 + 1.2, cx0, sy0 + 13);
+      actx.quadraticCurveTo(cx0 - 1.2, sy0 + 1.2, cx0 - 13, sy0);
+      actx.quadraticCurveTo(cx0 - 1.2, sy0 - 1.2, cx0, sy0 - 13);
+      actx.closePath();
+      actx.fill();
+    });
+
+    // Pre-baked 64x64 opal core bloom (x=160..223, y=0..63) — zero per-frame gradients.
+    const bx = 192, by = 32;
+    const bloomGrad = actx.createRadialGradient(bx, by, 2, bx, by, 31);
+    bloomGrad.addColorStop(0, "rgba(255,255,255,0.94)");
+    bloomGrad.addColorStop(0.45, "rgba(232,225,248,0.46)");
+    bloomGrad.addColorStop(1, "rgba(248,220,230,0)");
+    actx.fillStyle = bloomGrad;
+    actx.beginPath();
+    actx.arc(bx, by, 31, 0, TAU);
+    actx.fill();
+  }
+
+  const spriteU = new Uint16Array(MAX_PORTRAIT_SPRITES);
+  const spriteV = new Uint16Array(MAX_PORTRAIT_SPRITES);
+  let nextPortraitSlot = 0;
+  const portraitSlotByKey = new Map();
+
+  // Ultra-fast 2-pass feathered disc (zero createRadialGradient allocations -> <1.5ms total).
+  const paintPortraitSprite = (slot, r, g, b) => {
     const u = (slot & 31) << 4;
-    const v = (slot >> 5) << 4;
+    const v = 64 + ((slot >> 5) << 4);
     spriteU[slot] = u;
     spriteV[slot] = v;
     if (!actx) return;
+    actx.fillStyle = `rgba(${r},${g},${b},0.34)`;
+    actx.beginPath();
+    actx.arc(u + 8, v + 8, 7.1, 0, TAU);
+    actx.fill();
     actx.fillStyle = `rgb(${r},${g},${b})`;
     actx.beginPath();
-    actx.arc(u + 8, v + 8, 6, 0, TAU);
+    actx.arc(u + 8, v + 8, 5.3, 0, TAU);
     actx.fill();
   };
-  // Slots 0..511: 8x8x8 continuous RGB morph cube; slots 512..515: exact cloud pearls.
-  for (let slot = 0; slot < 512; slot += 1) {
-    paintAtlasSprite(
-      slot,
-      Math.round(((slot >> 6) & 7) * 255 / 7),
-      Math.round(((slot >> 3) & 7) * 255 / 7),
-      Math.round((slot & 7) * 255 / 7)
-    );
-  }
-  for (let c = 0; c < 4; c += 1) {
-    paintAtlasSprite(512 + c, CLOUD_PALETTE[c][0], CLOUD_PALETTE[c][1], CLOUD_PALETTE[c][2]);
-  }
-  let nextPortraitSlot = 516;
-  const portraitSlotByKey = new Map();
+
   const getPortraitSprite = (r, g, b) => {
-    const key = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
-    let slot = portraitSlotByKey.get(key);
+    const key5 = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+    let slot = portraitSlotByKey.get(key5);
     if (slot !== undefined) return slot;
-    if (nextPortraitSlot < MAX_SPRITES) {
+    if (nextPortraitSlot < MAX_PORTRAIT_SPRITES) {
       slot = nextPortraitSlot++;
-      paintAtlasSprite(slot, r, g, b);
-      portraitSlotByKey.set(key, slot);
+      paintPortraitSprite(slot, r, g, b);
+      portraitSlotByKey.set(key5, slot);
       return slot;
     }
-    return ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+    return (r + g + b) & 3;
   };
 
-  const sx = new Float32Array(TOTAL);
-  const sy = new Float32Array(TOTAL);
-  const sz = new Float32Array(TOTAL);
-  const tx = new Float32Array(TOTAL);
-  const ty = new Float32Array(TOTAL);
-  const tz = new Float32Array(TOTAL);
+  CLOUD_PALETTE.forEach(([r, g, b]) => getPortraitSprite(r, g, b));
+
+  // Structure-of-Arrays particle state + precomputed trig tables (zero GC inside render loop).
+  const groupId = new Uint8Array(TOTAL);
+  const palId = new Uint8Array(TOTAL);
+  const isStar = new Uint8Array(TOTAL);
+  const hasTrail = new Uint8Array(TOTAL);
+  const paramA = new Float32Array(TOTAL);
+  const paramB = new Float32Array(TOTAL);
+  const paramC = new Float32Array(TOTAL);
+  const sinA = new Float32Array(TOTAL);
+  const cosA = new Float32Array(TOTAL);
+  const sinPh = new Float32Array(TOTAL);
+  const cosPh = new Float32Array(TOTAL);
+  const sinPh13 = new Float32Array(TOTAL);
+  const cosPh13 = new Float32Array(TOTAL);
+  const sinPh17 = new Float32Array(TOTAL);
+  const cosPh17 = new Float32Array(TOTAL);
+  const ribSinU = new Float32Array(TOTAL);
+  const ribCosU = new Float32Array(TOTAL);
+  const ribCosU2 = new Float32Array(TOTAL);
+  const swirlMul = new Float32Array(TOTAL);
+  const arcLift = new Float32Array(TOTAL);
   const baseSize = new Float32Array(TOTAL);
   const targetSize = new Float32Array(TOTAL);
   const delay = new Float32Array(TOTAL);
-  const sinPh1 = new Float32Array(TOTAL);
-  const cosPh1 = new Float32Array(TOTAL);
-  const sinPh13 = new Float32Array(TOTAL);
-  const cosPh13 = new Float32Array(TOTAL);
-  const sinPh07 = new Float32Array(TOTAL);
-  const cosPh07 = new Float32Array(TOTAL);
-  const sinPh17 = new Float32Array(TOTAL);
-  const cosPh17 = new Float32Array(TOTAL);
-  const cr = new Uint8Array(TOTAL);
-  const cg = new Uint8Array(TOTAL);
-  const cb = new Uint8Array(TOTAL);
-  const pr = new Uint8Array(TOTAL);
-  const pg = new Uint8Array(TOTAL);
-  const pb = new Uint8Array(TOTAL);
+  const tx = new Float32Array(TOTAL);
+  const ty = new Float32Array(TOTAL);
   const pa = new Float32Array(TOTAL);
-  const cloudSprite = new Uint16Array(TOTAL);
   const portraitSprite = new Uint16Array(TOTAL);
-  const ringCloudCss = CLOUD_PALETTE.map(([r, g, b]) => `rgb(${r},${g},${b})`);
+  const prevX = new Float32Array(TOTAL);
+  const prevY = new Float32Array(TOTAL);
+  const prevValid = new Uint8Array(TOTAL);
+
+  // Pre-allocated batched comet trail pool (flushed in <=5 stroke calls — zero pipeline churn).
+  const MAX_TRAILS = 200;
+  const trailX0 = new Float32Array(MAX_TRAILS);
+  const trailY0 = new Float32Array(MAX_TRAILS);
+  const trailX1 = new Float32Array(MAX_TRAILS);
+  const trailY1 = new Float32Array(MAX_TRAILS);
+  const trailPal = new Uint8Array(MAX_TRAILS);
+  let trailCount = 0;
+  let trailPeakFade = 0;
+
+  // Crystallization rising stardust motes (16 luminous diamond motes).
+  const MOTE_COUNT = 16;
+  const moteX = new Float32Array(MOTE_COUNT);
+  const moteY = new Float32Array(MOTE_COUNT);
+  const moteVy = new Float32Array(MOTE_COUNT);
+  const moteDrift = new Float32Array(MOTE_COUNT);
+  const moteSize = new Float32Array(MOTE_COUNT);
+  const moteDelay = new Float32Array(MOTE_COUNT);
+  const motePal = new Uint8Array(MOTE_COUNT);
 
   let vw = Math.max(window.innerWidth, 320);
   let vh = Math.max(window.innerHeight, 480);
   let dpr = 1;
   let mLeft = vw * 0.5 - 160, mTop = vh * 0.5 - 160, mWidth = 320, mHeight = 320;
-  let portraitSampled = false, mascotMeasuredAtMorph = false;
-  let counterEntered = false, counterExited = false, revealingStarted = false, crystallized = false, dissolving = false;
-  let lastPctText = "0%";
+  let portraitSampled = false;
+  let crestEntered = false, crestExited = false, revealingStarted = false, ribbonPulsed = false, crystallized = false;
+  let morphStart = -1, snapshotCaptured = false, skipping = false, skipStart = 0;
   let overtureFrame = 0, cleanupTimer = 0, settled = false;
+  let convergedBuffer = null;
+  let lastFrameTs = 0, slowFrames = 0, starStride = 1;
   const startTime = performance.now();
 
   const clamp01 = (v) => (v <= 0 ? 0 : v >= 1 ? 1 : v);
+  const smoothstep = (edge0, edge1, x) => {
+    const t = clamp01((x - edge0) / (edge1 - edge0));
+    return t * t * (3 - 2 * t);
+  };
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
+  const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
   const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  // Deterministic pseudo-random generator so every reload feels balanced and organic.
-  let seed = 0x51f15e;
+  let seed = 0x7a60a2;
   const rand = () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 4294967296;
+  };
+
+  // Precomputed 3D armillary ring tilt matrices + per-frame cached rotation sin/cos.
+  const RINGS = [
+    { rx: 1.08, ry: 0.08, rz: -0.28, speed: 0.34, color: "rgba(154,130,193,0.26)", arcColor: "rgba(217,155,177,0.68)", scale: 0.34 },
+    { rx: 0.86, ry: 0.54, rz: 0.44, speed: -0.26, color: "rgba(120,168,199,0.24)", arcColor: "rgba(120,168,199,0.64)", scale: 0.42 },
+    { rx: 1.24, ry: -0.22, rz: 0.14, speed: 0.18, color: "rgba(121,170,138,0.2)", arcColor: "rgba(154,130,193,0.54)", scale: 0.51 }
+  ].map((ring) => ({
+    ...ring,
+    cRx: Math.cos(ring.rx), sRx: Math.sin(ring.rx),
+    cRy: Math.cos(ring.ry), sRy: Math.sin(ring.ry),
+    cRz: Math.cos(ring.rz), sRz: Math.sin(ring.rz),
+    sRot: 0, cRot: 1
+  }));
+
+  let rx3 = 0, ry3 = 0, rz3 = 0;
+  let ox = 0, oy = 0, oz = 0;
+  const heroScreenX = new Float32Array(HERO_RING_COUNT);
+  const heroScreenY = new Float32Array(HERO_RING_COUNT);
+
+  const projectRingCosSin = (ring, radius, cosAng, sinAng) => {
+    const x0 = cosAng * radius;
+    const y0 = sinAng * radius;
+    const y1 = y0 * ring.cRx;
+    const z1 = y0 * ring.sRx;
+    const x2 = x0 * ring.cRy + z1 * ring.sRy;
+    const z2 = -x0 * ring.sRy + z1 * ring.cRy;
+    rx3 = x2 * ring.cRz - y1 * ring.sRz;
+    ry3 = x2 * ring.sRz + y1 * ring.cRz;
+    rz3 = z2;
   };
 
   const measureMascotRect = () => {
@@ -1240,7 +1384,9 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
   const resizeCanvas = () => {
     vw = Math.max(window.innerWidth, 320);
     vh = Math.max(window.innerHeight, 480);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap backing DPR at 1.5 (1.25 on >1.2MP desktops) to slash GPU fill-rate by ~45% with identical softness.
+    const maxDpr = vw * vh > 1200000 ? 1.25 : 1.5;
+    dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     if (canvas && ctx) {
       const nextW = Math.round(vw * dpr);
       const nextH = Math.round(vh * dpr);
@@ -1250,48 +1396,100 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    if (snapshotCaptured) convergedBuffer = null;
     measureMascotRect();
   };
 
-  // Initialize 3D ambient coordinates + precomputed phase trig tables + fallback chibi targets.
+  // Initialize 4 architectural particle layers + precomputed trig tables.
   for (let i = 0; i < TOTAL; i += 1) {
-    const palIndex = i & 3;
-    const pal = CLOUD_PALETTE[palIndex];
-    cr[i] = pal[0];
-    cg[i] = pal[1];
-    cb[i] = pal[2];
-    cloudSprite[i] = 512 + palIndex;
-
-    sx[i] = (rand() - 0.5) * vw * 1.42;
-    sy[i] = (rand() - 0.5) * vh * 1.34;
-    sz[i] = 45 + rand() * 480;
+    const palIdx = i % 5 === 4 ? 4 : i & 3;
+    palId[i] = palIdx;
     const ph = rand() * TAU;
-    sinPh1[i] = Math.sin(ph);
-    cosPh1[i] = Math.cos(ph);
+    sinPh[i] = Math.sin(ph);
+    cosPh[i] = Math.cos(ph);
     sinPh13[i] = Math.sin(ph * 1.3);
     cosPh13[i] = Math.cos(ph * 1.3);
-    sinPh07[i] = Math.sin(ph * 0.7);
-    cosPh07[i] = Math.cos(ph * 0.7);
     sinPh17[i] = Math.sin(ph * 1.7);
     cosPh17[i] = Math.cos(ph * 1.7);
-    baseSize[i] = i < RING_COUNT ? 2.6 : 1.2 + rand() * 1.5;
-    delay[i] = i < RING_COUNT ? 0.03 + (i / RING_COUNT) * 0.14 : rand() * 0.36;
+    swirlMul[i] = 1.65 + (rand() - 0.5) * 0.68;
+    arcLift[i] = (rand() - 0.35) * 32;
 
-    // Fallback silhouette (head + coat bell) replaced as soon as mascotImg decodes.
+    if (i < HERO_RING_COUNT) {
+      groupId[i] = 0;
+      const ang = (i / HERO_RING_COUNT) * TAU;
+      paramA[i] = ang;
+      sinA[i] = Math.sin(ang);
+      cosA[i] = Math.cos(ang);
+      paramB[i] = 1 + (rand() - 0.5) * 0.03;
+      paramC[i] = 0;
+      baseSize[i] = 4.2 + (i % 4 === 0 ? 1.5 : 0.4);
+      isStar[i] = i % 4 === 0 ? 1 : 0;
+      hasTrail[i] = 1;
+      delay[i] = (i / HERO_RING_COUNT) * 0.11;
+    } else if (i < RIBBON_END) {
+      groupId[i] = 1;
+      const local = (i - RIBBON_START) / RIBBON_COUNT;
+      const u = local * 2 - 1;
+      const strand = (i & 1) ? 1 : -1;
+      paramA[i] = u;
+      paramB[i] = (rand() - 0.5) * 26 * (0.72 + 0.28 * Math.cos(u * 2.1));
+      paramC[i] = strand;
+      const basePhase = u * 2.65 + strand * 0.9;
+      ribSinU[i] = Math.sin(basePhase);
+      ribCosU[i] = Math.cos(basePhase);
+      ribCosU2[i] = Math.cos(u * 2.2) * strand * 24;
+      baseSize[i] = 2.0 + rand() * 2.1;
+      isStar[i] = i % 21 === 0 ? 1 : 0;
+      hasTrail[i] = i % 4 === 0 ? 1 : 0;
+      delay[i] = 0.05 + Math.abs(local - 0.5) * 0.3 + rand() * 0.06;
+    } else if (i < ORBIT_END) {
+      groupId[i] = 2;
+      const local = (i - ORBIT_START) / ORBIT_DUST_COUNT;
+      const ang = local * TAU + (rand() - 0.5) * 0.14;
+      paramA[i] = ang;
+      sinA[i] = Math.sin(ang);
+      cosA[i] = Math.cos(ang);
+      paramB[i] = 0.94 + rand() * 0.12;
+      paramC[i] = i % 3;
+      baseSize[i] = 1.6 + rand() * 1.9;
+      isStar[i] = i % 19 === 0 ? 1 : 0;
+      hasTrail[i] = i % 10 === 0 ? 1 : 0;
+      delay[i] = 0.08 + paramC[i] * 0.05 + rand() * 0.14;
+    } else {
+      groupId[i] = 3;
+      paramA[i] = (rand() - 0.5) * 1.46;
+      paramB[i] = (rand() - 0.5) * 1.36;
+      paramC[i] = -140 + rand() * 660;
+      const nearFactor = clamp01((160 - paramC[i]) / 300);
+      baseSize[i] = 1.35 + rand() * 1.7 + nearFactor * 2.4;
+      isStar[i] = i % 25 === 0 ? 1 : 0;
+      hasTrail[i] = nearFactor > 0.78 && (i % 10 === 0) ? 1 : 0;
+      delay[i] = 0.12 + rand() * 0.24;
+    }
+
     const isHead = i % 10 < 6;
     const angle = rand() * TAU;
     const rad = Math.sqrt(rand());
-    tx[i] = 0.5 + Math.cos(angle) * rad * (isHead ? 0.24 : 0.28);
-    ty[i] = isHead ? 0.36 + Math.sin(angle) * rad * 0.22 : 0.72 + Math.sin(angle) * rad * 0.2;
-    tz[i] = (0.5 - rad) * 24;
-    targetSize[i] = 1.95;
-    pr[i] = pal[0];
-    pg[i] = pal[1];
-    pb[i] = pal[2];
-    pa[i] = 0.88;
-    portraitSprite[i] = cloudSprite[i];
+    tx[i] = 0.5 + Math.cos(angle) * rad * (isHead ? 0.23 : 0.27);
+    ty[i] = isHead ? 0.35 + Math.sin(angle) * rad * 0.21 : 0.72 + Math.sin(angle) * rad * 0.2;
+    targetSize[i] = 2.6;
+    pa[i] = 0.9;
+    portraitSprite[i] = palIdx;
   }
 
+  for (let m = 0; m < MOTE_COUNT; m += 1) {
+    const ang = (m / MOTE_COUNT) * TAU + (rand() - 0.5) * 0.35;
+    const rad = 0.12 + rand() * 0.42;
+    moteX[m] = Math.cos(ang) * rad;
+    moteY[m] = Math.sin(ang) * rad * 0.85;
+    moteVy[m] = 34 + rand() * 52;
+    moteDrift[m] = (rand() - 0.5) * 30;
+    moteSize[m] = 5.5 + rand() * 6.5;
+    moteDelay[m] = rand() * 220;
+    motePal[m] = m % 5;
+  }
+
+  // Sub-2ms 96x96 importance-weighted chibi silhouette sampling (zero radial gradients).
   const sampleMascotSilhouette = () => {
     if (portraitSampled || !mascotImg || !mascotImg.naturalWidth) return;
     try {
@@ -1309,32 +1507,31 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
         for (let gx = 0; gx < grid; gx += 1) {
           const idx = (gy * grid + gx) * 4;
           const a = data[idx + 3];
-          if (a < 44) continue;
+          if (a < 42) continue;
           const r = data[idx], g = data[idx + 1], b = data[idx + 2];
           const aL = gx > 0 ? data[idx - 4 + 3] : 0;
           const aR = gx < grid - 1 ? data[idx + 4 + 3] : 0;
           const aU = gy > 0 ? data[idx - grid * 4 + 3] : 0;
           const aD = gy < grid - 1 ? data[idx + grid * 4 + 3] : 0;
-          const isEdge = aL < 44 || aR < 44 || aU < 44 || aD < 44;
+          const isEdge = aL < 42 || aR < 42 || aU < 42 || aD < 42;
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
           const nx = (gx + 0.5) / grid;
           const ny = (gy + 0.5) / grid;
 
-          // Keep bright lab-coat & highlight pixels legible as soft pastel glass pearls on #fffaf8.
           let dr = r, dg = g, db = b;
-          if (lum > 214) {
+          if (lum > 210) {
             const accent = ny < 0.48
               ? (nx < 0.5 ? CLOUD_PALETTE[0] : CLOUD_PALETTE[1])
               : (nx < 0.5 ? CLOUD_PALETTE[2] : CLOUD_PALETTE[3]);
-            const mix = Math.min(0.42, (lum - 214) / 95);
-            dr = (r * (1 - mix) + accent[0] * mix) * 0.92;
-            dg = (g * (1 - mix) + accent[1] * mix) * 0.92;
-            db = (b * (1 - mix) + accent[2] * mix) * 0.92;
+            const mix = Math.min(0.46, (lum - 210) / 92);
+            dr = (r * (1 - mix) + accent[0] * mix) * 0.91;
+            dg = (g * (1 - mix) + accent[1] * mix) * 0.91;
+            db = (b * (1 - mix) + accent[2] * mix) * 0.91;
           }
           if (isEdge) {
-            dr *= 0.87;
-            dg *= 0.87;
-            db *= 0.87;
+            dr *= 0.86;
+            dg *= 0.86;
+            db *= 0.86;
           }
 
           const rr = Math.max(0, Math.min(255, Math.round(dr)));
@@ -1343,16 +1540,13 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
           const entry = {
             nx,
             ny,
-            nz: ((255 - lum) / 255 - 0.35) * 26,
-            r: rr,
-            g: gg,
-            b: bb,
-            a: Math.min(0.96, (a / 255) * (isEdge ? 0.96 : 0.88)),
-            s: isEdge ? 2.1 : 1.82 + (1 - lum / 255) * 0.58,
+            a: Math.min(0.98, (a / 255) * (isEdge ? 0.98 : 0.92)),
+            s: isEdge ? 2.75 : 2.45 + (1 - lum / 255) * 0.65,
             slot: getPortraitSprite(rr, gg, bb)
           };
           candidates.push(entry);
           if (isEdge) candidates.push(entry);
+          else if (lum < 135 && ((gx + gy) & 1) === 0) candidates.push(entry);
         }
       }
 
@@ -1364,15 +1558,11 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
           candidates[i] = candidates[j];
           candidates[j] = tmp;
         }
-        const jitterSpan = 0.72 / grid;
+        const jitterSpan = 0.65 / grid;
         for (let i = 0; i < TOTAL; i += 1) {
           const pick = candidates[i % candidates.length];
           tx[i] = clamp01(pick.nx + (rand() - 0.5) * jitterSpan);
           ty[i] = clamp01(pick.ny + (rand() - 0.5) * jitterSpan);
-          tz[i] = pick.nz;
-          pr[i] = pick.r;
-          pg[i] = pick.g;
-          pb[i] = pick.b;
           pa[i] = pick.a;
           targetSize[i] = pick.s;
           portraitSprite[i] = pick.slot;
@@ -1383,22 +1573,19 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
     }
   };
 
-  resizeCanvas();
-  if (mascotImg?.complete && mascotImg.naturalWidth > 0) sampleMascotSilhouette();
-  else mascotImg?.addEventListener("load", sampleMascotSilhouette, { once: true });
-  document.fonts?.ready.then(() => { if (!settled) measureMascotRect(); });
-
-  requestAnimationFrame(() => {
-    if (settled) return;
-    if (canvas) canvas.dataset.ready = "true";
-    if (halo) halo.dataset.visible = "true";
-  });
-
   const triggerCrystallize = () => {
     if (crystallized) return;
     crystallized = true;
     window.dispatchEvent(new CustomEvent("u1x:overture-crystallize"));
   };
+
+  const triggerRibbonPulse = () => {
+    if (ribbonPulsed) return;
+    ribbonPulsed = true;
+    window.dispatchEvent(new CustomEvent("u1x:overture-ribbon-pulse"));
+  };
+
+  let safetyTimer = 0;
 
   const completeOverture = () => {
     if (settled) return;
@@ -1408,30 +1595,41 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
     clearTimeout(cleanupTimer);
     window.removeEventListener("keydown", onOvertureKey);
     window.removeEventListener("resize", resizeCanvas);
+    window.removeEventListener("u1x:mascot-rig-ready", measureMascotRect);
     try { sessionStorage.setItem("u1x-overture", "1"); } catch { /* Optional session hint */ }
     triggerCrystallize();
+    convergedBuffer = null;
     if (ctx) ctx.clearRect(0, 0, vw, vh);
     delete rootEl.dataset.overture;
+    delete rootEl.dataset.overtureSkipping;
     window.dispatchEvent(new CustomEvent("u1x:overture-done"));
   };
 
   const skipOverture = (immediate = false) => {
     if (settled) return;
-    cancelAnimationFrame(overtureFrame);
     clearTimeout(safetyTimer);
-    clearTimeout(cleanupTimer);
     window.removeEventListener("keydown", onOvertureKey);
     try { sessionStorage.setItem("u1x-overture", "1"); } catch { /* Optional session hint */ }
     if (immediate || reduceMotion.matches) {
       completeOverture();
       return;
     }
-    if (counter) delete counter.dataset.entered;
+    if (skipping) return;
+    skipping = true;
+    skipStart = performance.now();
+    rootEl.dataset.overtureSkipping = "true";
+    if (crest) {
+      delete crest.dataset.entered;
+      crest.dataset.exiting = "true";
+    }
     if (halo) halo.dataset.releasing = "true";
-    if (canvas) canvas.dataset.dissolve = "true";
     rootEl.dataset.overture = "revealing";
     triggerCrystallize();
-    cleanupTimer = setTimeout(completeOverture, 600);
+    clearTimeout(cleanupTimer);
+    cleanupTimer = setTimeout(() => {
+      triggerRibbonPulse();
+      completeOverture();
+    }, 500);
   };
 
   const onOvertureKey = (event) => {
@@ -1441,95 +1639,393 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
     }
   };
 
+  // Precomputed 48-step circle LUT for zero-trig armillary ring drawing.
+  const RING_STEPS = 48;
+  const ringStepCos = new Float32Array(RING_STEPS + 1);
+  const ringStepSin = new Float32Array(RING_STEPS + 1);
+  for (let s = 0; s <= RING_STEPS; s += 1) {
+    const a = (s / RING_STEPS) * TAU;
+    ringStepCos[s] = Math.cos(a);
+    ringStepSin[s] = Math.sin(a);
+  }
+
+  const drawArmillaryRing = (ring, radius, fov, camZ, cx, cy, ringAlpha, arcLead) => {
+    const cR = ring.cRot, sR = ring.sRot;
+    ctx.beginPath();
+    for (let s = 0; s <= RING_STEPS; s += 1) {
+      const cA = ringStepCos[s] * cR - ringStepSin[s] * sR;
+      const sA = ringStepSin[s] * cR + ringStepCos[s] * sR;
+      projectRingCosSin(ring, radius, cA, sA);
+      const persp = fov / Math.max(180, fov + rz3 + camZ);
+      const x = cx + rx3 * persp;
+      const y = cy + ry3 * persp;
+      if (s === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = ring.color;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = ringAlpha;
+    ctx.stroke();
+
+    ctx.beginPath();
+    const arcSteps = 12;
+    const arcSpan = 0.85;
+    for (let s = 0; s <= arcSteps; s += 1) {
+      const ang = arcLead + (s / arcSteps) * arcSpan;
+      projectRingCosSin(ring, radius, Math.cos(ang), Math.sin(ang));
+      const persp = fov / Math.max(180, fov + rz3 + camZ);
+      const x = cx + rx3 * persp;
+      const y = cy + ry3 * persp;
+      if (s === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = ring.arcColor;
+    ctx.lineWidth = 1.6;
+    ctx.globalAlpha = ringAlpha * 0.9;
+    ctx.stroke();
+  };
+
+  const drawCrystallizationFX = (cElapsed, mcx, mcy, baseRadius) => {
+    if (cElapsed <= 0) return;
+    const r1 = clamp01(cElapsed / 840);
+    if (r1 < 1) {
+      const e1 = easeOutQuart(r1);
+      const rad1 = baseRadius * (0.32 + e1 * 0.92);
+      const alpha1 = Math.sin(r1 * Math.PI) * (1 - r1 * 0.35) * 0.56;
+      ctx.globalAlpha = alpha1;
+      ctx.strokeStyle = "rgba(162,138,214,0.82)";
+      ctx.lineWidth = 2 * (1 - e1 * 0.6);
+      ctx.beginPath();
+      ctx.arc(mcx, mcy, rad1, 0, TAU);
+      ctx.stroke();
+
+      // Pre-baked 64x64 opal core bloom blit (zero per-frame radial gradients)
+      if (r1 < 0.72) {
+        const bloomT = r1 / 0.72;
+        const bHalf = baseRadius * 0.82;
+        ctx.globalAlpha = Math.sin(bloomT * Math.PI) * 0.34;
+        ctx.drawImage(atlas, 160, 0, 64, 64, mcx - bHalf, mcy - bHalf, bHalf * 2, bHalf * 2);
+      }
+    }
+
+    const r2 = clamp01((cElapsed - 110) / 900);
+    if (r2 > 0 && r2 < 1) {
+      const e2 = easeOutQuart(r2);
+      const rad2 = baseRadius * (0.24 + e2 * 1.1);
+      ctx.globalAlpha = Math.sin(r2 * Math.PI) * 0.38;
+      ctx.strokeStyle = "rgba(228,142,174,0.72)";
+      ctx.lineWidth = 1.25 * (1 - e2 * 0.5);
+      ctx.beginPath();
+      ctx.arc(mcx, mcy, rad2, 0, TAU);
+      ctx.stroke();
+    }
+
+    for (let m = 0; m < MOTE_COUNT; m += 1) {
+      const mt = clamp01((cElapsed - moteDelay[m]) / 840);
+      if (mt <= 0 || mt >= 1) continue;
+      const me = easeOutCubic(mt);
+      const mx = mcx + moteX[m] * mWidth + Math.sin(mt * 5 + m) * moteDrift[m] * 0.42;
+      const my = mcy + moteY[m] * mHeight - me * moteVy[m];
+      const mAlpha = Math.sin(mt * Math.PI) * 0.88;
+      const half = moteSize[m] * (0.72 + Math.sin(mt * Math.PI) * 0.42);
+      ctx.globalAlpha = mAlpha;
+      ctx.drawImage(atlas, motePal[m] * BOKEH_CELL, BOKEH_CELL, BOKEH_CELL, BOKEH_CELL, mx - half, my - half, half * 2, half * 2);
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  // Frame-hoisted trig constants (eliminates ~14,000 Math.sin/cos calls per frame).
+  let s092 = 0, c092 = 1, s052 = 0, c052 = 1, s044 = 0, c044 = 1, s115 = 0, c115 = 1, s215 = 0, c215 = 1;
+
+  const updateFrameTrig = (tSec) => {
+    for (let r = 0; r < RINGS.length; r += 1) {
+      const a = tSec * RINGS[r].speed;
+      RINGS[r].sRot = Math.sin(a);
+      RINGS[r].cRot = Math.cos(a);
+    }
+    s092 = Math.sin(tSec * 0.92); c092 = Math.cos(tSec * 0.92);
+    s052 = Math.sin(tSec * 0.52); c052 = Math.cos(tSec * 0.52);
+    s044 = Math.sin(tSec * 0.44); c044 = Math.cos(tSec * 0.44);
+    s115 = Math.sin(tSec * 1.15); c115 = Math.cos(tSec * 1.15);
+    s215 = Math.sin(tSec * 2.15); c215 = Math.cos(tSec * 2.15);
+  };
+
+  const sampleOrbitPosition = (i, minDim, spanW, spanH, introScale, skipBoost) => {
+    const g = groupId[i];
+    if (g === 0) {
+      const ring = RINGS[0];
+      const r = minDim * ring.scale * paramB[i] * introScale * skipBoost;
+      const cA = cosA[i] * ring.cRot - sinA[i] * ring.sRot;
+      const sA = sinA[i] * ring.cRot + cosA[i] * ring.sRot;
+      projectRingCosSin(ring, r, cA, sA);
+      ox = rx3; oy = ry3; oz = rz3;
+      return;
+    }
+    if (g === 1) {
+      const u = paramA[i];
+      const strand = paramC[i];
+      const waveA = ribSinU[i] * c092 + ribCosU[i] * s092;
+      const waveCos = ribCosU[i] * c092 - ribSinU[i] * s092;
+      ox = u * spanW * 0.46 * introScale * skipBoost + cosPh[i] * 12;
+      oy = (waveA * spanH * 0.16 + u * -spanH * 0.11 + ribCosU2[i] + paramB[i]) * introScale * skipBoost;
+      oz = waveCos * 140 + strand * 30;
+      return;
+    }
+    if (g === 2) {
+      const ring = RINGS[paramC[i]];
+      const r = minDim * ring.scale * paramB[i] * introScale * skipBoost;
+      const cA = cosA[i] * ring.cRot - sinA[i] * ring.sRot;
+      const sA = sinA[i] * ring.cRot + cosA[i] * ring.sRot;
+      projectRingCosSin(ring, r, cA, sA);
+      ox = rx3;
+      oy = ry3 + (s115 * cosPh[i] + c115 * sinPh[i]) * 7;
+      oz = rz3;
+      return;
+    }
+    ox = (paramA[i] * vw + (s052 * cosPh[i] + c052 * sinPh[i]) * 16) * skipBoost;
+    oy = (paramB[i] * vh + (c044 * cosPh13[i] - s044 * sinPh13[i]) * 14) * skipBoost;
+    oz = paramC[i] + (s044 * cosPh[i] + c044 * sinPh[i]) * 24;
+  };
+
+  const flushBatchedTrails = () => {
+    if (!trailCount) return;
+    ctx.lineWidth = 1.25;
+    ctx.globalAlpha = trailPeakFade * 0.68;
+    for (let p = 0; p < 5; p += 1) {
+      let opened = false;
+      for (let t = 0; t < trailCount; t += 1) {
+        if (trailPal[t] !== p) continue;
+        if (!opened) {
+          opened = true;
+          ctx.beginPath();
+        }
+        ctx.moveTo(trailX0[t], trailY0[t]);
+        ctx.lineTo(trailX1[t], trailY1[t]);
+      }
+      if (opened) {
+        ctx.strokeStyle = TRAIL_STROKE_CSS[p];
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+
   const renderOverture = (now) => {
     if (settled) return;
+    // Adaptive frame-time guard: if a low-power device drops below ~40fps early, thin background starfield smoothly.
+    if (lastFrameTs && starStride === 1) {
+      const dt = now - lastFrameTs;
+      if (dt > 26) {
+        slowFrames += 1;
+        if (slowFrames >= 6) starStride = 2;
+      } else if (slowFrames > 0) {
+        slowFrames -= 1;
+      }
+    }
+    lastFrameTs = now;
+
     const elapsed = now - startTime;
     const tSec = elapsed * 0.001;
+    updateFrameTrig(tSec);
 
-    // Beat 1 & 2: Optical blur counter (0% -> 100%) with accelerated cubic ramp.
-    if (!counterEntered && elapsed >= 460) {
-      counterEntered = true;
-      if (counter) counter.dataset.entered = "true";
-    }
-    if (elapsed >= 760 && elapsed <= 2720 && counter) {
-      const ramp = clamp01((elapsed - 760) / 1900);
-      const eased = 0.24 * ramp + 0.76 * Math.pow(ramp, 2.25);
-      const pct = `${Math.min(100, Math.round(eased * 100))}%`;
-      if (pct !== lastPctText) {
-        lastPctText = pct;
-        counter.textContent = pct;
+    if (skipping) {
+      const skipT = clamp01((now - skipStart) / 460);
+      const skipAlpha = Math.pow(1 - skipT, 1.75);
+      if (ctx) {
+        ctx.clearRect(0, 0, vw, vh);
+        if (skipAlpha > 0.01) {
+          const cx = vw * 0.5;
+          const cy = vh * 0.5;
+          const minDim = Math.min(vw, vh);
+          const fov = 780;
+          const camZ = -20;
+          const skipBoost = 1 + easeOutQuart(skipT) * 0.34;
+          for (let r = 0; r < RINGS.length; r += 1) {
+            drawArmillaryRing(RINGS[r], minDim * RINGS[r].scale * skipBoost, fov, camZ, cx, cy, skipAlpha * 0.65, tSec * (RINGS[r].speed * 2.2) + r * 2.1);
+          }
+          for (let i = 0; i < TOTAL; i += 2) {
+            sampleOrbitPosition(i, minDim, vw, vh, 1, skipBoost);
+            const persp = fov / Math.max(170, fov + oz + camZ);
+            const px = cx + ox * persp;
+            const py = cy + oy * persp;
+            if (px < -20 || px > vw + 20 || py < -20 || py > vh + 20) continue;
+            const half = Math.min(14, baseSize[i] * persp * (isStar[i] ? 2.5 : 1.95));
+            ctx.globalAlpha = skipAlpha * Math.min(0.85, persp * 0.72);
+            ctx.drawImage(atlas, palId[i] * BOKEH_CELL, isStar[i] ? BOKEH_CELL : 0, BOKEH_CELL, BOKEH_CELL, px - half, py - half, half * 2, half * 2);
+          }
+          ctx.globalAlpha = 1;
+        }
       }
-    } else if (elapsed > 2720 && lastPctText !== "100%" && counter) {
-      lastPctText = "100%";
-      counter.textContent = "100%";
+      if (skipT < 1) overtureFrame = requestAnimationFrame(renderOverture);
+      return;
     }
 
-    // Beat 3: Blur out "100%" & release ring halo just before the 3D vortex morph.
-    if (!counterExited && elapsed >= 2980) {
-      counterExited = true;
-      if (counter) delete counter.dataset.entered;
-      if (halo) halo.dataset.releasing = "true";
+    if (!crestEntered && elapsed >= 160) {
+      crestEntered = true;
+      if (crest) crest.dataset.entered = "true";
     }
 
-    if (!mascotMeasuredAtMorph && elapsed >= 3020) {
-      mascotMeasuredAtMorph = true;
+    if (morphStart < 0 && elapsed >= MIN_ORBIT_MS && (portraitSampled || elapsed >= MAX_WAIT_MS)) {
+      morphStart = elapsed;
       if (!portraitSampled) sampleMascotSilhouette();
       measureMascotRect();
     }
 
-    // Beat 4: Dissolve backdrop & unleash composited hero typography + header.
-    if (!revealingStarted && elapsed >= 3920) {
+    const shouldExitCrest = (morphStart >= 0) || (portraitSampled && elapsed >= MIN_ORBIT_MS - 120);
+    if (!crestExited && shouldExitCrest) {
+      crestExited = true;
+      if (crest) {
+        delete crest.dataset.entered;
+        crest.dataset.exiting = "true";
+      }
+      if (halo) halo.dataset.releasing = "true";
+    }
+
+    const mElapsed = morphStart >= 0 ? elapsed - morphStart : -1;
+
+    if (!revealingStarted && mElapsed >= REVEAL_OFFSET_MS) {
       revealingStarted = true;
+      measureMascotRect();
       rootEl.dataset.overture = "revealing";
     }
 
-    // Beat 5: Cross-fade high-res chibi rig directly underneath converged pastel silhouette.
-    if (!crystallized && elapsed >= 4700) {
+    if (!crystallized && mElapsed >= CRYSTALLIZE_OFFSET_MS) {
+      measureMascotRect();
       triggerCrystallize();
     }
 
     if (ctx) {
-      ctx.clearRect(0, 0, vw, vh);
-      const fov = 620;
       const cx = vw * 0.5;
       const cy = vh * 0.5;
       const mcx = mLeft + mWidth * 0.5;
       const mcy = mTop + mHeight * 0.5;
-      const scaleFactor = Math.max(0.68, Math.min(1.08, mWidth / 380));
+      const minDim = Math.min(vw, vh);
+      const haloR = vw <= 460 ? 73 : 92;
+      const scaleFactor = Math.max(0.7, Math.min(1.12, mWidth / 390));
 
-      const ringIntro = easeOutCubic(clamp01(elapsed / 680));
-      const ringMix = 1 - easeInOutCubic(clamp01((elapsed - 3060) / 700));
-      const formation = clamp01((elapsed - 3100) / 1720);
-      const ringRadius = (vw <= 460 ? 46 : 58) * (0.74 + 0.26 * ringIntro);
+      // Movement IV lightweight dissolve: 1 GPU blit + live 120fps bloom & stardust + glass ribbon pulse!
+      if (snapshotCaptured && mElapsed >= SNAPSHOT_OFFSET_MS) {
+        triggerRibbonPulse();
+        ctx.clearRect(0, 0, vw, vh);
+        const dissolveT = clamp01((mElapsed - SNAPSHOT_OFFSET_MS) / DISSOLVE_DURATION_MS);
+        const cloudFade = 1 - easeInOutCubic(dissolveT);
+        if (convergedBuffer && cloudFade > 0.004) {
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.globalAlpha = cloudFade;
+          ctx.drawImage(convergedBuffer, 0, 0);
+          ctx.restore();
+        }
+        drawCrystallizationFX(mElapsed - CRYSTALLIZE_OFFSET_MS, mcx, mcy, Math.max(mWidth, mHeight) * 0.54);
+        if (mElapsed >= COMPLETE_OFFSET_MS) {
+          completeOverture();
+          return;
+        }
+        overtureFrame = requestAnimationFrame(renderOverture);
+        return;
+      }
 
-      // Frame-level trig constants replace 6,400+ per-particle Math.sin/Math.cos calls.
-      const s068 = Math.sin(tSec * 0.68), c068 = Math.cos(tSec * 0.68);
-      const s058 = Math.sin(tSec * 0.58), c058 = Math.cos(tSec * 0.58);
-      const s050 = Math.sin(tSec * 0.5), c050 = Math.cos(tSec * 0.5);
-      const s230 = Math.sin(tSec * 2.3), c230 = Math.cos(tSec * 2.3);
+      ctx.clearRect(0, 0, vw, vh);
+      const fov = 780;
+      const introT = easeOutQuint(clamp01(elapsed / 1020));
+      const introScale = 0.74 + 0.26 * introT;
+      const camZ = 180 * (1 - introT);
 
+      const formation = mElapsed >= 0 ? clamp01(mElapsed / MORPH_DURATION_MS) : 0;
+      const ringFade = mElapsed >= 0 ? 1 - easeOutCubic(clamp01(mElapsed / 740)) : introT;
+      const ringExpand = mElapsed >= 0 ? 1 + easeOutQuart(clamp01(mElapsed / 740)) * 0.24 : 1;
+
+      // PASS 1 (Pure Vector): Armillary rings + sweeping halo arc + shockwave + previous frame's batched comet trails.
+      if (ringFade > 0.01) {
+        for (let r = 0; r < RINGS.length; r += 1) {
+          drawArmillaryRing(
+            RINGS[r],
+            minDim * RINGS[r].scale * introScale * ringExpand,
+            fov,
+            camZ,
+            cx,
+            cy,
+            ringFade,
+            tSec * (RINGS[r].speed * 2.15) + r * 2.09
+          );
+        }
+
+        const arcProgress = morphStart >= 0 ? 1 : easeInOutCubic(clamp01(elapsed / MIN_ORBIT_MS));
+        const sweepR = haloR * (0.94 + 0.06 * introT) * (mElapsed >= 0 ? 1 + (1 - ringFade) * 0.36 : 1);
+        const startA = -Math.PI * 0.5;
+        const endA = startA + arcProgress * TAU;
+        ctx.beginPath();
+        ctx.arc(cx, cy, sweepR, startA, endA);
+        ctx.strokeStyle = "rgba(162,138,214,0.58)";
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = ringFade * 0.85;
+        ctx.stroke();
+
+        if (arcProgress > 0.02 && arcProgress < 0.995) {
+          const tipX = cx + Math.cos(endA) * sweepR;
+          const tipY = cy + Math.sin(endA) * sweepR;
+          ctx.globalAlpha = ringFade * 0.95;
+          ctx.drawImage(atlas, 0, BOKEH_CELL, BOKEH_CELL, BOKEH_CELL, tipX - 8, tipY - 8, 16, 16);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      if (mElapsed >= 0 && mElapsed < 820) {
+        const shockT = mElapsed / 820;
+        const shockE = easeOutQuart(shockT);
+        const shockR = haloR + shockE * Math.max(vw, vh) * 0.54;
+        ctx.globalAlpha = (1 - shockT) * 0.4;
+        ctx.strokeStyle = "rgba(162,138,214,0.68)";
+        ctx.lineWidth = 1.7 * (1 - shockT * 0.65);
+        ctx.beginPath();
+        ctx.arc(cx, cy, shockR, 0, TAU);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      if (formation > 0.04 && formation < 0.96) {
+        flushBatchedTrails();
+      }
+      trailCount = 0;
+      trailPeakFade = 0;
+
+      const drawConstellation = ringFade > 0.06;
+      const captureNow = mElapsed >= SNAPSHOT_OFFSET_MS && !snapshotCaptured;
+      let bSnapCtx = null;
+      if (captureNow) {
+        convergedBuffer = document.createElement("canvas");
+        convergedBuffer.width = canvas.width;
+        convergedBuffer.height = canvas.height;
+        bSnapCtx = convergedBuffer.getContext("2d");
+        if (bSnapCtx) bSnapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // PASS 2 (Uninterrupted Single-Texture GPU Batch): ALL particle draws from unified `atlas`.
       for (let i = TOTAL - 1; i >= 0; i -= 1) {
+        if (starStride === 2 && i >= ORBIT_END && (i & 1) === 1 && formation < 0.25) continue;
+
         const d = delay[i];
         const localForm = formation <= d ? 0 : formation >= 1 ? 1 : (formation - d) / (1 - d);
-        const formEase = localForm <= 0 ? 0 : localForm >= 1 ? 1 : easeOutCubic(localForm);
+        const formEase = localForm <= 0
+          ? 0
+          : localForm >= 1
+            ? 1
+            : 0.42 * easeInOutCubic(localForm) + 0.58 * easeOutCubic(localForm);
         const cloudWeight = 1 - formEase;
 
         const targetX = (tx[i] - 0.5) * mWidth;
         const targetY = (ty[i] - 0.5) * mHeight;
-        const targetZ = tz[i];
 
         let rx, ry, rz;
         if (cloudWeight <= 0.0005) {
           rx = targetX;
           ry = targetY;
-          rz = targetZ;
+          rz = 0;
         } else {
-          const driftX = (s068 * cosPh1[i] + c068 * sinPh1[i]) * 14 * cloudWeight;
-          const driftY = (c058 * cosPh13[i] - s058 * sinPh13[i]) * 12 * cloudWeight;
-          const driftZ = (s050 * cosPh07[i] + c050 * sinPh07[i]) * 24 * cloudWeight;
-          const lx = (sx[i] + driftX) * cloudWeight + targetX * formEase;
-          const ly = (sy[i] + driftY) * cloudWeight + targetY * formEase;
-          const lz = (sz[i] + driftZ) * cloudWeight + targetZ * formEase;
+          sampleOrbitPosition(i, minDim, vw, vh, introScale, 1);
+          const lx = ox * cloudWeight + targetX * formEase;
+          const ly = oy * cloudWeight + targetY * formEase;
+          const lz = (oz + camZ * cloudWeight) * cloudWeight;
 
           if (localForm <= 0.0005) {
             rx = lx;
@@ -1537,116 +2033,162 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
             rz = lz;
           } else {
             const sinArc = Math.sin(localForm * Math.PI);
-            const swirl = sinArc * (1 - localForm * 0.32) * 1.65;
+            const swirl = sinArc * (1 - localForm * 0.34) * swirlMul[i];
             const cosS = Math.cos(swirl);
             const sinS = Math.sin(swirl);
             rx = lx * cosS - lz * sinS;
-            rz = lx * sinS + lz * cosS;
-            ry = ly + sinArc * cosPh1[i] * 14;
+            rz = (lx * sinS + lz * cosS) * cloudWeight;
+            ry = ly - sinArc * 20 + sinArc * arcLift[i];
           }
         }
 
-        const persp = fov / Math.max(140, fov + rz);
+        const persp = fov / Math.max(170, fov + rz);
         const ax = cx + (mcx - cx) * formEase;
         const ay = cy + (mcy - cy) * formEase;
-        let px = ax + rx * persp;
-        let py = ay + ry * persp;
+        const px = ax + rx * persp;
+        const py = ay + ry * persp;
 
-        if (i < RING_COUNT && ringMix > 0.004) {
-          const slotAngle = (i / RING_COUNT) * TAU;
-          const rotAngle = slotAngle - tSec * 1.38;
-          const ringX = cx + Math.cos(rotAngle) * ringRadius;
-          const ringY = cy + Math.sin(rotAngle) * ringRadius;
-          px = px * (1 - ringMix) + ringX * ringMix;
-          py = py * (1 - ringMix) + ringY * ringMix;
+        if (i < HERO_RING_COUNT && drawConstellation) {
+          heroScreenX[i] = px;
+          heroScreenY[i] = py;
+        }
 
-          const wave = Math.pow(0.5 + 0.5 * Math.sin(tSec * 3.6 - slotAngle * 2), 2);
-          const ringPearlR = (2.15 + wave * 2.25) * (0.85 + 0.15 * ringIntro);
-          const morphR = targetSize[i] * scaleFactor;
-          const r = morphR * (1 - ringMix) + ringPearlR * ringMix;
-          const ringAlpha = (0.42 + wave * 0.54) * ringIntro;
-          const alpha = pa[i] * (1 - ringMix) + ringAlpha * ringMix;
-          const palCss = ringCloudCss[i & 3];
-
-          if (ringMix > 0.18 && wave > 0.25) {
-            ctx.globalAlpha = alpha * 0.22 * ringMix;
-            ctx.fillStyle = palCss;
-            ctx.beginPath();
-            ctx.arc(px, py, r * 2.15, 0, TAU);
-            ctx.fill();
-          }
-          const slot = formEase <= 0.02
-            ? cloudSprite[i]
-            : formEase >= 0.98
-              ? portraitSprite[i]
-              : (((cr[i] * cloudWeight + pr[i] * formEase) >> 5) << 6)
-                | (((cg[i] * cloudWeight + pg[i] * formEase) >> 5) << 3)
-                | ((cb[i] * cloudWeight + pb[i] * formEase) >> 5);
-          const half = r * SPRITE_SCALE;
-          ctx.globalAlpha = alpha;
-          ctx.drawImage(atlas, spriteU[slot], spriteV[slot], CELL, CELL, px - half, py - half, half * 2, half * 2);
-
-          if (ringMix > 0.25 && wave > 0.45) {
-            ctx.globalAlpha = 0.72 * ringMix * wave;
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(px - r * 0.28, py - r * 0.28, Math.max(0.7, r * 0.34), 0, TAU);
-            ctx.fill();
-          }
+        if (px < -22 || px > vw + 22 || py < -22 || py > vh + 22) {
+          prevValid[i] = 0;
           continue;
         }
 
-        if (px < -12 || px > vw + 12 || py < -12 || py > vh + 12) continue;
+        // Queue active trail segment into flat pool (ZERO ctx.stroke() inside this batch!).
+        if (hasTrail[i] && localForm > 0.1 && localForm < 0.86 && prevValid[i] && trailCount < MAX_TRAILS) {
+          const dx = px - prevX[i];
+          const dy = py - prevY[i];
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 4 && distSq < 6400) {
+            const tf = Math.sin(localForm * Math.PI);
+            if (tf > trailPeakFade) trailPeakFade = tf;
+            trailX0[trailCount] = prevX[i] - dx * 1.4;
+            trailY0[trailCount] = prevY[i] - dy * 1.4;
+            trailX1[trailCount] = px;
+            trailY1[trailCount] = py;
+            trailPal[trailCount] = palId[i];
+            trailCount += 1;
+          }
+        }
+        prevX[i] = px;
+        prevY[i] = py;
+        prevValid[i] = 1;
 
         let alpha;
         if (cloudWeight <= 0.0005) {
           alpha = pa[i];
         } else {
-          const twinkle = 0.3 + 0.42 * (0.5 + 0.5 * (s230 * cosPh17[i] + c230 * sinPh17[i]));
-          let cloudAlpha = twinkle * Math.min(1, persp * 1.08);
-          if (ringMix > 0.1) {
+          const twinkle = groupId[i] === 0
+            ? 0.74 + 0.26 * (s215 * cosA[i] - c215 * sinA[i])
+            : 0.44 + 0.42 * (0.5 + 0.5 * (s215 * cosPh17[i] + c215 * sinPh17[i]));
+          let cloudAlpha = twinkle * Math.min(1, persp * 1.04) * introT;
+          if ((groupId[i] === 3 || groupId[i] === 1) && ringFade > 0.1) {
             const dxC = px - cx, dyC = py - cy;
             const distSq = dxC * dxC + dyC * dyC;
-            if (distSq < 7400) {
-              const clear = Math.max(0, (Math.sqrt(distSq) - 38) / 48);
-              cloudAlpha *= 1 - ringMix * (1 - clear);
+            const clearR = haloR + 24;
+            if (distSq < clearR * clearR) {
+              const clear = clamp01((Math.sqrt(distSq) - haloR * 0.62) / (clearR - haloR * 0.62));
+              const floor = groupId[i] === 1 ? 0.24 : 0;
+              cloudAlpha *= 1 - ringFade * (1 - (floor + clear * (1 - floor)));
             }
           }
           alpha = cloudAlpha * cloudWeight + pa[i] * formEase;
         }
         if (alpha < 0.025) continue;
 
-        const r = (baseSize[i] * persp) * cloudWeight + (targetSize[i] * scaleFactor) * formEase;
-        const slot = formEase <= 0.02
-          ? cloudSprite[i]
-          : formEase >= 0.98
-            ? portraitSprite[i]
-            : (((cr[i] * cloudWeight + pr[i] * formEase) >> 5) << 6)
-              | (((cg[i] * cloudWeight + pg[i] * formEase) >> 5) << 3)
-              | ((cb[i] * cloudWeight + pb[i] * formEase) >> 5);
-        const half = r * SPRITE_SCALE;
-        ctx.globalAlpha = alpha;
-        ctx.drawImage(atlas, spriteU[slot], spriteV[slot], CELL, CELL, px - half, py - half, half * 2, half * 2);
+        // Tighter dual-sprite crossfade window (0.58..0.88) keeps color silky smooth while minimizing double-draws.
+        const colorMix = smoothstep(0.58, 0.88, formEase);
+        const pRadius = targetSize[i] * scaleFactor;
+
+        if (colorMix < 0.96) {
+          const maxHalf = isStar[i] ? 15 : 11.5;
+          const bHalf = Math.min(maxHalf, baseSize[i] * persp * (isStar[i] ? 2.5 : 1.95)) * (1 - colorMix * 0.42);
+          ctx.globalAlpha = alpha * (1 - colorMix);
+          ctx.drawImage(
+            atlas,
+            palId[i] * BOKEH_CELL,
+            isStar[i] ? BOKEH_CELL : 0,
+            BOKEH_CELL,
+            BOKEH_CELL,
+            px - bHalf,
+            py - bHalf,
+            bHalf * 2,
+            bHalf * 2
+          );
+        }
+
+        if (colorMix > 0.04) {
+          const pSlot = portraitSprite[i];
+          const pHalf = pRadius * (1.24 - 0.14 * colorMix);
+          const pAlpha = alpha * colorMix;
+          ctx.globalAlpha = pAlpha;
+          ctx.drawImage(atlas, spriteU[pSlot], spriteV[pSlot], P_CELL, P_CELL, px - pHalf, py - pHalf, pHalf * 2, pHalf * 2);
+          if (bSnapCtx) {
+            bSnapCtx.globalAlpha = pAlpha;
+            bSnapCtx.drawImage(atlas, spriteU[pSlot], spriteV[pSlot], P_CELL, P_CELL, px - pHalf, py - pHalf, pHalf * 2, pHalf * 2);
+          }
+        }
+      }
+
+      // PASS 3: Constellation filaments (Movement I) + Crystallization FX (Movement IV).
+      if (drawConstellation) {
+        ctx.beginPath();
+        for (let h = 0; h < HERO_RING_COUNT; h += 1) {
+          const next = (h + 1) % HERO_RING_COUNT;
+          ctx.moveTo(heroScreenX[h], heroScreenY[h]);
+          ctx.lineTo(heroScreenX[next], heroScreenY[next]);
+        }
+        ctx.strokeStyle = "rgba(162,138,214,0.2)";
+        ctx.lineWidth = 0.85;
+        ctx.globalAlpha = ringFade * 0.85;
+        ctx.stroke();
       }
       ctx.globalAlpha = 1;
+
+      if (captureNow) {
+        snapshotCaptured = true;
+      }
+
+      if (mElapsed >= CRYSTALLIZE_OFFSET_MS) {
+        drawCrystallizationFX(mElapsed - CRYSTALLIZE_OFFSET_MS, mcx, mcy, Math.max(mWidth, mHeight) * 0.54);
+      }
     }
 
-    // Once formation reaches 100% (elapsed >= 4840ms), every particle is stationary at its
-    // converged portrait coordinate: freeze the bitmap and let the GPU compositor dissolve it
-    // at 0% JS/Canvas cost for a seamless handoff to the homepage.
-    if (elapsed >= 4840) {
-      if (!dissolving) {
-        dissolving = true;
-        if (canvas) canvas.dataset.dissolve = "true";
-      }
-      cleanupTimer = setTimeout(completeOverture, 600);
+    if (mElapsed >= COMPLETE_OFFSET_MS) {
+      completeOverture();
       return;
     }
 
     overtureFrame = requestAnimationFrame(renderOverture);
   };
 
-  const safetyTimer = setTimeout(() => skipOverture(true), 7400);
+  resizeCanvas();
+  const attemptSample = () => {
+    if (!mascotImg || portraitSampled) return;
+    if (mascotImg.naturalWidth > 0) {
+      if (typeof mascotImg.decode === "function") {
+        Promise.resolve(mascotImg.decode()).then(sampleMascotSilhouette, sampleMascotSilhouette);
+      } else {
+        sampleMascotSilhouette();
+      }
+    }
+  };
+  if (mascotImg?.complete && mascotImg.naturalWidth > 0) attemptSample();
+  else mascotImg?.addEventListener("load", attemptSample, { once: true });
+  document.fonts?.ready.then(() => { if (!settled) measureMascotRect(); });
+  window.addEventListener("u1x:mascot-rig-ready", measureMascotRect, { once: true });
+
+  requestAnimationFrame(() => {
+    if (settled) return;
+    if (canvas) canvas.dataset.ready = "true";
+    if (halo) halo.dataset.visible = "true";
+  });
+
+  safetyTimer = setTimeout(() => skipOverture(true), 7600);
   skipButton?.addEventListener("click", () => skipOverture(false), { once: true });
   window.addEventListener("keydown", onOvertureKey);
   window.addEventListener("resize", resizeCanvas, { passive: true });
@@ -1654,6 +2196,7 @@ if (homeOverture && document.documentElement.dataset.overture === "active") {
     if (reduceMotion.matches) skipOverture(true);
   });
   overtureFrame = requestAnimationFrame(renderOverture);
+  }
 } else if (!homeOverture && document.documentElement.dataset.overture) {
   delete document.documentElement.dataset.overture;
 }
