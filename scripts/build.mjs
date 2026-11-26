@@ -113,7 +113,7 @@ function layout({ title, description, pathname, content, pageClass = "", languag
     <link rel="canonical" href="${canonical}">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>${pageClass === "page-home" ? `\n    <link rel="preload" href="${escapeHtml(profile.heroMascot.image)}" as="image" type="image/webp" fetchpriority="high">` : ""}
-    <link rel="stylesheet" href="/styles.css">${pageClass === "page-home" ? `\n    <script>try{const n=performance.getEntriesByType("navigation")[0]?.type;if(!location.hash&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&(n==="reload"||!sessionStorage.getItem("u1x-overture"))){document.documentElement.dataset.overture="active"}}catch{}</script>` : ""}
+    <link rel="stylesheet" href="/styles.css">${pageClass === "page-home" ? `\n    <script>try{const n=performance.getEntriesByType("navigation")[0]?.type;if(!location.hash&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&(n==="reload"||!sessionStorage.getItem("u1x-overture"))){document.documentElement.dataset.overture="local"}}catch{}</script>` : ""}
     <title>${escapeHtml(pageTitle)}</title>
   </head>
   <body${pageClass ? ` class="${escapeHtml(pageClass)}"` : ""} data-ambiance="${({ "page-projects": "pink", "page-library": "blue", "page-paper": "mint", "page-acgn": "lavender", "page-anime": "lavender" })[pageClass] || "mint"}">
@@ -143,7 +143,7 @@ function layout({ title, description, pathname, content, pageClass = "", languag
         <a class="footer-github" href="${escapeHtml(profile.github)}" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
-    <script type="module" src="/site.js"></script>${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
+    <script type="module" src="/site.js"></script>${pageClass === "page-home" ? `\n    <script type="module" src="/overture.js"></script>` : ""}${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
   </body>
 </html>`;
 }
@@ -175,25 +175,26 @@ const homePortalTopics = literature.topics
   .filter(({ id }) => id !== "all")
   .map((topic, index) => `<a class="portal-topic-pill tone-${escapeHtml(topic.tone)}" style="--pill-index:${index}" href="/library/?topic=${escapeHtml(topic.id)}" data-magnetic><span>${escapeHtml(topic.label)}</span><strong>${topic.count}</strong></a>`)
   .join("");
-const heroMascot = `<span class="hero-mascot-entry" data-mascot-entry>
-  <span class="hero-mascot-effects" aria-hidden="true">
-    <span class="mascot-arrival-flash"></span><span class="mascot-arrival-ring"></span>
-    ${Array.from({ length: 6 }, (_, index) => `<span class="mascot-spark mascot-spark-${index + 1}"></span>`).join("")}
-    <span class="mascot-molecule mascot-molecule-one"></span><span class="mascot-molecule mascot-molecule-two"></span>
-    <span class="mascot-ambient">
-      <span class="mascot-ambient-orbit mascot-ambient-orbit-one"></span><span class="mascot-ambient-orbit mascot-ambient-orbit-two"></span>
-      ${Array.from({ length: 6 }, (_, index) => `<span class="mascot-ambient-cell mascot-ambient-cell-${index + 1}"></span>`).join("")}
-      ${Array.from({ length: 5 }, (_, index) => `<span class="mascot-ambient-star mascot-ambient-star-${index + 1}"></span>`).join("")}
-    </span>
-  </span>
-  <span class="hero-mascot-idle">
-    <img class="hero-mascot-art" data-hero-mascot-art src="${escapeHtml(profile.heroMascot.image)}" alt="${escapeHtml(profile.heroMascot.imageAlt)}" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="high">
-    <span class="mascot-rig" aria-hidden="true">
+const heroMascotRig = profile.heroMascot.rig?.hair && profile.heroMascot.rig?.body && profile.heroMascot.rig?.blink
+  ? `\n    <span class="mascot-rig" aria-hidden="true">
       <span class="mascot-rig-hair mascot-rig-motion"><img data-mascot-part src="${escapeHtml(profile.heroMascot.rig.hair)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low"></span>
       <img class="mascot-rig-body" data-mascot-part src="${escapeHtml(profile.heroMascot.rig.body)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low">
       <img class="mascot-rig-arm" data-mascot-part src="${escapeHtml(profile.heroMascot.image)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async">
       <img class="mascot-rig-blink mascot-rig-motion" data-mascot-part src="${escapeHtml(profile.heroMascot.rig.blink)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low">
+    </span>`
+  : "";
+const heroMascot = `<span class="hero-mascot-entry" data-mascot-entry>
+  <span class="hero-mascot-effects" aria-hidden="true">
+    <span class="mascot-arrival-flash"></span><span class="mascot-arrival-ring"></span>
+    ${Array.from({ length: 6 }, (_, index) => `<span class="mascot-spark mascot-spark-${index + 1}"></span>`).join("")}
+    <span class="mascot-ambient">
+      <span class="mascot-ambient-orbit mascot-ambient-orbit-one"></span>
+      ${Array.from({ length: 2 }, (_, index) => `<span class="mascot-ambient-cell mascot-ambient-cell-${index + 1}"></span>`).join("")}
+      ${Array.from({ length: 2 }, (_, index) => `<span class="mascot-ambient-star mascot-ambient-star-${index + 1}"></span>`).join("")}
     </span>
+  </span>
+  <span class="hero-mascot-idle">
+    <img class="hero-mascot-art" data-hero-mascot-art src="${escapeHtml(profile.heroMascot.image)}" alt="${escapeHtml(profile.heroMascot.imageAlt)}" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="high">${heroMascotRig}
   </span>
 </span>`;
 
@@ -328,7 +329,13 @@ const projectCards = projectsData.projects.length ? projectsData.projects.map((p
     : "";
   const workflow = `<dl class="project-workflow">${project.workflow.map(({ label, value }) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>`;
   const example = project.example;
-  const exampleMarkup = `<figure class="project-showcase-visual">${projectVisual(project)}<figcaption><strong>${escapeHtml(project.cover?.label || example.label)}</strong><p>${escapeHtml(example.caption)}</p></figcaption></figure>`;
+  const visualCaption = project.cover && example?.image
+    ? (project.cover.caption || project.useCase)
+    : example.caption;
+  const exampleMarkup = `<figure class="project-showcase-visual">${projectVisual(project)}<figcaption><strong>${escapeHtml(project.cover?.label || example.label)}</strong><p>${escapeHtml(visualCaption)}</p></figcaption></figure>`;
+  const exampleFigureInDetails = project.cover && example?.image
+    ? `<figure class="project-example-figure"><div class="work-visual image-visual">${optionalOptimizedPicture(example.image, `<img src="${escapeHtml(example.image)}" alt="${escapeHtml(example.imageAlt)}"${example.width && example.height ? ` width="${escapeHtml(example.width)}" height="${escapeHtml(example.height)}"` : ""} loading="lazy" decoding="async">`)}</div><figcaption><strong>${escapeHtml(example.label)}</strong><p>${escapeHtml(example.caption)}</p></figcaption></figure>`
+    : "";
   return `<article class="project-card tone-${["blue", "green", "pink"][index % 3]}" id="${escapeHtml(project.id)}" data-project-item data-spotlight>
     <div class="project-showcase-copy"><div class="project-meta"><span>${String(index + 1).padStart(2, "0")}</span><span>${escapeHtml(project.status)}</span></div>
     <h2>${escapeHtml(project.title)}</h2>
@@ -336,7 +343,7 @@ const projectCards = projectsData.projects.length ? projectsData.projects.map((p
     ${link}
     ${workflow}</div>
     ${exampleMarkup}
-    <details class="project-details"><summary>Features &amp; use case</summary><p>${escapeHtml(project.useCase)}</p><div class="tag-list">${tagList}</div><ul>${highlights}</ul></details>
+    <details class="project-details"><summary>Features &amp; use case</summary><p>${escapeHtml(project.useCase)}</p><div class="tag-list">${tagList}</div><ul>${highlights}</ul>${exampleFigureInDetails}</details>
   </article>`;
 }).join("") : emptyState();
 
@@ -411,8 +418,8 @@ literature.records.forEach((record) => {
     ? `<a class="text-link" href="${escapeHtml(record.url)}" rel="noreferrer">View publication</a>`
     : '<span class="reading-link-gap">Publication link unavailable in Zotero</span>';
   const doi = record.doi
-    ? `<span class="reading-doi">DOI ${escapeHtml(record.doi)}</span>`
-    : '<span class="reading-doi metadata-gap">DOI unavailable in Zotero</span>';
+    ? `<span class="reading-doi" title="DOI ${escapeHtml(record.doi)}">DOI ${escapeHtml(record.doi)}</span>`
+    : '<span class="reading-doi metadata-gap" title="DOI unavailable in Zotero">DOI unavailable in Zotero</span>';
   const isFeaturedVenue = featuredVenueNames.has(record.venue);
   const featuredStar = isFeaturedVenue
     ? `<span class="reading-featured" title="${escapeHtml(featuredVenueLabel)}" aria-label="${escapeHtml(featuredVenueLabel)}"><span aria-hidden="true">★</span></span>`
@@ -426,7 +433,7 @@ literature.records.forEach((record) => {
         <span class="reading-category">${escapeHtml(itemTypeLabels[record.itemType] || record.itemType)}</span>${featuredStar}
       </div>
       <div class="reading-topics" aria-label="Paper topics">${topicBadges}</div>
-      <h3>${escapeHtml(record.title)}</h3>
+      <h3 title="${escapeHtml(record.title)}">${escapeHtml(record.title)}</h3>
       ${authorDisplay}
       <p class="reading-venue${record.venue ? "" : " metadata-gap"}">${escapeHtml(record.venue || "Venue unavailable in Zotero")}</p>
       <div class="reading-footer">${doi}${publicationLink}</div>

@@ -405,6 +405,12 @@ for (const relativeHtml of htmlFiles) {
   if (relativeHtml !== "library/index.html") {
     assert.equal(tagsWithAttribute(html, "[a-z][a-z0-9]*", "data-reading-preview").length, 0, `${relativeHtml} must not contain the Literature preview`);
   }
+  const overtureScripts = tagsWithAttribute(html, "script", "src").filter((tag) => attributeValue(tag, "src") === "/overture.js");
+  if (relativeHtml === "index.html") {
+    assert.equal(overtureScripts.length, 1, "index.html must load /overture.js once");
+  } else {
+    assert.equal(overtureScripts.length, 0, `${relativeHtml} must not load /overture.js`);
+  }
 
   for (const match of html.matchAll(linkPattern)) {
     const reference = match[1].split("#")[0].split("?")[0];
@@ -434,6 +440,7 @@ const projectsHtml = await readFile(path.join(dist, "projects", "index.html"), "
 const libraryHtml = await readFile(path.join(dist, "library", "index.html"), "utf8");
 const notFoundHtml = await readFile(path.join(dist, "404.html"), "utf8");
 assert.equal(tagsWithAttribute(homeHtml, "[a-z][a-z0-9]*", "data-hero-scroll").length, 1, "homepage must contain one hero scroll wrapper");
+assert.match(homeHtml, /dataset\.overture="local"/, "homepage overture bootstrap must use localized non-blocking mode");
 assert.doesNotMatch(homeHtml, /\b(?:data-helix-node|hero-guide)\b/, "homepage must omit the removed helix guide cards");
 assert.doesNotMatch(homeHtml, /\b(?:data-helix-canvas|data-dna-[\w-]+)\b/, "homepage must replace the old animated DNA artwork");
 const mascotImages = tagsWithAttribute(homeHtml, "img", "data-hero-mascot-art");
@@ -537,7 +544,7 @@ assert.match(styles, /\.anime-deity-card:nth-child\(5\)\s*\{[^}]*grid-column:\s*
 assert.match(styles, /\.anime-deity-heading\s*\{[^}]*text-align:\s*center/s, "Prisma Illya section heading must be centered");
 assert.match(styles, /\.anime-deity-heading\s*\{[^}]*--anime-deity-heading-size:\s*clamp\(1\.9rem,\s*4\.3vw,\s*3\.65rem\)/s, "Prisma Illya heading must define a shared desktop title size");
 assert.match(styles, /\.anime-deity-heading\s*>\s*\.anime-deity-label\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none;[^}]*color:\s*#c56b75;[^}]*font-size:\s*var\(--anime-deity-heading-size\);[^}]*text-align:\s*center/s, "Prisma Illya label must override generic paragraph styles with a centered soft-red title treatment");
-assert.match(styles, /\.anime-deity-heading h2\s*\{[^}]*font-size:\s*var\(--anime-deity-heading-size\)/s, "Prisma Illya label and title must share one font size");
+assert.match(styles, /\.anime-deity-heading h2\s*\{[^}]*font-size:\s*clamp\(1\.25rem,\s*2\.35vw,\s*2\.05rem\)/s, "Prisma Illya title must use a secondary display size below the deity label");
 assert.match(styles, /\.anime-deity-card \.anime-card-content\s*\{[^}]*align-items:\s*center;[^}]*text-align:\s*center/s, "Prisma Illya card text must be centered");
 const animeCoverRule = styles.match(/\.anime-cover img\s*\{([^}]*)\}/)?.[1] || "";
 assert.match(animeCoverRule, /object-fit:\s*cover/, "anime covers must fill their shared frame with proportional cropping");
@@ -632,6 +639,7 @@ for (const [index, cardBody] of paperCardBodies.entries()) {
   assert.match(cardBody, new RegExp(`<span>IF<\\/span><strong>${metrics.impactFactor.replace(".", "\\.")}<\\/strong>`), `${papers.papers[index].id} missing current IF`);
   assert.match(cardBody, new RegExp(`<span>5Y IF<\\/span><strong>${metrics.fiveYearImpactFactor.replace(".", "\\.")}<\\/strong>`), `${papers.papers[index].id} missing current 5Y IF`);
 }
+await access(path.join(dist, "overture.js"));
 await access(path.join(dist, "images", "og.png"));
 await access(path.join(dist, "images", "favicon.svg"));
 await access(path.join(dist, "images", "github-avatar.jpg"));

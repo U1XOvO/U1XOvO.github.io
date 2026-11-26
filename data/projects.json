@@ -2,11 +2,31 @@
   "projects": [
     {
       "id": "visualize-prtebd",
+      "cover": {
+        "image": "/images/projects/visualize-prtebd-cover.png",
+        "imageAlt": "AI-generated concept illustration for Visualize_prtebd: translucent frosted-glass manifold lenses and satin-ceramic protein embedding clusters in sky blue, mint green, blush pink, and soft lavender connected by fine pearlescent arcs.",
+        "width": 1672,
+        "height": 941,
+        "label": "Concept illustration",
+        "source": "OpenAI Images API (gpt-image-2.5-sunburst); AI-generated conceptual artwork",
+        "createdOn": "2026-11-26",
+        "sha256": "9772df9443b5079820b21ae06ade70a0daeb70752c2e07f16c77db31bc9cfb34",
+        "generationPrompt": "Use case: stylized-concept.\nAsset type: landscape project cover for Visualize_prtebd, an open-source tool for generating protein language model embeddings and visualizing protein sequence families with t-SNE and UMAP.\nPrimary request: a refined, premium editorial 3D concept illustration for protein embedding spaces, paired directly with the PEKP enzyme-kinetics cover and Haru learning cover using the exact same warm-white studio cyclorama, frosted glass, satin ceramic materials, soft daylight caustics, and balanced central composition.\nScene/backdrop: a clean seamless warm-white studio surface and backdrop with a very subtle pale sky-blue to whisper-soft lavender daylight gradient.\nSubject: a sculptural translucent frosted-glass 3D manifold composed of smooth curved glass lenses resting and gently hovering above the studio floor, cradling four harmoniously separated clusters of glowing satin-ceramic and frosted-glass protein embedding spheres in soft sky blue, pale mint green, blush pink, and soft lavender. Whisper-fine pearlescent glass arcs subtly link nearby spheres within each family cluster, evoking structured high-dimensional protein representation spaces. This is conceptual artwork, not a literal scatter plot or experimental result.\nStyle/medium: sophisticated 3D still life, translucent frosted glass with crisp specular rim highlights and delicate refraction, smooth satin ceramic and alabaster, restrained soft physical contact shadows on the warm-white floor.\nComposition/framing: wide horizontal 16:9 safe composition inside the frame; a balanced central sculptural arrangement occupying about two thirds of the frame width and centered vertically with generous clean warm-white breathing room on all four sides so it reads cleanly at a small website thumbnail size and frames cleanly at 16:9.\nLighting/mood: diffuse studio daylight from upper left, soft caustic reflections, calm, serene, and analytical.\nColor palette: warm white, soft sky blue, pale mint green, blush pink, and soft lavender only; low saturation, luminous and airy; no neon colors, no dark or black backgrounds, and no harsh black lines.\nText: strictly no text, no letters, no numbers, no axes, no gridlines, no labels, no logos, and no watermark.\nConstraints: create an original conceptual 3D project cover matching the PEKP and Haru still-life series; avoid UI screenshots, matplotlib plots, legends, tick marks, scientific claims, dark outlines, stock-photo lab props, or cluttered decoration."
+      },
       "useCase": "Explore protein sequence representations with reproducible, family-colored projections.",
       "workflow": [
-        {"label": "Input", "value": "Sequence and family columns in a CSV file"},
-        {"label": "Process", "value": "Protein language model embeddings → t-SNE / UMAP"},
-        {"label": "Output", "value": "Embeddings, linked records, model metadata, and PNG/SVG plots"}
+        {
+          "label": "Input",
+          "value": "Sequence and family columns in a CSV file"
+        },
+        {
+          "label": "Process",
+          "value": "Protein language model embeddings → t-SNE / UMAP"
+        },
+        {
+          "label": "Output",
+          "value": "Embeddings, linked records, model metadata, and PNG/SVG plots"
+        }
       ],
       "example": {
         "label": "Explore a real UMAP output",
@@ -49,9 +69,18 @@
       },
       "useCase": "Find a starting point for choosing an enzyme kinetic parameter prediction model.",
       "workflow": [
-        {"label": "Choose", "value": "A target parameter: kcat, Km, or kcat/Km"},
-        {"label": "Browse", "value": "Models grouped by parameter, with publication years"},
-        {"label": "Follow up", "value": "Read the linked paper and public implementation when available"}
+        {
+          "label": "Choose",
+          "value": "A target parameter: kcat, Km, or kcat/Km"
+        },
+        {
+          "label": "Browse",
+          "value": "Models grouped by parameter, with publication years"
+        },
+        {
+          "label": "Follow up",
+          "value": "Read the linked paper and public implementation when available"
+        }
       ],
       "example": {
         "label": "Example lookup",
@@ -88,9 +117,18 @@
       },
       "useCase": "Learn Japanese from the beginning with Chinese explanations and daily practice on a desktop computer.",
       "workflow": [
-        {"label": "Set up", "value": "Add a Chat Completions-compatible AI service and model in Preferences"},
-        {"label": "Learn", "value": "Generate a daily lesson with kana, vocabulary, examples, listening, and exercises"},
-        {"label": "Review", "value": "Revisit saved lessons and flashcards, then explore grammar and JLPT practice"}
+        {
+          "label": "Set up",
+          "value": "Add a Chat Completions-compatible AI service and model in Preferences"
+        },
+        {
+          "label": "Learn",
+          "value": "Generate a daily lesson with kana, vocabulary, examples, listening, and exercises"
+        },
+        {
+          "label": "Review",
+          "value": "Revisit saved lessons and flashcards, then explore grammar and JLPT practice"
+        }
       ],
       "example": {
         "label": "First lesson walkthrough",

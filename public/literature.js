@@ -2,7 +2,10 @@ const readingList = document.querySelector("#reading-list");
 if (readingList) {
   const records = [...readingList.querySelectorAll("[data-reading-topics]")];
   const yearGroups = [...readingList.querySelectorAll("[data-reading-year-group]")];
+  const yearNav = document.querySelector("[data-reading-year-nav]");
+  const yearNavList = yearNav?.querySelector("ol") || null;
   const yearNavLinks = [...document.querySelectorAll("[data-reading-year-link]")];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const topicFilters = [...document.querySelectorAll("[data-topic-filter]")];
   const searchInput = document.querySelector("[data-reading-search-input]");
   const yearSelect = document.querySelector("[data-reading-year-filter]");
@@ -54,6 +57,27 @@ if (readingList) {
       .map(({ group, year }) => ({ year, top: group.getBoundingClientRect().top + scrollY }));
     yearMetricsDirty = false;
   };
+  const syncMobileYearRail = (activeLink) => {
+    if (!activeLink || window.innerWidth > 680) return;
+    const container = yearNavList && yearNavList.scrollWidth > yearNavList.clientWidth + 1
+      ? yearNavList
+      : yearNav && yearNav.scrollWidth > yearNav.clientWidth + 1
+        ? yearNav
+        : null;
+    if (!container || typeof container.scrollTo !== "function") return;
+    const containerRect = container.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    const targetLeft = container.scrollLeft
+      + (linkRect.left - containerRect.left)
+      - (container.clientWidth - linkRect.width) / 2;
+    const maxScrollLeft = Math.max(0, container.scrollWidth - container.clientWidth);
+    const clampedLeft = Math.max(0, Math.min(maxScrollLeft, targetLeft));
+    if (Math.abs(clampedLeft - container.scrollLeft) < 1) return;
+    container.scrollTo({
+      left: clampedLeft,
+      behavior: reduceMotion.matches ? "auto" : "smooth",
+    });
+  };
   const updateActiveYear = () => {
     yearFrame = null;
     if (yearMetricsDirty) measureYearGroups();
@@ -64,12 +88,18 @@ if (readingList) {
     }
     if (activeYear === lastActiveYear) return;
     lastActiveYear = activeYear;
+    let activeLink = null;
     yearNavLinks.forEach((link) => {
       const active = activeYear !== null && activeYear === link.dataset.readingYearLink;
       link.classList.toggle("is-active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+      if (active) {
+        link.setAttribute("aria-current", "location");
+        activeLink = link;
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
+    if (activeLink) syncMobileYearRail(activeLink);
   };
   const requestYearUpdate = () => {
     if (yearFrame === null) yearFrame = requestAnimationFrame(updateActiveYear);

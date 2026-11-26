@@ -1,17 +1,24 @@
 {
-  "image": "/images/bio-researcher-mascot.webp",
-  "source": "OpenAI ImageGen",
-  "mode": "built-in",
-  "generatedOn": "2026-10-18",
-  "selectedVariant": "Natural standing pose replacing the rejected seated illustration",
-  "originalDimensions": {
-    "width": 1024,
-    "height": 1536
+  "image": "/images/bio-mascot-illya.webp",
+  "source": "OpenAI Images API",
+  "model": "gpt-image-2.5-sunburst",
+  "endpoint": "https://api.openai.com/v1/images/generations",
+  "generatedOn": "2026-11-26",
+  "selectedVariant": "Casual-outfit Prisma Illya chibi mascot with soft pastel lineart and frosted-glass protein tablet harmonized with github-avatar.jpg and liquid-glass palette",
+  "outputDimensions": {
+    "width": 1254,
+    "height": 1254
   },
-  "originalFormat": "PNG RGBA",
-  "webFormat": "WebP, quality 92, original dimensions, original alpha preserved",
-  "prompt": "Create ONE polished original cute anime biology researcher girl mascot for a light personal website, on actual transparent alpha background. This is a NEW anatomically coherent full-body illustration. Use a calm natural STANDING pose, near frontal with a very slight three-quarter turn. Her body is easy to read as one continuous structure: aligned ribcage and pelvis, natural neck and shoulders, two arms with correctly connected upper arms, elbows and forearms, two separate legs naturally descending from the hips, visible knees and ankles, feet side by side bearing her weight. No crossed legs, no sitting, no foreshortened limbs, no twisted torso. Cute stylized anime proportions about 4 heads tall, lovely moe face and large soft rose eyes, proportions internally consistent and natural within the anime style. Soft pale-lavender shoulder-length hair with faint mint tips and a tiny leaf-shaped hair clip, a small gentle smile and blush. A warm-white lab coat with open front over a mint blouse, a lavender bow, a neat knee-length lavender A-line skirt, opaque ivory tights, flat mint Mary Jane shoes. Sleeves and coat must not hide or confuse the limb attachments. Hold ONE small transparent petri dish at waist level with both hands in a simple relaxed pose: the left palm supports the dish from below, right hand lightly holds the near edge; natural fingers and wrists, hands clearly separated. The petri dish contains a few mint-green round bacterial colonies, and a capped specimen tube sits in her lab-coat breast pocket. Small understated protein-ribbon embroidery on her coat. Biology cues must be gentle and legible, character remains the focus. High-quality Japanese 2D anime illustration, fine crisp linework, soft cel shading and delicate pastel highlights; charming and elegant, not a corporate vector, not 3D. Warm white, blush pink, mint green, sky blue, soft lavender only. Entire head, hair, hands, shoes and coat fully inside frame, a little clear margin on every side. Portrait-oriented cutout composition, no scene, no furniture, no additional characters, no drawn checkerboard, no colored backdrop, no white rectangle or frame. No text, no watermark, no logo, no sexualized elements. Visually verify the whole body's anatomy and hand placements before finalizing. Output a single finished standalone transparent character asset, not a mockup.",
-  "originalSha256": "c24f84f2ae59d33155186a9f50aeea08aa4660a4d7b793b75d0e76f987a32aef",
-  "imageSha256": "344229be6f0e80ca5f700441fbe096bf03703bf7fb254b375fb03815b2ec1541",
-  "alphaValidation": "Original RGBA alpha channel and WebP alpha channel matched pixel for pixel."
+  "alphaBounds": [
+    269,
+    76,
+    985,
+    1179
+  ],
+  "transparentRatio": 0.750697,
+  "webFormat": "WebP, quality 92, exact RGBA alpha preserved",
+  "prompt": "Use case: standalone-character-mascot.\nAsset type: full-body anime chibi character mascot on a true transparent alpha background for a clean, light, warm-white pastel liquid-glass personal academic website.\nPrimary request: create ONE adorable, polished chibi (2.5 to 3 heads tall) illustration of casual-outfit Illyasviel von Einzbern (everyday casual Prisma Illya from Fate/kaleid liner Prisma☆Illya) harmonized to match a warm pastel crayon-storybook anime avatar and a translucent frosted-glass warm-white webpage.\nCharacter design:\n1. Likeness, hair, and face: unmistakable casual Prisma Illya likeness with long, silky silver-white / pale pearl-ivory hair, soft wispy bangs, and gently flowing shoulder-to-waist waves. Wearing her iconic soft muted crimson-rose / berry-blush fabric ribbon tied neatly as a side bow on the upper right side of her head (viewer's right) with soft trailing tails. Large, bright, luminous warm ruby-rose / soft crimson-pink anime eyes (both eyes open, warm joyful smile, delicate rosy-peach blush on cheeks).\n2. Casual everyday outfit: unmistakably everyday casual Prisma Illya (NOT her magical girl battle costume, NOT a lab coat, NOT gothic dark clothes). A cozy pastel blush-pink ribbed knit cardigan worn open over a crisp warm-white collared blouse tied with a neat dusty rose-plum ribbon bow at the collar, a soft cream-lavender pleated casual skirt with subtle hem detail, warm ivory knee-high socks, and cute soft rose-pink Mary Jane shoes.\n3. Pose and subtle AI-for-biology touch: calm, balanced full-body standing pose facing nearly front-on with a tiny cheerful tilt; both feet resting naturally side by side, clean coherent chibi anatomy, no crossed legs. Her hand on the viewer's left gently cradles a small translucent frosted-glass tablet showing a whisper-soft pastel mint-green, sky-blue, and soft-lavender folded protein ribbon diagram (with a tiny frosted pastel star/DNA charm subtly hanging from the tablet corner); her other hand on the viewer's right is raised comfortably beside her shoulder in a friendly cheerful wave with exactly five neat small fingers clearly separated from her hair and face.\nStyle/medium: high-craft Japanese 2D pastel anime illustration with soft, delicate warm rose-taupe and dusty-plum colored lineart, airy luminous cel-watercolor shading, and gentle pearlescent highlights. Strictly NO harsh pure-black ink outlines, NO dark gothic clothing, NO magical-girl battle dress or wand, NO neon colors, and NO 3D plastic rendering.\nColor palette: warm white, soft blush pink, muted crimson-rose ribbon and ruby-rose eyes, soft lavender, pale sky blue, and subtle mint-green accents on the glass protein tablet; low saturation, airy, warm, and refined.\nComposition/framing: centered full-body character inside a square canvas with clean generous transparent margins on all four sides (entire head, crimson-rose side ribbon, flowing silver hair tips, waving fingers, and both shoes completely inside the frame, occupying about 85% of canvas height).\nBackground: true transparent RGBA alpha background only. No backdrop, no studio floor, no ground shadow box, no white rectangle, no drawn checkerboard, no detached floating hearts/stars/sparkles or frames, no text, no logos, and no watermark.",
+  "imageSha256": "055acf372c86bcb257bc0d346e1070ea5d3cfe0a3eb0fff216a9859e19c0829d",
+  "bytes": 139492,
+  "alphaValidation": "Verified real RGBA WebP alpha channel on adoption."
 }
