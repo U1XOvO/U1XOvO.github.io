@@ -3,15 +3,16 @@
     "provider": "Zotero",
     "collection": "AI+Protein",
     "collectionKey": "DEMEZICD",
-    "snapshotDate": "2026-11-14",
-    "collectionVersion": "285",
-    "totalItems": 236,
-    "includedItems": 226,
-    "excludedReviewCount": 10,
+    "snapshotDate": "2026-11-28",
+    "collectionVersion": "768",
+    "totalItems": 283,
+    "includedItems": 272,
+    "excludedReviewCount": 11,
     "exclusionRule": "Exclude records carrying the Zotero tag “Review”.",
     "excludedReviewKeys": [
       "574C5C6Y",
       "5BGK5IR4",
+      "7SVKCCRG",
       "BGP8JG5X",
       "E3GRTM7I",
       "GHYG44FY",
@@ -36,7 +37,7 @@
       "y": 50,
       "mobileX": 50,
       "mobileY": 10,
-      "count": 226
+      "count": 272
     },
     {
       "id": "kinetic-prediction",
@@ -47,18 +48,18 @@
       "y": 24,
       "mobileX": 27,
       "mobileY": 32,
-      "count": 57
+      "count": 64
     },
     {
       "id": "protein-language-models",
-      "sourceTag": "LLM",
+      "sourceTag": "PLM",
       "label": "Protein language models",
       "tone": "blue",
       "x": 82,
       "y": 24,
       "mobileX": 73,
       "mobileY": 32,
-      "count": 39
+      "count": 47
     },
     {
       "id": "directed-evolution",
@@ -69,7 +70,7 @@
       "y": 76,
       "mobileX": 27,
       "mobileY": 59,
-      "count": 45
+      "count": 56
     },
     {
       "id": "de-novo-design",
@@ -80,7 +81,7 @@
       "y": 86,
       "mobileX": 73,
       "mobileY": 59,
-      "count": 21
+      "count": 32
     },
     {
       "id": "enzyme-discovery",
@@ -91,7 +92,7 @@
       "y": 76,
       "mobileX": 27,
       "mobileY": 84,
-      "count": 30
+      "count": 37
     },
     {
       "id": "agent",
@@ -102,7 +103,7 @@
       "y": 14,
       "mobileX": 73,
       "mobileY": 84,
-      "count": 38
+      "count": 40
     }
   ],
   "edges": [
@@ -110,37 +111,37 @@
       "source": "all",
       "target": "kinetic-prediction",
       "relation": "collection topic",
-      "count": 57
+      "count": 64
     },
     {
       "source": "all",
       "target": "protein-language-models",
       "relation": "collection topic",
-      "count": 39
+      "count": 47
     },
     {
       "source": "all",
       "target": "directed-evolution",
       "relation": "collection topic",
-      "count": 45
+      "count": 56
     },
     {
       "source": "all",
       "target": "de-novo-design",
       "relation": "collection topic",
-      "count": 21
+      "count": 32
     },
     {
       "source": "all",
       "target": "enzyme-discovery",
       "relation": "collection topic",
-      "count": 30
+      "count": 37
     },
     {
       "source": "all",
       "target": "agent",
       "relation": "collection topic",
-      "count": 38
+      "count": 40
     }
   ],
   "records": [
@@ -177,11 +178,11 @@
       ]
     },
     {
-      "id": "zotero-xfuxsp4d",
-      "zoteroKey": "XFUXSP4D",
+      "id": "zotero-27djp8zg",
+      "zoteroKey": "27DJP8ZG",
       "itemType": "preprint",
       "title": "A General Harness for Protein Foundation Model Fitness Prediction",
-      "date": "2026-09-28",
+      "date": "2026-11-19",
       "year": "2026",
       "authors": [
         "Yang Tan",
@@ -201,9 +202,9 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Computer Science - Artificial Intelligence",
-        "Quantitative Biology - Quantitative Methods"
+        "Quantitative Biology - Quantitative Methods",
+        "PLM"
       ]
     },
     {
@@ -326,12 +327,12 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Bioinformatics",
         "Genetic engineering",
         "Molecular evolution",
         "Protein databases",
-        "Sequence annotation"
+        "Sequence annotation",
+        "PLM"
       ]
     },
     {
@@ -481,9 +482,9 @@
         "directed-evolution"
       ],
       "tags": [
-        "DE",
         "Biocatalysis",
-        "Biosynthesis"
+        "Biosynthesis",
+        "DE"
       ]
     },
     {
@@ -513,6 +514,29 @@
         "Enzyme specificity constants",
         "Feature extraction",
         "High-throughput screening"
+      ]
+    },
+    {
+      "id": "zotero-mgesnaax",
+      "zoteroKey": "MGESNAAX",
+      "itemType": "preprint",
+      "title": "Additive baselines furnish no evidence for epistasis learning by MULTI-evolve",
+      "date": "2026-04-24",
+      "year": "2026",
+      "authors": [
+        "Gian Marco Visani",
+        "Aayush Verma",
+        "William S. DeWitt"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.04.23.719915",
+      "url": "https://doi.org/10.64898/2026.04.23.719915",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
       ]
     },
     {
@@ -728,12 +752,12 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Computational models",
         "Protein design",
         "Computational biophysics",
         "Drug discovery",
-        "Membrane proteins"
+        "Membrane proteins",
+        "PLM"
       ]
     },
     {
@@ -820,10 +844,10 @@
         "agent"
       ],
       "tags": [
-        "LLM",
         "Computational models",
         "Machine learning",
-        "AGENT"
+        "AGENT",
+        "PLM"
       ]
     },
     {
@@ -1122,12 +1146,38 @@
       "venue": "Journal of Chemical Information and Modeling",
       "doi": "10.1021/acs.jcim.6c01200",
       "url": "https://doi.org/10.1021/acs.jcim.6c01200",
-      "theme": "directed-evolution",
+      "theme": "kinetic-prediction",
       "topics": [
-        "directed-evolution"
+        "kinetic-prediction"
       ],
       "tags": [
-        "DE"
+        "Predict Kinetic"
+      ]
+    },
+    {
+      "id": "zotero-zmy9xijt",
+      "zoteroKey": "ZMY9XIJT",
+      "itemType": "preprint",
+      "title": "Beyond benchmark accuracy: machine-learning turnover-number predictors require system-level validation",
+      "date": "2026-09-03",
+      "year": "2026",
+      "authors": [
+        "María José Rimón Martínez",
+        "Johann Lottermoser",
+        "Alexandre Theodore Charles Bouillon",
+        "Wim Vranken",
+        "Leopold Zehetner",
+        "Jürgen Zanghellini"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.08.28.747816",
+      "url": "https://doi.org/10.64898/2026.08.28.747816",
+      "theme": "kinetic-prediction",
+      "topics": [
+        "kinetic-prediction"
+      ],
+      "tags": [
+        "Predict Kinetic"
       ]
     },
     {
@@ -1385,6 +1435,31 @@
       ]
     },
     {
+      "id": "zotero-3rcgkqmg",
+      "zoteroKey": "3RCGKQMG",
+      "itemType": "preprint",
+      "title": "Co-designing sequence and structure of functional de novo enzymes with EnzyGen2",
+      "date": "2026-03-31",
+      "year": "2026",
+      "authors": [
+        "Zhenqiao Song",
+        "Huichong Liu",
+        "Yunlong Zhao",
+        "Yang Yang",
+        "Lei Li"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.03.02.709205",
+      "url": "https://doi.org/10.64898/2026.03.02.709205",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "PLM"
+      ]
+    },
+    {
       "id": "zotero-zymyl7cg",
       "zoteroKey": "ZYMYL7CG",
       "itemType": "journalArticle",
@@ -1405,11 +1480,38 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Computational models",
         "Genetics",
         "Machine learning",
-        "Protein function predictions"
+        "Protein function predictions",
+        "PLM"
+      ]
+    },
+    {
+      "id": "zotero-xfs3havn",
+      "zoteroKey": "XFS3HAVN",
+      "itemType": "journalArticle",
+      "title": "Computation-aided redesign of C-glycosyltransferases facilitates sustainable biosynthesis of C-glycosides",
+      "date": "2026-05-12",
+      "year": "2026",
+      "authors": [
+        "Xinhe Liu",
+        "Jialin Li",
+        "Wenrui Zhao",
+        "Xuesong Gong",
+        "Qiuyan Sun",
+        "Xudong Feng",
+        "Chun Li"
+      ],
+      "venue": "Green Chemistry",
+      "doi": "10.1039/d6gc00247a",
+      "url": "https://doi.org/10.1039/d6gc00247a",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
       ]
     },
     {
@@ -1599,6 +1701,84 @@
       ]
     },
     {
+      "id": "zotero-suiqz3ld",
+      "zoteroKey": "SUIQZ3LD",
+      "itemType": "preprint",
+      "title": "De novo design of allosterically controlled enzymes",
+      "date": "2026-09-10",
+      "year": "2026",
+      "authors": [
+        "Alexander Shida",
+        "Kelly Wang",
+        "Hojae Choi",
+        "Samuel Pellock",
+        "Adam Broerman",
+        "Saman Salike",
+        "William Grubbe",
+        "Emily Joyce",
+        "Alex Kang",
+        "Asim K. Bera",
+        "Xinting Li",
+        "Arvind Pillai",
+        "David Baker"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.09.08.750245",
+      "url": "https://doi.org/10.64898/2026.09.08.750245",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
+      ]
+    },
+    {
+      "id": "zotero-ghqdevnc",
+      "zoteroKey": "GHQDEVNC",
+      "itemType": "journalArticle",
+      "title": "De novo design of cysteine proteases",
+      "date": "2026-10-14",
+      "year": "2026",
+      "authors": [
+        "Hojae Choi",
+        "Magnus S. Bauer",
+        "Brian Coventry",
+        "Preetham Venkatesh",
+        "Anqi Chen",
+        "Donghyo Kim",
+        "Asim K. Bera",
+        "Alex Kang",
+        "Hannah Nguyen",
+        "Shayan Sadre",
+        "Justin Decarreau",
+        "Emily Joyce",
+        "Bhanumathi Shankaran",
+        "Tuscan Rock Thompson",
+        "Gabriel Greenstein",
+        "Kieran Didi",
+        "Lars L. Schaaf",
+        "Jacob Merle Gershon",
+        "Alexander F. Shida",
+        "Gyu Rie Lee",
+        "Donald Hilvert",
+        "Samuel J. Pellock",
+        "David Baker"
+      ],
+      "venue": "Nature",
+      "doi": "10.1038/s41586-026-11143-w",
+      "url": "https://doi.org/10.1038/s41586-026-11143-w",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo",
+        "Proteases",
+        "Protein design"
+      ]
+    },
+    {
       "id": "zotero-dcqt7zg2",
       "zoteroKey": "DCQT7ZG2",
       "itemType": "preprint",
@@ -1705,6 +1885,34 @@
         "nanoplastics",
         "PETase",
         "synthetic biology"
+      ]
+    },
+    {
+      "id": "zotero-dj4wuksl",
+      "zoteroKey": "DJ4WUKSL",
+      "itemType": "journalArticle",
+      "title": "Deep Learning-Initiated Closed-Loop Engineering of Brazzein for Enhanced Sweet-Taste Receptor Activation",
+      "date": "2026-11-13",
+      "year": "2026",
+      "authors": [
+        "Yunjie Liu",
+        "Yang Tan",
+        "Bozitao Zhong",
+        "Pan Tan",
+        "Banghao Wu",
+        "Yutong Sun",
+        "Lirong Zheng",
+        "Liang Hong"
+      ],
+      "venue": "Journal of Agricultural and Food Chemistry",
+      "doi": "10.1021/acs.jafc.6c11441",
+      "url": "https://doi.org/10.1021/acs.jafc.6c11441",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
       ]
     },
     {
@@ -1816,7 +2024,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -1845,6 +2053,29 @@
       ],
       "tags": [
         "Discovery"
+      ]
+    },
+    {
+      "id": "zotero-pkpderq9",
+      "zoteroKey": "PKPDERQ9",
+      "itemType": "preprint",
+      "title": "DynamicsPLM: A Dynamics-Enriched Small Protein Language Model for Protein Variant Effect Prediction",
+      "date": "2026-11-13",
+      "year": "2026",
+      "authors": [
+        "Tuan Minh Dao",
+        "Amarda Shehu",
+        "Anowarul Kabir"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.11.11.765945",
+      "url": "https://doi.org/10.64898/2026.11.11.765945",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "PLM"
       ]
     },
     {
@@ -2248,7 +2479,44 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
+      ]
+    },
+    {
+      "id": "zotero-k5e8i2wz",
+      "zoteroKey": "K5E8I2WZ",
+      "itemType": "journalArticle",
+      "title": "Expanding the scope of protein language modeling to protein-protein interactions with MSA Pairformer",
+      "date": "2026-08-06",
+      "year": "2026",
+      "authors": [
+        "Yo Akiyama",
+        "Zhidian Zhang",
+        "Olivia Tang",
+        "Rachel Seongeun Kim",
+        "Milot Mirdita",
+        "Martin Steinegger",
+        "Sergey Ovchinnikov"
+      ],
+      "venue": "Cell",
+      "doi": "10.1016/j.cell.2026.06.029",
+      "url": "https://doi.org/10.1016/j.cell.2026.06.029",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "artificial intelligence",
+        "deep learning",
+        "evolutionary biology",
+        "machine learning",
+        "neural networks",
+        "PLM",
+        "protein engineering",
+        "protein evolution",
+        "protein language modeling",
+        "protein-protein interactions",
+        "structural biology"
       ]
     },
     {
@@ -2325,7 +2593,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -2411,11 +2679,11 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Protein design",
         "Structural biology",
         "Protein engineering",
-        "Proteins"
+        "Proteins",
+        "PLM"
       ]
     },
     {
@@ -2471,13 +2739,13 @@
         "agent"
       ],
       "tags": [
-        "LLM",
         "Machine learning",
         "Protein design",
         "Bioinformatics",
         "Enzymes",
         "Computational platforms and environments",
-        "AGENT"
+        "AGENT",
+        "PLM"
       ]
     },
     {
@@ -2610,12 +2878,12 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Feature fusion",
         "Genolator",
         "Genomic language models",
         "Multimodal language models",
-        "Protein function prediction"
+        "Protein function prediction",
+        "PLM"
       ]
     },
     {
@@ -2644,6 +2912,30 @@
       ],
       "tags": [
         "Discovery"
+      ]
+    },
+    {
+      "id": "zotero-duqlqyxh",
+      "zoteroKey": "DUQLQYXH",
+      "itemType": "preprint",
+      "title": "Going beyond labels: Semi-supervised learning for enzyme kinetic parameter prediction",
+      "date": "2026-10-21",
+      "year": "2026",
+      "authors": [
+        "Ali Malli",
+        "Denys Vasyutyn",
+        "Anuj Majumder",
+        "Jin Ryoun Kim"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.10.15.759462",
+      "url": "https://doi.org/10.64898/2026.10.15.759462",
+      "theme": "kinetic-prediction",
+      "topics": [
+        "kinetic-prediction"
+      ],
+      "tags": [
+        "Predict Kinetic"
       ]
     },
     {
@@ -2748,7 +3040,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -2831,6 +3123,34 @@
       ]
     },
     {
+      "id": "zotero-5ym5bkwv",
+      "zoteroKey": "5YM5BKWV",
+      "itemType": "preprint",
+      "title": "KineCouple: Substrate-conditioned residual readout for enzyme kinetic prediction",
+      "date": "2026-11-09",
+      "year": "2026",
+      "authors": [
+        "Chun Kang",
+        "Yunbo Zhang",
+        "Fanhu Zeng",
+        "Jian Liu",
+        "Siwei Deng",
+        "Lei Sha"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2611.09377",
+      "url": "https://doi.org/10.48550/arXiv.2611.09377",
+      "theme": "kinetic-prediction",
+      "topics": [
+        "kinetic-prediction"
+      ],
+      "tags": [
+        "Predict Kinetic",
+        "Computer Science - Artificial Intelligence",
+        "Quantitative Biology - Quantitative Methods"
+      ]
+    },
+    {
       "id": "zotero-w3qky5v2",
       "zoteroKey": "W3QKY5V2",
       "itemType": "journalArticle",
@@ -2884,6 +3204,37 @@
       ]
     },
     {
+      "id": "zotero-d4cyzw9p",
+      "zoteroKey": "D4CYZW9P",
+      "itemType": "preprint",
+      "title": "La-Proteina: Atomistic Protein Generation via Partially Latent Flow Matching",
+      "date": "2026-05-27",
+      "year": "2026",
+      "authors": [
+        "Tomas Geffner",
+        "Kieran Didi",
+        "Zhonglin Cao",
+        "Danny Reidenbach",
+        "Zuobai Zhang",
+        "Christian Dallago",
+        "Emine Kucukbenli",
+        "Karsten Kreis",
+        "Arash Vahdat"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2507.09466",
+      "url": "https://doi.org/10.48550/arXiv.2507.09466",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Computer Science - Machine Learning",
+        "Denovo",
+        "Quantitative Biology - Quantitative Methods"
+      ]
+    },
+    {
       "id": "zotero-22n5lim5",
       "zoteroKey": "22N5LIM5",
       "itemType": "journalArticle",
@@ -2918,7 +3269,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -2942,6 +3293,29 @@
       ],
       "tags": [
         "AGENT"
+      ]
+    },
+    {
+      "id": "zotero-df95vbxj",
+      "zoteroKey": "DF95VBXJ",
+      "itemType": "journalArticle",
+      "title": "Leveraging active site information for deep learning prediction of enzyme–substrate Michaelis constants",
+      "date": "2026-07-01",
+      "year": "2026",
+      "authors": [
+        "Daniil Lepikhov",
+        "Laura Sandner",
+        "Ariane Nunes-Alves"
+      ],
+      "venue": "Digital Discovery",
+      "doi": "10.1039/d6dd00094k",
+      "url": "https://doi.org/10.1039/d6dd00094k",
+      "theme": "kinetic-prediction",
+      "topics": [
+        "kinetic-prediction"
+      ],
+      "tags": [
+        "Predict Kinetic"
       ]
     },
     {
@@ -2969,6 +3343,36 @@
       ]
     },
     {
+      "id": "zotero-beavuiez",
+      "zoteroKey": "BEAVUIEZ",
+      "itemType": "preprint",
+      "title": "LineageFlow: Flow Matching for High-Fidelity Family-Aware Protein Sequence Generation",
+      "date": "2026-05-22",
+      "year": "2026",
+      "authors": [
+        "Langzhang Liang",
+        "Ming Yang",
+        "Yi Feng",
+        "Junfan Li",
+        "Shirui Pan",
+        "Yinghui Xu",
+        "Tianlei Ying",
+        "Yizhen Zheng",
+        "Zenglin Xu"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2605.22252",
+      "url": "https://doi.org/10.48550/arXiv.2605.22252",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Discovery",
+        "Computer Science - Computational Engineering, Finance, and Science"
+      ]
+    },
+    {
       "id": "zotero-emjr5fzw",
       "zoteroKey": "EMJR5FZW",
       "itemType": "preprint",
@@ -2993,10 +3397,10 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Computer Science - Artificial Intelligence",
         "Computer Science - Machine Learning",
-        "Quantitative Biology - Quantitative Methods"
+        "Quantitative Biology - Quantitative Methods",
+        "PLM"
       ]
     },
     {
@@ -3053,6 +3457,62 @@
       ],
       "tags": [
         "DE"
+      ]
+    },
+    {
+      "id": "zotero-wdexjcf7",
+      "zoteroKey": "WDEXJCF7",
+      "itemType": "journalArticle",
+      "title": "Machine-Learning-Enabled Rapid Evolution of Photoenzymes for the Asymmetric Synthesis of gem-Difluorophosphonates",
+      "date": "2026",
+      "year": "2026",
+      "authors": [
+        "Hongkui Wang",
+        "Jiafan Xu",
+        "Jiahai Zhou",
+        "Yang Gu"
+      ],
+      "venue": "Angewandte Chemie International Edition",
+      "doi": "10.1002/anie.1402106",
+      "url": "https://doi.org/10.1002/anie.1402106",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "asymmetric synthesis",
+        "biocatalysis",
+        "DE",
+        "machine learning",
+        "organofluorine chemistry",
+        "photoenzymes"
+      ]
+    },
+    {
+      "id": "zotero-rredlyl6",
+      "zoteroKey": "RREDLYL6",
+      "itemType": "journalArticle",
+      "title": "Machine-Learning-Guided Discovery of Cytochrome P450 Enzymes for Bioproduction of Jolkinolides and Other Labdane-Related Diterpenoids",
+      "date": "2026-05-13",
+      "year": "2026",
+      "authors": [
+        "Kaizhou Lu",
+        "Rui Zhang",
+        "Ke Gao",
+        "Ni Li",
+        "Zihan Cai",
+        "Jianxun Zhu",
+        "Jiachen Zi"
+      ],
+      "venue": "Journal of the American Chemical Society",
+      "doi": "10.1021/jacs.6c05010",
+      "url": "https://doi.org/10.1021/jacs.6c05010",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Discovery"
       ]
     },
     {
@@ -3168,6 +3628,31 @@
       ]
     },
     {
+      "id": "zotero-gunqnxky",
+      "zoteroKey": "GUNQNXKY",
+      "itemType": "preprint",
+      "title": "MINT: Predicting Enzyme-Cofactor Specificity by Multimodal Knowledge Transfer from Protein–Ligand Interactions",
+      "date": "2026-10-09",
+      "year": "2026",
+      "authors": [
+        "Yilin Ye",
+        "Xinkang Li",
+        "Hongliang Duan",
+        "Yingfeng An",
+        "Jingjing Guo"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.10.08.757560",
+      "url": "https://doi.org/10.64898/2026.10.08.757560",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Discovery"
+      ]
+    },
+    {
       "id": "zotero-m8hqk3ye",
       "zoteroKey": "M8HQK3YE",
       "itemType": "preprint",
@@ -3226,6 +3711,29 @@
         "Computational biophysics",
         "AGENT",
         "Molecular dynamics"
+      ]
+    },
+    {
+      "id": "zotero-xpq2s25f",
+      "zoteroKey": "XPQ2S25F",
+      "itemType": "preprint",
+      "title": "Overcoming systematic data biases enables accurate prediction of enzyme kcat fold-changes for computational protein design",
+      "date": "2026-05-21",
+      "year": "2026",
+      "authors": [
+        "Yvan Rousset",
+        "Alexander Kroll",
+        "Martin J. Lercher"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.01.23.701068",
+      "url": "https://doi.org/10.64898/2026.01.23.701068",
+      "theme": "kinetic-prediction",
+      "topics": [
+        "kinetic-prediction"
+      ],
+      "tags": [
+        "Predict Kinetic"
       ]
     },
     {
@@ -3364,9 +3872,9 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Protein design",
-        "Bioinformatics"
+        "Bioinformatics",
+        "PLM"
       ]
     },
     {
@@ -3483,9 +3991,9 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Computer Science - Artificial Intelligence",
-        "Quantitative Biology - Biomolecules"
+        "Quantitative Biology - Biomolecules",
+        "PLM"
       ]
     },
     {
@@ -3511,7 +4019,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -3918,6 +4426,35 @@
       ]
     },
     {
+      "id": "zotero-v4a32sa2",
+      "zoteroKey": "V4A32SA2",
+      "itemType": "journalArticle",
+      "title": "SAEKP: A Site Attention Enzyme Kinetics Prediction Method to Facilitate Enzyme Engineering",
+      "date": "2026-10-26",
+      "year": "2026",
+      "authors": [
+        "Jia-He Qiu",
+        "Zongying Lin",
+        "Ke-Wei Chen",
+        "Qiang Wang",
+        "Tian-Yu Sun",
+        "Li Yuan",
+        "Xian Zhang",
+        "Yonghong Tian",
+        "Yun-Dong Wu"
+      ],
+      "venue": "Journal of Chemical Information and Modeling",
+      "doi": "10.1021/acs.jcim.6c01516",
+      "url": "https://doi.org/10.1021/acs.jcim.6c01516",
+      "theme": "kinetic-prediction",
+      "topics": [
+        "kinetic-prediction"
+      ],
+      "tags": [
+        "Predict Kinetic"
+      ]
+    },
+    {
       "id": "zotero-28hj94ty",
       "zoteroKey": "28HJ94TY",
       "itemType": "preprint",
@@ -3946,6 +4483,34 @@
         "AGENT",
         "Computer Science - Computation and Language",
         "Quantitative Biology - Quantitative Methods"
+      ]
+    },
+    {
+      "id": "zotero-jh26beyq",
+      "zoteroKey": "JH26BEYQ",
+      "itemType": "journalArticle",
+      "title": "SKiP: a Structure-oriented Kinetics Prediction suite for enzyme-substrate complexes",
+      "date": "2026-11-17",
+      "year": "2026",
+      "authors": [
+        "Sowmya Ramaswamy Krishnan",
+        "Nishtha Pandey",
+        "Arijit Roy"
+      ],
+      "venue": "Journal of Cheminformatics",
+      "doi": "10.1186/s13321-026-01333-z",
+      "url": "https://doi.org/10.1186/s13321-026-01333-z",
+      "theme": "kinetic-prediction",
+      "topics": [
+        "kinetic-prediction"
+      ],
+      "tags": [
+        "Machine learning",
+        "Predict Kinetic",
+        "Enzyme kinetics prediction",
+        "SKiP",
+        "Structure-based method",
+        "Uncertainty-aware"
       ]
     },
     {
@@ -4072,9 +4637,9 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Computer Science - Machine Learning",
-        "Quantitative Biology - Biomolecules"
+        "Quantitative Biology - Biomolecules",
+        "PLM"
       ]
     },
     {
@@ -4104,8 +4669,8 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
-        "Computer Science - Artificial Intelligence"
+        "Computer Science - Artificial Intelligence",
+        "PLM"
       ]
     },
     {
@@ -4129,9 +4694,9 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Computational biology and bioinformatics",
-        "Mutation"
+        "Mutation",
+        "PLM"
       ]
     },
     {
@@ -4191,6 +4756,35 @@
         "graph convolutional networks",
         "heterogeneous graph",
         "molecular docking"
+      ]
+    },
+    {
+      "id": "zotero-s2wntqis",
+      "zoteroKey": "S2WNTQIS",
+      "itemType": "journalArticle",
+      "title": "Zero-shot de novo design of a metalloenzyme",
+      "date": "2026-11-19",
+      "year": "2026",
+      "authors": [
+        "Gina El Nesr",
+        "Simon L. Dürr",
+        "Irimpan I. Mathews",
+        "Qi Wen",
+        "Kewei Zhao",
+        "Ritimukta Sarangi",
+        "Ursula Rothlisberger",
+        "Fanny Sunden",
+        "Po-Ssu Huang"
+      ],
+      "venue": "Science",
+      "doi": "10.1126/science.aej3009",
+      "url": "https://doi.org/10.1126/science.aej3009",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
       ]
     },
     {
@@ -4373,6 +4967,29 @@
       ]
     },
     {
+      "id": "zotero-vj69nxjc",
+      "zoteroKey": "VJ69NXJC",
+      "itemType": "journalArticle",
+      "title": "ActiMut-XGB: Predicting thermodynamic stability of point mutations for CALB with protein language model",
+      "date": "2025-06-01",
+      "year": "2025",
+      "authors": [
+        "Yuxin Jiang",
+        "Shuai Huang",
+        "Hai-Feng Chen"
+      ],
+      "venue": "International Journal of Biological Macromolecules",
+      "doi": "10.1016/j.ijbiomac.2025.144609",
+      "url": "https://doi.org/10.1016/j.ijbiomac.2025.144609",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
+      ]
+    },
+    {
       "id": "zotero-wwhfkhyh",
       "zoteroKey": "WWHFKHYH",
       "itemType": "journalArticle",
@@ -4499,6 +5116,33 @@
       ]
     },
     {
+      "id": "zotero-j9d5kdzd",
+      "zoteroKey": "J9D5KDZD",
+      "itemType": "preprint",
+      "title": "Beyond Protein Language Models: An Agentic LLM Framework for Mechanistic Enzyme Design",
+      "date": "2025-11-24",
+      "year": "2025",
+      "authors": [
+        "Bruno Jacob",
+        "Khushbu Agarwal",
+        "Marcel Baer",
+        "Peter Rice",
+        "Simone Raugei"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2511.19423",
+      "url": "https://doi.org/10.48550/arXiv.2511.19423",
+      "theme": "agent",
+      "topics": [
+        "agent"
+      ],
+      "tags": [
+        "AGENT",
+        "Computer Science - Artificial Intelligence",
+        "Quantitative Biology - Quantitative Methods"
+      ]
+    },
+    {
       "id": "zotero-yr4gabgw",
       "zoteroKey": "YR4GABGW",
       "itemType": "journalArticle",
@@ -4523,9 +5167,9 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Machine learning",
-        "Protein design"
+        "Protein design",
+        "PLM"
       ]
     },
     {
@@ -4666,14 +5310,14 @@
       "venue": "Nature Biotechnology",
       "doi": "10.1038/s41587-024-02214-2",
       "url": "https://doi.org/10.1038/s41587-024-02214-2",
-      "theme": "protein-language-models",
+      "theme": "directed-evolution",
       "topics": [
-        "protein-language-models"
+        "directed-evolution"
       ],
       "tags": [
-        "LLM",
         "Machine learning",
         "Protein design",
+        "DE",
         "Protein sequence analyses"
       ]
     },
@@ -4704,6 +5348,72 @@
       ]
     },
     {
+      "id": "zotero-22s7gly9",
+      "zoteroKey": "22S7GLY9",
+      "itemType": "journalArticle",
+      "title": "De novo design and evolution of an artificial metathase for cytoplasmic olefin metathesis",
+      "date": "2025-11",
+      "year": "2025",
+      "authors": [
+        "Zhi Zou",
+        "Indrek Kalvet",
+        "Boris Lozhkin",
+        "Elinor Morris",
+        "Kailin Zhang",
+        "Dongping Chen",
+        "Marco L. Ernst",
+        "Xiang Zhang",
+        "David Baker",
+        "Thomas R. Ward"
+      ],
+      "venue": "Nature Catalysis",
+      "doi": "10.1038/s41929-025-01436-0",
+      "url": "https://doi.org/10.1038/s41929-025-01436-0",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Biocatalysis",
+        "Denovo",
+        "Metals",
+        "Organic chemistry",
+        "Protein design"
+      ]
+    },
+    {
+      "id": "zotero-nggfrdhx",
+      "zoteroKey": "NGGFRDHX",
+      "itemType": "journalArticle",
+      "title": "De novo design of porphyrin-containing proteins as efficient and stereoselective catalysts",
+      "date": "2025-05-08",
+      "year": "2025",
+      "authors": [
+        "Kaipeng Hou",
+        "Wei Huang",
+        "Miao Qi",
+        "Thomas H. Tugwell",
+        "Turki M. Alturaifi",
+        "Yuda Chen",
+        "Xingjie Zhang",
+        "Lei Lu",
+        "Samuel I. Mann",
+        "Peng Liu",
+        "Yang Yang",
+        "William F. DeGrado"
+      ],
+      "venue": "Science",
+      "doi": "10.1126/science.adt7268",
+      "url": "https://doi.org/10.1126/science.adt7268",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
+      ]
+    },
+    {
       "id": "zotero-ydutvg5t",
       "zoteroKey": "YDUTVG5T",
       "itemType": "journalArticle",
@@ -4726,6 +5436,74 @@
       ],
       "tags": [
         "Predict Kinetic"
+      ]
+    },
+    {
+      "id": "zotero-55ys4tja",
+      "zoteroKey": "55YS4TJA",
+      "itemType": "journalArticle",
+      "title": "Designing γ‑Carbonic Anhydrase as a Broad-Scope Metalloreductase with Ultrathermostability and Organic-Solvent Tolerance",
+      "date": "2025-05-16",
+      "year": "2025",
+      "authors": [
+        "Yixian Bao",
+        "Yunhao Li",
+        "Zhekai Xie",
+        "Pu Song",
+        "Jun Huang",
+        "Xuan Zhang",
+        "Pengfei Ji"
+      ],
+      "venue": "ACS Catalysis",
+      "doi": "10.1021/acscatal.5c02152",
+      "url": "https://doi.org/10.1021/acscatal.5c02152",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
+      ]
+    },
+    {
+      "id": "zotero-vswkfrcu",
+      "zoteroKey": "VSWKFRCU",
+      "itemType": "journalArticle",
+      "title": "Engineering highly active nuclease enzymes with machine learning and high-throughput screening",
+      "date": "2025-03-19",
+      "year": "2025",
+      "authors": [
+        "Neil Thomas",
+        "David Belanger",
+        "Chenling Xu",
+        "Hanson Lee",
+        "Kathleen Hirano",
+        "Kosuke Iwai",
+        "Vanja Polic",
+        "Kendra D. Nyberg",
+        "Kevin G. Hoff",
+        "Lucas Frenz",
+        "Charlie A. Emrich",
+        "Jun W. Kim",
+        "Mariya Chavarha",
+        "Abi Ramanan",
+        "Jeremy J. Agresti",
+        "Lucy J. Colwell"
+      ],
+      "venue": "Cell Systems",
+      "doi": "10.1016/j.cels.2025.101236",
+      "url": "https://doi.org/10.1016/j.cels.2025.101236",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "active learning",
+        "DE",
+        "enzyme engineering",
+        "high-throughput screening",
+        "machine learning",
+        "protein engineering"
       ]
     },
     {
@@ -4820,6 +5598,39 @@
       ]
     },
     {
+      "id": "zotero-69i2xtld",
+      "zoteroKey": "69I2XTLD",
+      "itemType": "journalArticle",
+      "title": "Evaluation of machine learning-assisted directed evolution across diverse combinatorial landscapes",
+      "date": "2025-09-17",
+      "year": "2025",
+      "authors": [
+        "Francesca-Zhoufan Li",
+        "Jason Yang",
+        "Kadina E. Johnston",
+        "Emre Gürsoy",
+        "Yisong Yue",
+        "Frances H. Arnold"
+      ],
+      "venue": "Cell Systems",
+      "doi": "10.1016/j.cels.2025.101387",
+      "url": "https://doi.org/10.1016/j.cels.2025.101387",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "combinatorial mutagenesis",
+        "DE",
+        "directed evolution",
+        "epistasis",
+        "fitness prediction",
+        "machine learning",
+        "protein engineering",
+        "zero-shot predictor"
+      ]
+    },
+    {
       "id": "zotero-6jy9dwss",
       "zoteroKey": "6JY9DWSS",
       "itemType": "journalArticle",
@@ -4841,7 +5652,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -5008,6 +5819,30 @@
       ]
     },
     {
+      "id": "zotero-2exgvyx8",
+      "zoteroKey": "2EXGVYX8",
+      "itemType": "journalArticle",
+      "title": "InterPLM: discovering interpretable features in protein language models via sparse autoencoders",
+      "date": "2025-10",
+      "year": "2025",
+      "authors": [
+        "Elana Simon",
+        "James Zou"
+      ],
+      "venue": "Nature Methods",
+      "doi": "10.1038/s41592-025-02836-7",
+      "url": "https://doi.org/10.1038/s41592-025-02836-7",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "PLM",
+        "Protein analysis",
+        "Software"
+      ]
+    },
+    {
       "id": "zotero-ajvytp6i",
       "zoteroKey": "AJVYTP6I",
       "itemType": "preprint",
@@ -5097,6 +5932,38 @@
       ],
       "tags": [
         "Discovery"
+      ]
+    },
+    {
+      "id": "zotero-v28da3dl",
+      "zoteroKey": "V28DA3DL",
+      "itemType": "journalArticle",
+      "title": "Modeling protein–small molecule conformational ensembles with PLACER",
+      "date": "2025-11-11",
+      "year": "2025",
+      "authors": [
+        "Ivan Anishchenko",
+        "Yakov Kipnis",
+        "Indrek Kalvet",
+        "Guangfeng Zhou",
+        "Rohith Krishna",
+        "Samuel J. Pellock",
+        "Anna Lauko",
+        "Gyu Rie Lee",
+        "Linna An",
+        "Justas Dauparas",
+        "Frank DiMaio",
+        "David Baker"
+      ],
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.2427161122",
+      "url": "https://doi.org/10.1073/pnas.2427161122",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
       ]
     },
     {
@@ -5245,6 +6112,38 @@
       ]
     },
     {
+      "id": "zotero-vta7gfs4",
+      "zoteroKey": "VTA7GFS4",
+      "itemType": "preprint",
+      "title": "Proteina: Scaling Flow-based Protein Structure Generative Models",
+      "date": "2025-03-02",
+      "year": "2025",
+      "authors": [
+        "Tomas Geffner",
+        "Kieran Didi",
+        "Zuobai Zhang",
+        "Danny Reidenbach",
+        "Zhonglin Cao",
+        "Jason Yim",
+        "Mario Geiger",
+        "Christian Dallago",
+        "Emine Kucukbenli",
+        "Arash Vahdat",
+        "Karsten Kreis"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2503.00710",
+      "url": "https://doi.org/10.48550/arXiv.2503.00710",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo",
+        "Computer Science - Machine Learning"
+      ]
+    },
+    {
       "id": "zotero-tl7nvhxv",
       "zoteroKey": "TL7NVHXV",
       "itemType": "conferencePaper",
@@ -5339,34 +6238,6 @@
       ]
     },
     {
-      "id": "zotero-qwt72h3v",
-      "zoteroKey": "QWT72H3V",
-      "itemType": "preprint",
-      "title": "SAKPE: A Site Attention Kinetic Parameters Prediction Method for Enzyme Engineering",
-      "date": "2025-05-06",
-      "year": "2025",
-      "authors": [
-        "Jia-He Qiu",
-        "Zongying Lin",
-        "Ke-Wei Chen",
-        "Tian-Yu Sun",
-        "Xian Zhang",
-        "Li Yuan",
-        "Yonghong Tian",
-        "Yun-Dong Wu"
-      ],
-      "venue": "bioRxiv",
-      "doi": "10.1101/2025.04.30.651216",
-      "url": "https://doi.org/10.1101/2025.04.30.651216",
-      "theme": "kinetic-prediction",
-      "topics": [
-        "kinetic-prediction"
-      ],
-      "tags": [
-        "Predict Kinetic"
-      ]
-    },
-    {
       "id": "zotero-tzjwd2m7",
       "zoteroKey": "TZJWD2M7",
       "itemType": "preprint",
@@ -5393,7 +6264,38 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
+      ]
+    },
+    {
+      "id": "zotero-u4cbytkk",
+      "zoteroKey": "U4CBYTKK",
+      "itemType": "journalArticle",
+      "title": "SciToolAgent: a knowledge-graph-driven scientific agent for multitool integration",
+      "date": "2025-10",
+      "year": "2025",
+      "authors": [
+        "Keyan Ding",
+        "Jing Yu",
+        "Junjie Huang",
+        "Yuchen Yang",
+        "Qiang Zhang",
+        "Huajun Chen"
+      ],
+      "venue": "Nature Computational Science",
+      "doi": "10.1038/s43588-025-00849-y",
+      "url": "https://doi.org/10.1038/s43588-025-00849-y",
+      "theme": "agent",
+      "topics": [
+        "agent"
+      ],
+      "tags": [
+        "AGENT",
+        "Computational platforms and environments",
+        "Computational science",
+        "Data mining",
+        "Machine learning",
+        "Software"
       ]
     },
     {
@@ -5440,7 +6342,36 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
+      ]
+    },
+    {
+      "id": "zotero-miyvz9f4",
+      "zoteroKey": "MIYVZ9F4",
+      "itemType": "preprint",
+      "title": "Steering Generative Models with Experimental Data for Protein Fitness Optimization",
+      "date": "2025-10-20",
+      "year": "2025",
+      "authors": [
+        "Jason Yang",
+        "Wenda Chu",
+        "Daniel Khalil",
+        "Raul Astudillo",
+        "Bruce J. Wittmann",
+        "Frances H. Arnold",
+        "Yisong Yue"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2505.15093",
+      "url": "https://doi.org/10.48550/arXiv.2505.15093",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "Computer Science - Machine Learning",
+        "DE",
+        "Quantitative Biology - Biomolecules"
       ]
     },
     {
@@ -5555,6 +6486,43 @@
       ]
     },
     {
+      "id": "zotero-7tel7rx6",
+      "zoteroKey": "7TEL7RX6",
+      "itemType": "journalArticle",
+      "title": "xTrimoPGLM: unified 100-billion-parameter pretrained transformer for deciphering the language of proteins",
+      "date": "2025-05",
+      "year": "2025",
+      "authors": [
+        "Bo Chen",
+        "Xingyi Cheng",
+        "Pan Li",
+        "Yangli-ao Geng",
+        "Jing Gong",
+        "Shen Li",
+        "Zhilei Bei",
+        "Xu Tan",
+        "Boyan Wang",
+        "Xin Zeng",
+        "Chiming Liu",
+        "Aohan Zeng",
+        "Yuxiao Dong",
+        "Jie Tang",
+        "Le Song"
+      ],
+      "venue": "Nature Methods",
+      "doi": "10.1038/s41592-025-02636-z",
+      "url": "https://doi.org/10.1038/s41592-025-02636-z",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "Computational models",
+        "Machine learning",
+        "PLM"
+      ]
+    },
+    {
       "id": "zotero-gctc9zii",
       "zoteroKey": "GCTC9ZII",
       "itemType": "journalArticle",
@@ -5597,7 +6565,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -5629,6 +6597,135 @@
         "Protein interactions",
         "Protein sequencing",
         "Small molecules"
+      ]
+    },
+    {
+      "id": "zotero-m2zckphn",
+      "zoteroKey": "M2ZCKPHN",
+      "itemType": "journalArticle",
+      "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+      "date": "2024-06",
+      "year": "2024",
+      "authors": [
+        "Josh Abramson",
+        "Jonas Adler",
+        "Jack Dunger",
+        "Richard Evans",
+        "Tim Green",
+        "Alexander Pritzel",
+        "Olaf Ronneberger",
+        "Lindsay Willmore",
+        "Andrew J. Ballard",
+        "Joshua Bambrick",
+        "Sebastian W. Bodenstein",
+        "David A. Evans",
+        "Chia-Chun Hung",
+        "Michael O’Neill",
+        "David Reiman",
+        "Kathryn Tunyasuvunakool",
+        "Zachary Wu",
+        "Akvilė Žemgulytė",
+        "Eirini Arvaniti",
+        "Charles Beattie",
+        "Ottavia Bertolli",
+        "Alex Bridgland",
+        "Alexey Cherepanov",
+        "Miles Congreve",
+        "Alexander I. Cowen-Rivers",
+        "Andrew Cowie",
+        "Michael Figurnov",
+        "Fabian B. Fuchs",
+        "Hannah Gladman",
+        "Rishub Jain",
+        "Yousuf A. Khan",
+        "Caroline M. R. Low",
+        "Kuba Perlin",
+        "Anna Potapenko",
+        "Pascal Savy",
+        "Sukhdeep Singh",
+        "Adrian Stecula",
+        "Ashok Thillaisundaram",
+        "Catherine Tong",
+        "Sergei Yakneen",
+        "Ellen D. Zhong",
+        "Michal Zielinski",
+        "Augustin Žídek",
+        "Victor Bapst",
+        "Pushmeet Kohli",
+        "Max Jaderberg",
+        "Demis Hassabis",
+        "John M. Jumper"
+      ],
+      "venue": "Nature",
+      "doi": "10.1038/s41586-024-07487-w",
+      "url": "https://doi.org/10.1038/s41586-024-07487-w",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo",
+        "Drug discovery",
+        "Machine learning",
+        "Protein structure predictions",
+        "Structural biology"
+      ]
+    },
+    {
+      "id": "zotero-wn6dsas7",
+      "zoteroKey": "WN6DSAS7",
+      "itemType": "journalArticle",
+      "title": "Accurately predicting enzyme functions through geometric graph learning on ESMFold-predicted structures",
+      "date": "2024-09-18",
+      "year": "2024",
+      "authors": [
+        "Yidong Song",
+        "Qianmu Yuan",
+        "Sheng Chen",
+        "Yuansong Zeng",
+        "Huiying Zhao",
+        "Yuedong Yang"
+      ],
+      "venue": "Nature Communications",
+      "doi": "10.1038/s41467-024-52533-w",
+      "url": "https://doi.org/10.1038/s41467-024-52533-w",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Bioinformatics",
+        "Computational models",
+        "Discovery",
+        "Machine learning",
+        "Protein function predictions"
+      ]
+    },
+    {
+      "id": "zotero-p2f2zy3d",
+      "zoteroKey": "P2F2ZY3D",
+      "itemType": "journalArticle",
+      "title": "Bilingual language model for protein sequence and structure",
+      "date": "2024-12-01",
+      "year": "2024",
+      "authors": [
+        "Michael Heinzinger",
+        "Konstantin Weissenow",
+        "Joaquin Gomez Sanchez",
+        "Adrian Henkel",
+        "Milot Mirdita",
+        "Martin Steinegger",
+        "Burkhard Rost"
+      ],
+      "venue": "NAR Genomics and Bioinformatics",
+      "doi": "10.1093/nargab/lqae150",
+      "url": "https://doi.org/10.1093/nargab/lqae150",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "PLM"
       ]
     },
     {
@@ -5682,7 +6779,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -5733,6 +6830,63 @@
       ],
       "tags": [
         "Predict Kinetic"
+      ]
+    },
+    {
+      "id": "zotero-jarcxknz",
+      "zoteroKey": "JARCXKNZ",
+      "itemType": "preprint",
+      "title": "DPLM-2: A Multimodal Diffusion Protein Language Model",
+      "date": "2024-10-17",
+      "year": "2024",
+      "authors": [
+        "Xinyou Wang",
+        "Zaixiang Zheng",
+        "Fei Ye",
+        "Dongyu Xue",
+        "Shujian Huang",
+        "Quanquan Gu"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2410.13782",
+      "url": "https://doi.org/10.48550/arXiv.2410.13782",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "Computer Science - Machine Learning",
+        "PLM",
+        "Quantitative Biology - Quantitative Methods"
+      ]
+    },
+    {
+      "id": "zotero-jg3hbvlv",
+      "zoteroKey": "JG3HBVLV",
+      "itemType": "journalArticle",
+      "title": "Efficient generation of protein pockets with PocketGen",
+      "date": "2024-11",
+      "year": "2024",
+      "authors": [
+        "Zaixi Zhang",
+        "Wan Xiang Shen",
+        "Qi Liu",
+        "Marinka Zitnik"
+      ],
+      "venue": "Nature Machine Intelligence",
+      "doi": "10.1038/s42256-024-00920-9",
+      "url": "https://doi.org/10.1038/s42256-024-00920-9",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Cheminformatics",
+        "Computational chemistry",
+        "Computer science",
+        "Denovo",
+        "Drug discovery",
+        "Machine learning"
       ]
     },
     {
@@ -5813,6 +6967,35 @@
       ],
       "tags": [
         "Predict Kinetic"
+      ]
+    },
+    {
+      "id": "zotero-epwnr5up",
+      "zoteroKey": "EPWNR5UP",
+      "itemType": "conferencePaper",
+      "title": "ESM All-Atom: Multi-Scale Protein Language Model for Unified Molecular Modeling",
+      "date": "2024-07-08",
+      "year": "2024",
+      "authors": [
+        "Kangjie Zheng",
+        "Siyu Long",
+        "Tianyu Lu",
+        "Junwei Yang",
+        "Xinyu Dai",
+        "Ming Zhang",
+        "Zaiqing Nie",
+        "Wei-Ying Ma",
+        "Hao Zhou"
+      ],
+      "venue": "Proceedings of the 41st International Conference on Machine Learning",
+      "doi": "",
+      "url": "https://proceedings.mlr.press/v235/zheng24h.html",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "PLM"
       ]
     },
     {
@@ -5961,9 +7144,9 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Molecular evolution",
-        "Protein sequence analyses"
+        "Protein sequence analyses",
+        "PLM"
       ]
     },
     {
@@ -6122,7 +7305,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -6177,6 +7360,37 @@
       ],
       "tags": [
         "DE"
+      ]
+    },
+    {
+      "id": "zotero-7s6ah8jb",
+      "zoteroKey": "7S6AH8JB",
+      "itemType": "preprint",
+      "title": "ReactZyme: A Benchmark for Enzyme-Reaction Prediction",
+      "date": "2024-10-01",
+      "year": "2024",
+      "authors": [
+        "Chenqing Hua",
+        "Bozitao Zhong",
+        "Sitao Luan",
+        "Liang Hong",
+        "Guy Wolf",
+        "Doina Precup",
+        "Shuangjia Zheng"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2408.13659",
+      "url": "https://doi.org/10.48550/arXiv.2408.13659",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Computer Science - Artificial Intelligence",
+        "Computer Science - Computational Engineering, Finance, and Science",
+        "Computer Science - Machine Learning",
+        "Discovery",
+        "Quantitative Biology - Quantitative Methods"
       ]
     },
     {
@@ -6384,6 +7598,54 @@
       ]
     },
     {
+      "id": "zotero-9jsiwuku",
+      "zoteroKey": "9JSIWUKU",
+      "itemType": "journalArticle",
+      "title": "Discovery of deaminase functions by structure-based protein clustering",
+      "date": "2023-07-20",
+      "year": "2023",
+      "authors": [
+        "Jiaying Huang",
+        "Qiupeng Lin",
+        "Hongyuan Fei",
+        "Zixin He",
+        "Hu Xu",
+        "Yunjia Li",
+        "Kunli Qu",
+        "Peng Han",
+        "Qiang Gao",
+        "Boshu Li",
+        "Guanwen Liu",
+        "Lixiao Zhang",
+        "Jiacheng Hu",
+        "Rui Zhang",
+        "Erwei Zuo",
+        "Yonglun Luo",
+        "Yidong Ran",
+        "Jin-Long Qiu",
+        "Kevin Tianmeng Zhao",
+        "Caixia Gao"
+      ],
+      "venue": "Cell",
+      "doi": "10.1016/j.cell.2023.05.041",
+      "url": "https://doi.org/10.1016/j.cell.2023.05.041",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "base editing",
+        "context preference",
+        "Ddd",
+        "deaminase",
+        "Discovery",
+        "protein classification",
+        "Sdd",
+        "specificity",
+        "structural prediction"
+      ]
+    },
+    {
       "id": "zotero-6bjxdb42",
       "zoteroKey": "6BJXDB42",
       "itemType": "journalArticle",
@@ -6468,10 +7730,10 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Machine learning",
         "Enzymes",
-        "Proteomics"
+        "Proteomics",
+        "PLM"
       ]
     },
     {
@@ -6521,10 +7783,39 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "fitness prediction",
         "language modeling",
-        "protein design"
+        "protein design",
+        "PLM"
+      ]
+    },
+    {
+      "id": "zotero-sy6ppsed",
+      "zoteroKey": "SY6PPSED",
+      "itemType": "journalArticle",
+      "title": "ProteInfer, deep neural networks for protein functional inference",
+      "date": "2023-02-27",
+      "year": "2023",
+      "authors": [
+        "Theo Sanderson",
+        "Maxwell L Bileschi",
+        "David Belanger",
+        "Lucy J Colwell"
+      ],
+      "venue": "eLife",
+      "doi": "10.7554/eLife.80942",
+      "url": "https://doi.org/10.7554/eLife.80942",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Discovery",
+        "function",
+        "learning",
+        "neural network",
+        "prediction",
+        "protein"
       ]
     },
     {
@@ -6549,8 +7840,8 @@
         "directed-evolution"
       ],
       "tags": [
-        "LLM",
-        "DE"
+        "DE",
+        "PLM"
       ]
     },
     {
@@ -6576,7 +7867,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -6718,7 +8009,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -6746,7 +8037,44 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
+      ]
+    },
+    {
+      "id": "zotero-nfzqasjg",
+      "zoteroKey": "NFZQASJG",
+      "itemType": "journalArticle",
+      "title": "Machine learning-aided engineering of hydrolases for PET depolymerization",
+      "date": "2022-04",
+      "year": "2022",
+      "authors": [
+        "Hongyuan Lu",
+        "Daniel J. Diaz",
+        "Natalie J. Czarnecki",
+        "Congzhi Zhu",
+        "Wantae Kim",
+        "Raghav Shroff",
+        "Daniel J. Acosta",
+        "Bradley R. Alexander",
+        "Hannah O. Cole",
+        "Yan Zhang",
+        "Nathaniel A. Lynd",
+        "Andrew D. Ellington",
+        "Hal S. Alper"
+      ],
+      "venue": "Nature",
+      "doi": "10.1038/s41586-022-04599-z",
+      "url": "https://doi.org/10.1038/s41586-022-04599-z",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "Molecular evolution",
+        "DE",
+        "Biotechnology",
+        "Polymer chemistry",
+        "Polymers"
       ]
     },
     {
@@ -6801,9 +8129,9 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM",
         "Machine learning",
-        "Computational science"
+        "Computational science",
+        "PLM"
       ]
     },
     {
@@ -6849,6 +8177,50 @@
       ]
     },
     {
+      "id": "zotero-v5y2jgj7",
+      "zoteroKey": "V5Y2JGJ7",
+      "itemType": "journalArticle",
+      "title": "Scaffolding protein functional sites using deep learning",
+      "date": "2022-07-22",
+      "year": "2022",
+      "authors": [
+        "Jue Wang",
+        "Sidney Lisanza",
+        "David Juergens",
+        "Doug Tischer",
+        "Joseph L. Watson",
+        "Karla M. Castro",
+        "Robert Ragotte",
+        "Amijai Saragovi",
+        "Lukas F. Milles",
+        "Minkyung Baek",
+        "Ivan Anishchenko",
+        "Wei Yang",
+        "Derrick R. Hicks",
+        "Marc Expòsit",
+        "Thomas Schlichthaerle",
+        "Jung-Ho Chun",
+        "Justas Dauparas",
+        "Nathaniel Bennett",
+        "Basile I. M. Wicky",
+        "Andrew Muenks",
+        "Frank DiMaio",
+        "Bruno Correia",
+        "Sergey Ovchinnikov",
+        "David Baker"
+      ],
+      "venue": "Science",
+      "doi": "10.1126/science.abn2100",
+      "url": "https://doi.org/10.1126/science.abn2100",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo"
+      ]
+    },
+    {
       "id": "zotero-tcu5euv8",
       "zoteroKey": "TCU5EUV8",
       "itemType": "conferencePaper",
@@ -6871,7 +8243,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -6902,7 +8274,7 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
       ]
     },
     {
@@ -6938,6 +8310,34 @@
       ]
     },
     {
+      "id": "zotero-n4ade5dq",
+      "zoteroKey": "N4ADE5DQ",
+      "itemType": "conferencePaper",
+      "title": "MSA Transformer",
+      "date": "2021-07-01",
+      "year": "2021",
+      "authors": [
+        "Roshan M. Rao",
+        "Jason Liu",
+        "Robert Verkuil",
+        "Joshua Meier",
+        "John Canny",
+        "Pieter Abbeel",
+        "Tom Sercu",
+        "Alexander Rives"
+      ],
+      "venue": "Proceedings of the 38th International Conference on Machine Learning",
+      "doi": "",
+      "url": "https://proceedings.mlr.press/v139/rao21a.html",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "PLM"
+      ]
+    },
+    {
       "id": "zotero-cjklx3jl",
       "zoteroKey": "CJKLX3JL",
       "itemType": "preprint",
@@ -6966,7 +8366,59 @@
         "protein-language-models"
       ],
       "tags": [
-        "LLM"
+        "PLM"
+      ]
+    },
+    {
+      "id": "zotero-5q4fnfza",
+      "zoteroKey": "5Q4FNFZA",
+      "itemType": "journalArticle",
+      "title": "SoluProt: prediction of soluble protein expression in Escherichia coli",
+      "date": "2021-01-01",
+      "year": "2021",
+      "authors": [
+        "Jiri Hon",
+        "Martin Marusiak",
+        "Tomas Martinek",
+        "Antonin Kunka",
+        "Jaroslav Zendulka",
+        "David Bednar",
+        "Jiri Damborsky"
+      ],
+      "venue": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btaa1102",
+      "url": "https://doi.org/10.1093/bioinformatics/btaa1102",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
+      ]
+    },
+    {
+      "id": "zotero-v8hbccry",
+      "zoteroKey": "V8HBCCRY",
+      "itemType": "journalArticle",
+      "title": "Machine learning-assisted directed protein evolution with combinatorial libraries",
+      "date": "2019-04-30",
+      "year": "2019",
+      "authors": [
+        "Zachary Wu",
+        "S. B. Jennifer Kan",
+        "Russell D. Lewis",
+        "Bruce J. Wittmann",
+        "Frances H. Arnold"
+      ],
+      "venue": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.1901979116",
+      "url": "https://doi.org/10.1073/pnas.1901979116",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
       ]
     },
     {
@@ -6996,44 +8448,6 @@
       ],
       "tags": [
         "Predict Kinetic"
-      ]
-    },
-    {
-      "id": "zotero-icijwthe",
-      "zoteroKey": "ICIJWTHE",
-      "itemType": "journalArticle",
-      "title": "FireProt: Energy- and Evolution-Based Computational Design of Thermostable Multiple-Point Mutants",
-      "date": "2015年11月3日",
-      "year": "2015",
-      "authors": [
-        "David Bednar",
-        "Koen Beerens",
-        "Eva Sebestova",
-        "Jaroslav Bendl",
-        "Sagar Khare",
-        "Radka Chaloupkova",
-        "Zbynek Prokop",
-        "Jan Brezovsky",
-        "David Baker",
-        "Jiri Damborsky"
-      ],
-      "venue": "PLOS Computational Biology",
-      "doi": "10.1371/journal.pcbi.1004556",
-      "url": "https://doi.org/10.1371/journal.pcbi.1004556",
-      "theme": "directed-evolution",
-      "topics": [
-        "directed-evolution"
-      ],
-      "tags": [
-        "Molecular evolution",
-        "DE",
-        "Melting",
-        "Mutation databases",
-        "Mutation detection",
-        "Point mutation",
-        "Protein structure",
-        "Protein structure databases",
-        "Substitution mutation"
       ]
     }
   ]

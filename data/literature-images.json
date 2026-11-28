@@ -3,7 +3,7 @@
     "graphical-abstract",
     "figure-1"
   ],
-  "sourceScope": "Original article PDFs attached to the Zotero AI+Protein collection; graphical abstract preferred, otherwise Figure 1. Explicit user-provided replacement images retain their own source type and provenance.",
+  "sourceScope": "Original article PDFs attached to the Zotero AI+Protein collection. New records use the graphical abstract when available, otherwise Figure 1. A reviewed replacement from a later main-text figure records its figure number and selection reason. User-provided images retain their own source type and provenance.",
   "coordinateSystem": "PDF points; crop [left, top, right, bottom] measured from the top-left of the source page. User-provided images declare their pixel coordinate system per entry.",
   "images": {
     "DCQT7ZG2": {
@@ -224,27 +224,28 @@
     },
     "JIC3GRFT": {
       "image": "/images/literature/jic3grft.webp",
-      "imageAlt": "Figure 1 from A novel benchmark dataset for enzyme function prediction reveals the limitations of state-of-the-art models",
-      "kind": "figure-1",
-      "figureLabel": "Figure 1",
+      "imageAlt": "Figure 9 from A novel benchmark dataset for enzyme function prediction reveals the limitations of state-of-the-art models: A protein surface colored by distance from the catalytic site, illustrating the benchmark’s decoy categories.",
+      "kind": "figure-9",
+      "figureLabel": "Figure 9",
       "sourceUrl": "https://doi.org/10.64898/2026.08.21.746242",
       "attachmentKey": "47I2HPC3",
       "sourceSha256": "374853d0a6e148bc22a55827ffbcb7aa9ebe0cd89c7ea85f0c530145f3a3012e",
-      "page": 3,
+      "page": 13,
       "pageSize": [
         612.0,
         792.0
       ],
       "crop": [
-        62.32,
-        106.88,
-        568.04,
-        366.9
+        146.88,
+        112.2,
+        542.64,
+        461.04
       ],
-      "reviewedOn": "2026-09-06",
-      "graphicalAbstractCheck": "No graphical abstract identified in the source article PDF after text scan and page review; Figure 1 selected.",
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the original article PDF against the earlier graphical-abstract review and visually compared Figure 1 with later main-text figures. No graphical abstract identified in the attached article. Publisher website not checked.",
+      "selectionReason": "Shows how the benchmark constructs its decoy categories; the original bar chart only counted examples.",
       "width": 1100,
-      "height": 565
+      "height": 970
     },
     "QDEPDGDV": {
       "image": "/images/literature/qdepdgdv.webp",
@@ -369,28 +370,27 @@
     },
     "2MGN95QP": {
       "image": "/images/literature/2mgn95qp.webp",
-      "imageAlt": "Figure 1 from An enzyme-specific protein language model for catalytic property prediction",
+      "imageAlt": "Figure 1 from An enzyme-specific protein language model for catalytic property prediction: Enzyme language-model architecture, downstream tasks and evaluation panels.",
       "kind": "figure-1",
       "figureLabel": "Figure 1",
       "sourceUrl": "https://doi.org/10.1038/s41467-026-75283-3",
-      "attachmentKey": "YMRN3SV6",
-      "sourceSha256": "583d37ff3dde40de04852a9e293e5bf1eb39913de9dd6dfd970ca0e703b44107",
-      "page": 35,
+      "attachmentKey": "AHSEN9WX",
+      "sourceSha256": "a355ddca46400745a9f2471a10a0b7b10c8bcdfcc3b0516b07a030825f6b196b",
+      "page": 3,
       "pageSize": [
-        510.24,
-        421.64
+        595.28,
+        790.87
       ],
       "crop": [
-        0,
-        34.37,
-        510.24,
-        421.64
+        55.56,
+        45.64,
+        547.65,
+        408.76
       ],
-      "reviewedOn": "2026-09-06",
-      "graphicalAbstractCheck": "No graphical abstract identified in the source article PDF after text scan and page review; Figure 1 selected.",
-      "captionPage": 30,
-      "width": 1100,
-      "height": 833
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 810
     },
     "PZUA4SH2": {
       "image": "/images/literature/pzua4sh2.webp",
@@ -1138,28 +1138,27 @@
     },
     "ZRU4V3A8": {
       "image": "/images/literature/zru4v3a8.webp",
-      "imageAlt": "Figure 1 from Rank-guided learning accelerates automated enzyme engineering",
+      "imageAlt": "Figure 1 from Rank-guided learning accelerates automated enzyme engineering: Rank-guided model training, exploration and automation, with experimental applications.",
       "kind": "figure-1",
       "figureLabel": "Figure 1",
       "sourceUrl": "https://doi.org/10.1038/s41467-026-76264-2",
-      "attachmentKey": "MSP6A7NX",
-      "sourceSha256": "83b311aa636347338a3238748e33cb786f6007fff4fff0858ff8d3c903a1fe4b",
-      "page": 45,
+      "attachmentKey": "KVC555YS",
+      "sourceSha256": "80c21790bed6c2ebe8f36e24fc9dcbc6e77d8f0f862c4913b5c5f477a4f26e39",
+      "page": 3,
       "pageSize": [
         595.28,
-        881.89
+        790.87
       ],
       "crop": [
-        36.67,
-        95.65,
-        560.99,
-        523.43
+        55.56,
+        45.64,
+        539.72,
+        422.65
       ],
-      "reviewedOn": "2026-09-06",
-      "graphicalAbstractCheck": "No graphical abstract identified in the source article PDF after text scan and page review; Figure 1 selected.",
-      "captionPage": 39,
-      "width": 1100,
-      "height": 897
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 856
     },
     "KMTMB22G": {
       "image": "/images/literature/kmtmb22g.webp",
@@ -1739,27 +1738,28 @@
     },
     "4NAVJ9BR": {
       "image": "/images/literature/4navj9br.webp",
-      "imageAlt": "Figure 1 from Multimodal Regression for Enzyme Turnover Rates Prediction",
-      "kind": "figure-1",
-      "figureLabel": "Figure 1",
+      "imageAlt": "Figure 2 from Multimodal Regression for Enzyme Turnover Rates Prediction: The ProKcat model combines protein and substrate features for turnover prediction.",
+      "kind": "figure-2",
+      "figureLabel": "Figure 2",
       "sourceUrl": "https://doi.org/10.48550/arXiv.2509.11782",
       "attachmentKey": "5RWQ8WFZ",
       "sourceSha256": "f17f75fcf77d99982e6cd99f0f82a8536a808884a813030df9d3696e1b60f9a5",
-      "page": 2,
+      "page": 3,
       "pageSize": [
         612.0,
         792.0
       ],
       "crop": [
-        65.38,
-        45.1,
-        288.97,
-        127.22
+        75.48,
+        57.12,
+        542.64,
+        275.4
       ],
-      "reviewedOn": "2026-09-06",
-      "graphicalAbstractCheck": "No graphical abstract identified in the source article PDF after text scan and page review; Figure 1 selected.",
-      "width": 669,
-      "height": 245
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the original article PDF against the earlier graphical-abstract review and visually compared Figure 1 with later main-text figures. No graphical abstract identified in the attached article. Publisher website not checked.",
+      "selectionReason": "Shows the paper’s prediction architecture in place of the introductory lock-and-key illustration.",
+      "width": 1100,
+      "height": 513
     },
     "Y3IZA8HW": {
       "image": "/images/literature/y3iza8hw.webp",
@@ -1880,30 +1880,6 @@
       "graphicalAbstractCheck": "No graphical abstract identified in the source article PDF after text scan and page review; Figure 1 selected.",
       "width": 1100,
       "height": 650
-    },
-    "QWT72H3V": {
-      "image": "/images/literature/qwt72h3v.webp",
-      "imageAlt": "Figure 1 from SAKPE: A Site Attention Kinetic Parameters Prediction Method for Enzyme Engineering",
-      "kind": "figure-1",
-      "figureLabel": "Figure 1",
-      "sourceUrl": "https://doi.org/10.1101/2025.04.30.651216",
-      "attachmentKey": "5WQCVN6Y",
-      "sourceSha256": "6a94ab9c4bbb2555fb2fd6b0227021d6dadd31509137a66a2bc5fb599e73acb0",
-      "page": 7,
-      "pageSize": [
-        595.3,
-        841.9
-      ],
-      "crop": [
-        90.25,
-        165.22,
-        511.96,
-        404.55
-      ],
-      "reviewedOn": "2026-09-06",
-      "graphicalAbstractCheck": "No graphical abstract identified in the source article PDF after text scan and page review; Figure 1 selected.",
-      "width": 1099,
-      "height": 625
     },
     "TZJWD2M7": {
       "image": "/images/literature/tzjwd2m7.webp",
@@ -2219,27 +2195,28 @@
     },
     "JPLHWKSD": {
       "image": "/images/literature/jplhwksd.webp",
-      "imageAlt": "Figure 1 from Improving the prediction of protein stability changes upon mutations by geometric learning and a pre-training strategy",
-      "kind": "figure-1",
-      "figureLabel": "Figure 1",
+      "imageAlt": "Figure 2 from Improving the prediction of protein stability changes upon mutations by geometric learning and a pre-training strategy: Geometric encoding, pretraining and supervised prediction heads for protein mutation effects.",
+      "kind": "figure-2",
+      "figureLabel": "Figure 2",
       "sourceUrl": "https://doi.org/10.1038/s43588-024-00716-2",
       "attachmentKey": "F776Q48J",
       "sourceSha256": "47d00065467072c535e8846360a589b332d02803a8940a8aff2128f81d80d05b",
-      "page": 3,
+      "page": 5,
       "pageSize": [
         612.0,
         792.0
       ],
       "crop": [
-        135.76,
-        495.0,
-        482.36,
-        652.45
+        67.32,
+        275.4,
+        544.68,
+        528.36
       ],
-      "reviewedOn": "2026-09-06",
-      "graphicalAbstractCheck": "No graphical abstract identified in the source article PDF after text scan and page review; Figure 1 selected.",
-      "width": 1039,
-      "height": 472
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the original article PDF against the earlier graphical-abstract review and visually compared Figure 1 with later main-text figures. No graphical abstract identified in the attached article. Publisher website not checked.",
+      "selectionReason": "Shows the model architecture in place of the dataset-composition chart.",
+      "width": 1099,
+      "height": 583
     },
     "UCHB8YIZ": {
       "image": "/images/literature/uchb8yiz.webp",
@@ -2747,27 +2724,28 @@
     },
     "VDVTCEQM": {
       "image": "/images/literature/vdvtceqm.webp",
-      "imageAlt": "Figure 1 from Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences",
-      "kind": "figure-1",
-      "figureLabel": "Figure 1",
+      "imageAlt": "Figure 5 from Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences: Predicted and observed residue contacts shown as a contact map and accuracy plot.",
+      "kind": "figure-5",
+      "figureLabel": "Figure 5",
       "sourceUrl": "https://doi.org/10.1073/pnas.2016239118",
       "attachmentKey": "ANV39G6R",
       "sourceSha256": "5d9ea6c33b441ca1e8262f5e8518e6153c9e822c1cebb67e605340cc5e4712c1",
-      "page": 3,
+      "page": 7,
       "pageSize": [
         584.96,
         782.99
       ],
       "crop": [
-        284.55,
-        539.48,
-        552.79,
-        682.71
+        126.74,
+        48.75,
+        458.22,
+        226.18
       ],
-      "reviewedOn": "2026-09-06",
-      "graphicalAbstractCheck": "No graphical abstract identified in the source article PDF after text scan and page review; Figure 1 selected.",
-      "width": 804,
-      "height": 429
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the original article PDF against the earlier graphical-abstract review and visually compared Figure 1 with later main-text figures. No graphical abstract identified in the attached article. Publisher website not checked.",
+      "selectionReason": "Illustrates structural information learned from sequence in place of the amino-acid projection.",
+      "width": 993,
+      "height": 531
     },
     "QCNTTSHH": {
       "image": "/images/literature/qcnttshh.webp",
@@ -3442,30 +3420,6 @@
       "width": 1099,
       "height": 1059
     },
-    "XFUXSP4D": {
-      "image": "/images/literature/xfuxsp4d.webp",
-      "imageAlt": "Figure 1 from A General Harness for Protein Foundation Model Fitness Prediction",
-      "kind": "figure-1",
-      "figureLabel": "Figure 1",
-      "sourceUrl": "https://doi.org/10.48550/arXiv.2609.34654",
-      "attachmentKey": "V33HWL32",
-      "sourceSha256": "3f5c8fd1d580bc77096ccc616ccc7b00a3cb7047eea10db0947debf19075d17b",
-      "page": 1,
-      "pageSize": [
-        612.0,
-        792.0
-      ],
-      "crop": [
-        304,
-        478,
-        508,
-        613
-      ],
-      "reviewedOn": "2026-10-02",
-      "graphicalAbstractCheck": "Scanned all 63 attached article PDF pages for graphical-abstract labels and visually reviewed pages 1, 63. No graphical abstract identified in that scope; Figure 1 selected. Publisher website and other PDF pages were not checked visually.",
-      "width": 612,
-      "height": 405
-    },
     "NBQVLBPA": {
       "image": "/images/literature/nbqvlbpa.webp",
       "imageAlt": "Figure 1 from Accelerating scientific discovery with Co-Scientist",
@@ -3878,27 +3832,28 @@
     },
     "Q2CQIRMF": {
       "image": "/images/literature/q2cqirmf.webp",
-      "imageAlt": "Figure 1 from AUKAT: Conditional VAE-Driven Augmentation and Neural Modeling of Enzyme Turnover Numbers: Three-set Venn diagram comparing independent BRENDA records by substrate similarity, EC-number difference, and genus difference.",
-      "kind": "figure-1",
-      "figureLabel": "Figure 1",
+      "imageAlt": "Figure 2 from AUKAT: Conditional VAE-Driven Augmentation and Neural Modeling of Enzyme Turnover Numbers: Conditional variational autoencoder with embedding inputs, latent space, loss terms and synthetic outputs.",
+      "kind": "figure-2",
+      "figureLabel": "Figure 2",
       "sourceUrl": "https://doi.org/10.3390/biom16071049",
       "attachmentKey": "VZK77KJ2",
       "sourceSha256": "e70101eaf21a51ae06c394833fffb918a0a84fbcf18d60c6eb99e2f68142658a",
-      "page": 5,
+      "page": 7,
       "pageSize": [
         595.28,
         841.89
       ],
       "crop": [
-        163.7,
-        414.71,
-        435.54,
-        688.54
+        43.65,
+        69.45,
+        553.61,
+        394.87
       ],
-      "reviewedOn": "2026-10-06",
-      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 28-page attached article PDF; visually reviewed pages 1, 2, 5, 28. Publisher website not checked.",
-      "width": 814,
-      "height": 820
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the original article PDF against the earlier graphical-abstract review and visually compared Figure 1 with later main-text figures. No graphical abstract identified in the attached article. Publisher website not checked.",
+      "selectionReason": "Explains the augmentation method in place of the dataset-overlap diagram.",
+      "width": 1100,
+      "height": 701
     },
     "D7FCG7IA": {
       "image": "/images/literature/d7fcg7ia.webp",
@@ -5427,29 +5382,1183 @@
       "width": 762,
       "height": 474
     },
-    "ICIJWTHE": {
-      "image": "/images/literature/icijwthe.webp",
-      "imageAlt": "Figure 1 from FireProt: Energy- and Evolution-Based Computational Design of Thermostable Multiple-Point Mutants: Dual energy-based and evolution-based computational filtering and experimental validation workflow for designing combined stabilizing mutants.",
+    "22S7GLY9": {
+      "image": "/images/literature/22s7gly9.webp",
+      "imageAlt": "Figure 1 from De novo design and evolution of an artificial metathase for cytoplasmic olefin metathesis: Artificial metathase design, cofactor placement and reaction schemes.",
       "kind": "figure-1",
       "figureLabel": "Figure 1",
-      "sourceUrl": "https://doi.org/10.1371/journal.pcbi.1004556",
-      "attachmentKey": "RNP6HIPX",
-      "sourceSha256": "2e15e5330dde561af1c5e81c68b9c9f42571a952f3c39d0d884f707676b70562",
+      "sourceUrl": "https://doi.org/10.1038/s41929-025-01436-0",
+      "attachmentKey": "AMF5EUJA",
+      "sourceSha256": "8f5728e08922ad948c1f89826c83f98eedeb35c2f1658d4de832ddc68768c7d9",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        35.72,
+        47.62,
+        563.53,
+        529.8
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 1004
+    },
+    "27DJP8ZG": {
+      "image": "/images/literature/27djp8zg.webp",
+      "imageAlt": "Figure 1 from A General Harness for Protein Foundation Model Fitness Prediction: Amino-acid frequencies in model predictions and experimental measurements.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2609.34654",
+      "attachmentKey": "WCB9AAED",
+      "sourceSha256": "025a541a4636d9406c6449e517f796b8019f250394de98a640e4b565736e705b",
+      "page": 1,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        303.96,
+        465.12,
+        512.04,
+        605.88
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 624,
+      "height": 421
+    },
+    "2EXGVYX8": {
+      "image": "/images/literature/2exgvyx8.webp",
+      "imageAlt": "Figure 1 from InterPLM: discovering interpretable features in protein language models via sparse autoencoders: Sparse autoencoder features mapped to sequence annotations and protein structures.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41592-025-02836-7",
+      "attachmentKey": "8KRIHSVH",
+      "sourceSha256": "affc59a12e3d95462e85d94a5f795e6ed4e12fa93bdc6e8487a5cb3a1966c27d",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        47.62,
+        47.62,
+        557.58,
+        634.96
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 1266
+    },
+    "3RCGKQMG": {
+      "image": "/images/literature/3rcgkqmg.webp",
+      "imageAlt": "Figure 1 from Co-designing sequence and structure of functional de novo enzymes with EnzyGen2: EnzyGen2 architecture and composition of the protein–ligand dataset.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.03.02.709205",
+      "attachmentKey": "88Z388XN",
+      "sourceSha256": "b9d7b85669fcb2acca38f8620c47073da227e81b874789d9c0203fda9feb991c",
       "page": 4,
       "pageSize": [
         612.0,
         792.0
       ],
       "crop": [
-        34,
-        75,
-        435,
-        499
+        61.2,
+        55.08,
+        548.76,
+        456.96
       ],
-      "reviewedOn": "2026-11-14",
-      "graphicalAbstractCheck": "No graphical-abstract text marker found in the 20-page attached article PDF; visually reviewed pages 1, 20, and Figure 1 on page 4. Publisher website not checked.",
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
       "width": 1099,
-      "height": 1163
+      "height": 906
+    },
+    "55YS4TJA": {
+      "image": "/images/literature/55ys4tja.webp",
+      "imageAlt": "Graphical abstract from Designing γ‑Carbonic Anhydrase as a Broad-Scope Metalloreductase with Ultrathermostability and Organic-Solvent Tolerance: Engineering and characterization of metal-dependent catalysis by carbonic anhydrase.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1021/acscatal.5c02152",
+      "attachmentKey": "EALETD3J",
+      "sourceSha256": "9699f48351520ea76d56fa6afc2b4a69a78e8dceaa18324447bc38851775620d",
+      "page": 1,
+      "pageSize": [
+        607.41,
+        800.9
+      ],
+      "crop": [
+        153.47,
+        238.31,
+        453.33,
+        363.84
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Graphical abstract visually verified on the opening page of the attached article PDF.",
+      "width": 899,
+      "height": 376
+    },
+    "5Q4FNFZA": {
+      "image": "/images/literature/5q4fnfza.webp",
+      "imageAlt": "Figure 1 from SoluProt: prediction of soluble protein expression in Escherichia coli: Receiver operating characteristic curves comparing protein solubility predictors.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1093/bioinformatics/btaa1102",
+      "attachmentKey": "E69UNWTQ",
+      "sourceSha256": "98e39dbd3335744136828b39660a015074ae6479022f28f7093aeae4b9cf4c3f",
+      "page": 4,
+      "pageSize": [
+        612.28,
+        790.87
+      ],
+      "crop": [
+        59.19,
+        59.19,
+        553.1,
+        249.0
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 423
+    },
+    "5YM5BKWV": {
+      "image": "/images/literature/5ym5bkwv.webp",
+      "imageAlt": "Figure 1 from KineCouple: Substrate-conditioned residual readout for enzyme kinetic prediction: Frozen encoders and the substrate-conditioned residual readout in KineCouple.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2611.09377",
+      "attachmentKey": "II83S52Y",
+      "sourceSha256": "909ec8b4f0c2c7caa709f88d140e486098900bd6b115616fec1688850b226920",
+      "page": 4,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        65.48,
+        69.45,
+        525.83,
+        261.92
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 460
+    },
+    "69I2XTLD": {
+      "image": "/images/literature/69i2xtld.webp",
+      "imageAlt": "Figure 1 from Evaluation of machine learning-assisted directed evolution across diverse combinatorial landscapes: Landscape statistics, directed evolution simulations and benchmark landscapes.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1016/j.cels.2025.101387",
+      "attachmentKey": "LF9HCWTE",
+      "sourceSha256": "390f4afbd3bbba4bbeaefd5c6384c7fa1d1c5b082aacc5e7d74ea44cecce0016",
+      "page": 4,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        65.28,
+        167.28,
+        544.68,
+        685.44
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 1189
+    },
+    "7S6AH8JB": {
+      "image": "/images/literature/7s6ah8jb.webp",
+      "imageAlt": "Figure 1 from ReactZyme: A Benchmark for Enzyme-Reaction Prediction: Enzyme–reaction prediction tasks with query enzymes, substrates and products.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2408.13659",
+      "attachmentKey": "KGFVU9JC",
+      "sourceSha256": "2d02588872ca911b7733522c2605ad2c5c9412322cb0a96b265645f07518bd9f",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        102.0,
+        65.28,
+        510.0,
+        163.2
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 263
+    },
+    "7TEL7RX6": {
+      "image": "/images/literature/7tel7rx6.webp",
+      "imageAlt": "Figure 1 from xTrimoPGLM: unified 100-billion-parameter pretrained transformer for deciphering the language of proteins: Pretraining objectives and evaluation curves for xTrimoPGLM.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41592-025-02636-z",
+      "attachmentKey": "9BS8MQBY",
+      "sourceSha256": "34f9e85720af7dae2774f58d6b81a42dfb13b0d635033a087825aad02e984f10",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        35.72,
+        45.64,
+        565.51,
+        549.64
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 1047
+    },
+    "9JSIWUKU": {
+      "image": "/images/literature/9jsiwuku.webp",
+      "imageAlt": "Graphical abstract from Discovery of deaminase functions by structure-based protein clustering: Structural classification of deaminases and comparison of functional groups.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1016/j.cell.2023.05.041",
+      "attachmentKey": "U7CUAWFI",
+      "sourceSha256": "6cf6e4615830c369dc8a26ad730d377415bdbf732935541a6927b06ec6fce9de",
+      "page": 1,
+      "pageSize": [
+        602.99,
+        782.99
+      ],
+      "crop": [
+        50.25,
+        168.84,
+        345.71,
+        464.3
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Graphical abstract visually verified on the opening page of the attached article PDF.",
+      "width": 886,
+      "height": 885
+    },
+    "BEAVUIEZ": {
+      "image": "/images/literature/beavuiez.webp",
+      "imageAlt": "Figure 1 from LineageFlow: Flow Matching for High-Fidelity Family-Aware Protein Sequence Generation: Family-aware training and sequence generation in LineageFlow.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2605.22252",
+      "attachmentKey": "FH5I5B9M",
+      "sourceSha256": "77a5ce58f8ae13037d7fb4530c007057add6e3b707e271abc6401d665181895b",
+      "page": 3,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        55.08,
+        61.2,
+        546.72,
+        295.8
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 525
+    },
+    "D4CYZW9P": {
+      "image": "/images/literature/d4cyzw9p.webp",
+      "imageAlt": "Figure 1 from La-Proteina: Atomistic Protein Generation via Partially Latent Flow Matching: Latent representation and sampling stages of La-Proteina.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2507.09466",
+      "attachmentKey": "2S9ZJIK3",
+      "sourceSha256": "572302e6f4f52023354ec5cc585fc3d9d177a250655d5062544433c21a4d3c8d",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        122.4,
+        61.2,
+        489.6,
+        226.44
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 494
+    },
+    "DF95VBXJ": {
+      "image": "/images/literature/df95vbxj.webp",
+      "imageAlt": "Figure 1 from Leveraging active site information for deep learning prediction of enzyme–substrate Michaelis constants: Combining protein, substrate and active-site representations for prediction.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1039/d6dd00094k",
+      "attachmentKey": "8D9EHJAE",
+      "sourceSha256": "abf3899aa64fc8b5b6d4c1f9fd02a8d3b097fab6134f74b868fcea8ddf301fd6",
+      "page": 4,
+      "pageSize": [
+        595.28,
+        779.53
+      ],
+      "crop": [
+        45.64,
+        47.62,
+        547.65,
+        406.77
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 787
+    },
+    "DJ4WUKSL": {
+      "image": "/images/literature/dj4wuksl.webp",
+      "imageAlt": "Figure 1 from Deep Learning-Initiated Closed-Loop Engineering of Brazzein for Enhanced Sweet-Taste Receptor Activation: Computational and experimental stages of the brazzein study.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1021/acs.jafc.6c11441",
+      "attachmentKey": "6X2IXEQU",
+      "sourceSha256": "be0d3da4b31dac6a243b7761c9a9ad2c626266304171468ce4301a1ec219de2a",
+      "page": 2,
+      "pageSize": [
+        607.41,
+        800.9
+      ],
+      "crop": [
+        97.19,
+        54.67,
+        510.22,
+        465.68
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 1094
+    },
+    "DUQLQYXH": {
+      "image": "/images/literature/duqlqyxh.webp",
+      "imageAlt": "Figure 1 from Going beyond labels: Semi-supervised learning for enzyme kinetic parameter prediction: Data sources and the semi-supervised kinetic prediction framework.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.10.15.759462",
+      "attachmentKey": "R2Q3JGIU",
+      "sourceSha256": "b18b2d759ea94998d3a50f5bf0a37d74f0a1bcb20c80553394b3fc4d327edbc7",
+      "page": 4,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        89.76,
+        287.64,
+        524.28,
+        538.56
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 634
+    },
+    "EPWNR5UP": {
+      "image": "/images/literature/epwnr5up.webp",
+      "imageAlt": "Figure 1 from ESM All-Atom: Multi-Scale Protein Language Model for Unified Molecular Modeling: Molecular inputs, pretraining tasks and outputs of ESM All-Atom.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://proceedings.mlr.press/v235/zheng24h.html",
+      "attachmentKey": "NK5J8UKH",
+      "sourceSha256": "5233f382777135888ed7c1683d6c147c19886ed6b2736aa3cf55692d6041c321",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        77.52,
+        61.2,
+        516.12,
+        240.72
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 450
+    },
+    "GHQDEVNC": {
+      "image": "/images/literature/ghqdevnc.webp",
+      "imageAlt": "Figure 1 from De novo design of cysteine proteases: Design stages and structural comparisons for cysteine proteases.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41586-026-11143-w",
+      "attachmentKey": "QFLJ4Q87",
+      "sourceSha256": "7448c259d7760c828f9792ee77ecbe6caf72b689a58e46dcc6b74b6f00d6c1e6",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        35.72,
+        45.64,
+        569.48,
+        480.19
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 894
+    },
+    "GUNQNXKY": {
+      "image": "/images/literature/gunqnxky.webp",
+      "imageAlt": "Figure 1 from MINT: Predicting Enzyme-Cofactor Specificity by Multimodal Knowledge Transfer from Protein–Ligand Interactions: Dataset composition and prevalence of cofactor classes.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.10.08.757560",
+      "attachmentKey": "XG8QQKRF",
+      "sourceSha256": "ad9f12e4237aace499a99a1ec157e2c40d1b9112eae89fbd9c98b17977b96f08",
+      "page": 7,
+      "pageSize": [
+        595.2,
+        841.92
+      ],
+      "crop": [
+        65.47,
+        69.44,
+        523.78,
+        261.89
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 461
+    },
+    "J9D5KDZD": {
+      "image": "/images/literature/j9d5kdzd.webp",
+      "imageAlt": "Figure 1 from Beyond Protein Language Models: An Agentic LLM Framework for Mechanistic Enzyme Design: Language-model agents and their roles in the enzyme design workflow.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2511.19423",
+      "attachmentKey": "AEKKSVB3",
+      "sourceSha256": "3b970b3185ea7debb5bc3c60d37d38b7b0c8a6296769e78645eaa5269065d0ed",
+      "page": 4,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        99.96,
+        65.28,
+        510.0,
+        342.72
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 743
+    },
+    "JARCXKNZ": {
+      "image": "/images/literature/jarcxknz.webp",
+      "imageAlt": "Figure 1 from DPLM-2: A Multimodal Diffusion Protein Language Model: Tokenization, training and sequence–structure generation in DPLM-2.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2410.13782",
+      "attachmentKey": "QP5JCIUG",
+      "sourceSha256": "c59e746a9324d15426280e4afd20e46ff066c9f7fe2c74c7688efe788a51b150",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        102.0,
+        61.2,
+        512.04,
+        369.24
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 825
+    },
+    "JG3HBVLV": {
+      "image": "/images/literature/jg3hbvlv.webp",
+      "imageAlt": "Figure 1 from Efficient generation of protein pockets with PocketGen: Binding-pocket generation and evaluation in PocketGen.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s42256-024-00920-9",
+      "attachmentKey": "4R5VF9EJ",
+      "sourceSha256": "efc7bb8d12e1d126e265702293f6e38e8a59cd6397a6304910e6d1316d4bfbfe",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        35.72,
+        49.61,
+        567.5,
+        416.69
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 759
+    },
+    "JH26BEYQ": {
+      "image": "/images/literature/jh26beyq.webp",
+      "imageAlt": "Figure 1 from SKiP: a Structure-oriented Kinetics Prediction suite for enzyme-substrate complexes: Structure and sequence features used by the SKiP prediction suite.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1186/s13321-026-01333-z",
+      "attachmentKey": "2PFDTNJY",
+      "sourceSha256": "bc2f2e42a8b31d1f20b32fc3751f296937deb8b8d7f1e3145eae322c480dad80",
+      "page": 8,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        53.57,
+        57.54,
+        539.72,
+        255.97
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 448
+    },
+    "K5E8I2WZ": {
+      "image": "/images/literature/k5e8i2wz.webp",
+      "imageAlt": "Graphical abstract from Expanding the scope of protein language modeling to protein-protein interactions with MSA Pairformer: Protein-pair inputs and outputs of the MSA Pairformer model.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1016/j.cell.2026.06.029",
+      "attachmentKey": "TH4J58P4",
+      "sourceSha256": "2b835e026e87bf556f0b20f3d689a2cfb1a0393b397f933f26cd49433024e6b1",
+      "page": 1,
+      "pageSize": [
+        602.99,
+        782.99
+      ],
+      "crop": [
+        50.25,
+        170.85,
+        345.71,
+        464.3
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Graphical abstract visually verified on the opening page of the attached article PDF.",
+      "width": 886,
+      "height": 879
+    },
+    "M2ZCKPHN": {
+      "image": "/images/literature/m2zckphn.webp",
+      "imageAlt": "Figure 1 from Accurate structure prediction of biomolecular interactions with AlphaFold 3: Predicted biomolecular complexes, accuracy comparisons and model architecture.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41586-024-07487-w",
+      "attachmentKey": "Z9ZL36CD",
+      "sourceSha256": "aba3109f2892454c9512570001598a069aaf422adb5aa0f3879414cb29a258fb",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        35.72,
+        45.64,
+        565.51,
+        444.47
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 828
+    },
+    "MGESNAAX": {
+      "image": "/images/literature/mgesnaax.webp",
+      "imageAlt": "Figure 1 from Additive baselines furnish no evidence for epistasis learning by MULTI-evolve: Measured and predicted fitness across combinatorial variant datasets.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.04.23.719915",
+      "attachmentKey": "FIG4QL8Q",
+      "sourceSha256": "c7b806447463283912f3ae7ec13a908dc78684701dfb6cf69c0f7d8c98393dc7",
+      "page": 3,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        67.32,
+        220.32,
+        540.6,
+        581.4
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 838
+    },
+    "MIYVZ9F4": {
+      "image": "/images/literature/miyvz9f4.webp",
+      "imageAlt": "Figure 1 from Steering Generative Models with Experimental Data for Protein Fitness Optimization: Optimization and sampling strategies using a pretrained generative model.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2505.15093",
+      "attachmentKey": "3B3PQ2ZW",
+      "sourceSha256": "05c43ca3466d03c3205555f9c5f54ae670d402610e965222cbeb3a59138d2865",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        102.0,
+        69.36,
+        507.96,
+        236.64
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 454
+    },
+    "N4ADE5DQ": {
+      "image": "/images/literature/n4ade5dq.webp",
+      "imageAlt": "Figure 1 from MSA Transformer: Attention across rows and columns of a multiple sequence alignment.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://proceedings.mlr.press/v139/rao21a.html",
+      "attachmentKey": "2VIRC57Z",
+      "sourceSha256": "1e93dc3e3540902857888b850d18589d0080c487493e6adadbcb828c5876b602",
+      "page": 1,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        308.04,
+        181.56,
+        540.6,
+        306.0
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked. The separate appendix attachment was also checked for markers.",
+      "width": 696,
+      "height": 373
+    },
+    "NFZQASJG": {
+      "image": "/images/literature/nfzqasjg.webp",
+      "imageAlt": "Figure 1 from Machine learning-aided engineering of hydrolases for PET depolymerization: Hydrolase structures, variant measurements and model comparisons.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41586-022-04599-z",
+      "attachmentKey": "QD74Y9GP",
+      "sourceSha256": "e312340dad130e08ae37b930f98fb9abdd08dd45f4c8223658eb38b6deb5c1d9",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        43.65,
+        45.64,
+        557.58,
+        615.12
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 1218
+    },
+    "NGGFRDHX": {
+      "image": "/images/literature/nggfrdhx.webp",
+      "imageAlt": "Figure 1 from De novo design of porphyrin-containing proteins as efficient and stereoselective catalysts: Design cycle, cofactor properties and model refinement for porphyrin catalysts.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1126/science.adt7268",
+      "attachmentKey": "87QVSXTA",
+      "sourceSha256": "69443e1dff0a8b97f87b91afe763b08a1ecd8ddcaa0ebe02e5dbf8cc9b8ac66f",
+      "page": 10,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        77.52,
+        53.04,
+        597.72,
+        495.72
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 935
+    },
+    "P2F2ZY3D": {
+      "image": "/images/literature/p2f2zy3d.webp",
+      "imageAlt": "Figure 1 from Bilingual language model for protein sequence and structure: Sequence and structure pretraining, translation and inference in ProstT5.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1093/nargab/lqae150",
+      "attachmentKey": "47L48MNK",
+      "sourceSha256": "0ea879afaafb79560d6d8863b1871827627ad41ab45f149a8464bf45e2608f6f",
+      "page": 3,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        71.4,
+        51.0,
+        526.32,
+        320.28
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 651
+    },
+    "PKPDERQ9": {
+      "image": "/images/literature/pkpderq9.webp",
+      "imageAlt": "Figure 1 from DynamicsPLM: A Dynamics-Enriched Small Protein Language Model for Protein Variant Effect Prediction: Sequence and dynamics inputs and prediction tasks in DynamicsPLM.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.11.11.765945",
+      "attachmentKey": "T6ZE3K8Y",
+      "sourceSha256": "a055d8106ae497cbe73981d81018099da842adc29496a279038d0272dcdebdca",
+      "page": 5,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        51.59,
+        65.48,
+        539.72,
+        315.5
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 563
+    },
+    "RREDLYL6": {
+      "image": "/images/literature/rredlyl6.webp",
+      "imageAlt": "Graphical abstract from Machine-Learning-Guided Discovery of Cytochrome P450 Enzymes for Bioproduction of Jolkinolides and Other Labdane-Related Diterpenoids: Enzyme alignment and model-guided discovery of P450 biocatalysts.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1021/jacs.6c05010",
+      "attachmentKey": "S8UN3VQA",
+      "sourceSha256": "187ac0a54660adb3ce5e1f25cdd76ddc2f6aff9d327b264f9d46496c4782b1d7",
+      "page": 1,
+      "pageSize": [
+        607.41,
+        800.9
+      ],
+      "crop": [
+        320.1,
+        256.12,
+        555.37,
+        389.96
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Graphical abstract visually verified on the opening page of the attached article PDF.",
+      "width": 705,
+      "height": 401
+    },
+    "S2WNTQIS": {
+      "image": "/images/literature/s2wntqis.webp",
+      "imageAlt": "Figure 1 from Zero-shot de novo design of a metalloenzyme: Multi-objective design workflow and structural examples for a metalloenzyme.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1126/science.aej3009",
+      "attachmentKey": "9BLL5B5H",
+      "sourceSha256": "b53d8fec15d0e1c6d664e722daf33e18cd2fd9545011ea3003c197d71ec52035",
+      "page": 10,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        65.28,
+        106.08,
+        540.6,
+        463.08
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 825
+    },
+    "SUIQZ3LD": {
+      "image": "/images/literature/suiqz3ld.webp",
+      "imageAlt": "Figure 1 from De novo design of allosterically controlled enzymes: Energy landscapes and conformational states of allosteric designs.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.09.08.750245",
+      "attachmentKey": "EG4XQCIG",
+      "sourceSha256": "65b2566100b3704ed2efca4e47c6fc907b051555a89ce4f05f78058ec335a18d",
+      "page": 3,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        77.52,
+        85.68,
+        524.28,
+        665.04
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1079,
+      "height": 1400
+    },
+    "SY6PPSED": {
+      "image": "/images/literature/sy6ppsed.webp",
+      "imageAlt": "Figure 1 from ProteInfer, deep neural networks for protein functional inference: Sequence input and functional annotations predicted by ProteInfer.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.7554/eLife.80942",
+      "attachmentKey": "TJVVAHD5",
+      "sourceSha256": "af782d0eff5500e148ac38fc7f299476dc2a5e82b22d27b676901ca50871931d",
+      "page": 3,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        165.24,
+        401.88,
+        579.36,
+        675.24
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 725
+    },
+    "U4CBYTKK": {
+      "image": "/images/literature/u4cbytkk.webp",
+      "imageAlt": "Figure 1 from SciToolAgent: a knowledge-graph-driven scientific agent for multitool integration: Scientific tools and knowledge-graph relationships in SciToolAgent.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s43588-025-00849-y",
+      "attachmentKey": "YVARDEEL",
+      "sourceSha256": "26512b19ab3e64ba062649922721149ae8c92f082e4efe78388a1a6996caa4c1",
+      "page": 5,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        121.04,
+        65.48,
+        500.04,
+        323.44
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "sourceNote": "Figure verified in the attached preprint version of the article.",
+      "width": 1099,
+      "height": 748
+    },
+    "V28DA3DL": {
+      "image": "/images/literature/v28da3dl.webp",
+      "imageAlt": "Figure 1 from Modeling protein–small molecule conformational ensembles with PLACER: Inputs, conformational ensembles and applications of PLACER.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1073/pnas.2427161122",
+      "attachmentKey": "TZ9LYI4I",
+      "sourceSha256": "43b1f97a7167396451e9caabf1f1ba75c2e134376b5dc671e4d7809c651f5e71",
+      "page": 3,
+      "pageSize": [
+        584.78,
+        783.0
+      ],
+      "crop": [
+        44.83,
+        29.24,
+        539.95,
+        532.15
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 1117
+    },
+    "V4A32SA2": {
+      "image": "/images/literature/v4a32sa2.webp",
+      "imageAlt": "Graphical abstract from SAEKP: A Site Attention Enzyme Kinetics Prediction Method to Facilitate Enzyme Engineering: Protein and substrate representations used for kinetic parameter prediction.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1021/acs.jcim.6c01516",
+      "attachmentKey": "NYJM4NZ4",
+      "sourceSha256": "e236cc0488a6c15284c53641e37cd0cd4c81f52b34bd66b06f8d3cd876f3db9a",
+      "page": 1,
+      "pageSize": [
+        607.41,
+        800.9
+      ],
+      "crop": [
+        316.46,
+        252.07,
+        555.37,
+        368.9
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Graphical abstract visually verified on the opening page of the attached article PDF.",
+      "width": 716,
+      "height": 349
+    },
+    "V5Y2JGJ7": {
+      "image": "/images/literature/v5y2jgj7.webp",
+      "imageAlt": "Figure 1 from Scaffolding protein functional sites using deep learning: Hallucination and inpainting approaches to functional-site scaffolding.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1126/science.abn2100",
+      "attachmentKey": "YLSTC5XH",
+      "sourceSha256": "9ea6367a8ad39927093a60b804dd2c8dfd6f38d9f4b043c6e77878a80ca8d364",
+      "page": 20,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        65.28,
+        95.88,
+        542.64,
+        540.6
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "sourceNote": "Figure verified in the attached preprint version of the article.",
+      "width": 1100,
+      "height": 1025
+    },
+    "V8HBCCRY": {
+      "image": "/images/literature/v8hbccry.webp",
+      "imageAlt": "Figure 1 from Machine learning-assisted directed protein evolution with combinatorial libraries: Comparison of single-mutant and combinatorial library strategies.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1073/pnas.1901979116",
+      "attachmentKey": "YHDK2P89",
+      "sourceSha256": "049c5d91b41ab1d6886e588f12e16b0481d70c65354576a8b4a460aa0c4c3834",
+      "page": 2,
+      "pageSize": [
+        584.96,
+        782.99
+      ],
+      "crop": [
+        33.15,
+        386.07,
+        286.63,
+        655.15
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 760,
+      "height": 806
+    },
+    "VJ69NXJC": {
+      "image": "/images/literature/vj69nxjc.webp",
+      "imageAlt": "Figure 1 from ActiMut-XGB: Predicting thermodynamic stability of point mutations for CALB with protein language model: Feature extraction, pretraining and prediction stages of ActiMut-XGB.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1016/j.ijbiomac.2025.144609",
+      "attachmentKey": "3HZRE5KZ",
+      "sourceSha256": "b25cbb9da0bde91998a65457813ba0f856d48887d4e2edca8a939572c65c317e",
+      "page": 5,
+      "pageSize": [
+        595.28,
+        793.7
+      ],
+      "crop": [
+        103.18,
+        49.61,
+        492.09,
+        404.79
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 1003
+    },
+    "VSWKFRCU": {
+      "image": "/images/literature/vswkfrcu.webp",
+      "imageAlt": "Graphical abstract from Engineering highly active nuclease enzymes with machine learning and high-throughput screening: Overview of the combination of modeling and screening in the nuclease study.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.1016/j.cels.2025.101236",
+      "attachmentKey": "UH28FCHB",
+      "sourceSha256": "b2349ec21c508c89f2337cbc34aaa2776343c170c8a99030e52cda57d589bfbb",
+      "page": 1,
+      "pageSize": [
+        602.99,
+        782.99
+      ],
+      "crop": [
+        48.24,
+        168.84,
+        345.71,
+        464.3
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Graphical abstract visually verified on the opening page of the attached article PDF.",
+      "width": 892,
+      "height": 885
+    },
+    "VTA7GFS4": {
+      "image": "/images/literature/vta7gfs4.webp",
+      "imageAlt": "Figure 1 from Proteina: Scaling Flow-based Protein Structure Generative Models: Flow-based structure generation and training stages in Proteina.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2503.00710",
+      "attachmentKey": "GTUAGC5C",
+      "sourceSha256": "0d4c693a75141917c057d22c5d9b5b27d2463caa2362cbfa59a54ef0a068ad98",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        104.04,
+        53.04,
+        389.64,
+        201.96
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 855,
+      "height": 445
+    },
+    "WDEXJCF7": {
+      "image": "/images/literature/wdexjcf7.webp",
+      "imageAlt": "Figure 1 from Machine-Learning-Enabled Rapid Evolution of Photoenzymes for the Asymmetric Synthesis of gem-Difluorophosphonates: Selection, screening and model-guided evolution of photoenzymes.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1002/anie.1402106",
+      "attachmentKey": "7EPYU6LR",
+      "sourceSha256": "c9dba50f74a99a7888ac46822501152211d01ea2f8945137efdf469b64e0f732",
+      "page": 3,
+      "pageSize": [
+        612.28,
+        799.37
+      ],
+      "crop": [
+        61.23,
+        32.66,
+        559.22,
+        387.78
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 783
+    },
+    "WN6DSAS7": {
+      "image": "/images/literature/wn6dsas7.webp",
+      "imageAlt": "Figure 1 from Accurately predicting enzyme functions through geometric graph learning on ESMFold-predicted structures: ESM-derived protein features and graph-based enzyme function prediction.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41467-024-52533-w",
+      "attachmentKey": "3LD4N56Y",
+      "sourceSha256": "397d10db9284212e184a9e7dcddc30e58604b3d223a0baa4063bbf5eb3ad9d37",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        53.57,
+        43.65,
+        549.64,
+        315.5
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 602
+    },
+    "XFS3HAVN": {
+      "image": "/images/literature/xfs3havn.webp",
+      "imageAlt": "Figure 1 from Computation-aided redesign of C-glycosyltransferases facilitates sustainable biosynthesis of C-glycosides: Dataset, structural modeling and variant activity measurements for glycosyltransferases.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1039/d6gc00247a",
+      "attachmentKey": "ZKINDF39",
+      "sourceSha256": "822c8717a4fdc116515fb2346956ee48db6c0ff91443f95d5c078160b63b893f",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        779.53
+      ],
+      "crop": [
+        63.5,
+        45.64,
+        531.78,
+        470.27
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 997
+    },
+    "XPQ2S25F": {
+      "image": "/images/literature/xpq2s25f.webp",
+      "imageAlt": "Figure 1 from Overcoming systematic data biases enables accurate prediction of enzyme kcat fold-changes for computational protein design: Benchmark performance split by relatedness of training and evaluation examples.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.01.23.701068",
+      "attachmentKey": "W4HZR9P8",
+      "sourceSha256": "1f23c04e918464df609532cfd0a937c4946f1bc96633e238aedb1a233725d73c",
+      "page": 3,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        75.48,
+        63.24,
+        532.44,
+        420.24
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 859
+    },
+    "ZMY9XIJT": {
+      "image": "/images/literature/zmy9xijt.webp",
+      "imageAlt": "Figure 1 from Beyond benchmark accuracy: machine-learning turnover-number predictors require system-level validation: Kinetic-prediction workflow and model comparisons in metabolic simulations.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.08.28.747816",
+      "attachmentKey": "P257SVTB",
+      "sourceSha256": "81695a43d56196858324f955ad049d83fbf7d45c4bff5f922a4c687178b93388",
+      "page": 5,
+      "pageSize": [
+        595.28,
+        841.89
+      ],
+      "crop": [
+        95.24,
+        75.4,
+        470.27,
+        367.09
+      ],
+      "reviewedOn": "2026-11-28",
+      "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 855
     }
   }
 }

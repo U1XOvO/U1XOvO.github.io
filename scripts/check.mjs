@@ -163,8 +163,16 @@ for (const record of literature.records) {
   const image = literatureImages.images[record.zoteroKey];
   assert.equal(image.image, `/images/literature/${record.zoteroKey.toLowerCase()}.webp`, `${record.zoteroKey} must use a stable local image path`);
   assert.ok(image.imageAlt?.includes(record.title), `${record.zoteroKey} image must identify its paper`);
-  assert.ok(["graphical-abstract", "figure-1"].includes(image.kind), `${record.zoteroKey} needs an allowed source figure`);
-  assert.equal(image.figureLabel, image.kind === "graphical-abstract" ? "Graphical abstract" : "Figure 1", `${record.zoteroKey} figure label must match its selection`);
+  if (image.kind === "graphical-abstract") {
+    assert.equal(image.figureLabel, "Graphical abstract");
+  } else {
+    const figure = /^figure-([1-9]\d*)$/.exec(image.kind);
+    assert.ok(figure, `${record.zoteroKey} needs a numbered source figure`);
+    assert.equal(image.figureLabel, `Figure ${figure[1]}`, `${record.zoteroKey} figure label must match its selection`);
+    if (figure[1] !== "1") {
+      assert.ok(image.selectionReason?.trim() && image.attachmentKey, `${record.zoteroKey} needs a reviewed PDF source and reason for the alternative figure`);
+    }
+  }
   const sourceType = image.sourceType ?? "zotero-pdf";
   assert.ok(["zotero-pdf", "user-provided-image"].includes(sourceType), `${record.zoteroKey} needs a supported image source`);
   assert.match(image.sourceSha256, /^[a-f0-9]{64}$/, `${record.zoteroKey} needs its source hash`);

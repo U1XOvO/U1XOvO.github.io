@@ -24,7 +24,7 @@ const themes = [
   },
   {
     id: "protein-language-models",
-    sourceTag: "LLM",
+    sourceTag: "PLM",
     label: "Protein language models",
     tone: "blue",
     x: 82,

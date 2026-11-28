@@ -1528,6 +1528,19 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "to-love-ru",
+        "title": "To LOVEる -とらぶる-",
+        "firstReleased": "2008-04-04",
+        "firstReleasedSource": "https://www.production-ig.co.jp/xebec/anime/toloveru/timetable.html",
+        "firstReleasedNote": "テレビ第1期の第1話。4月3日25時55分の放送を日本の暦日に換算。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "pink",
+        "anilistId": 3455,
+        "image": "/images/anime/to-love-ru.png",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3455-oNiJmsZZTAAj.png",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "a-certain-magical-index",
         "title": "とある魔術の禁書目録シリーズ",
         "firstReleased": "2008-10-04",
@@ -1768,6 +1781,46 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "jojo-phantom-blood",
+        "title": "ジョジョの奇妙な冒険 ファントムブラッド",
+        "firstReleased": "2012-10-06",
+        "firstReleasedSource": "https://jojo-animation.com/fb_bt/onair/",
+        "firstReleasedNote": "2012年のテレビ版第1話。TOKYO MXの10月5日24時30分を日本の暦日に換算。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "pink",
+        "anilistId": 14719,
+        "image": "/images/anime/jojo-phantom-blood.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14719-VT5dRzTBSZ0w.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "jojo-battle-tendency",
+        "title": "ジョジョの奇妙な冒険 戦闘潮流",
+        "firstReleased": "2012-12-08",
+        "firstReleasedSource": "https://jojo-animation.com/fb_bt/",
+        "firstReleasedNote": "第2部はテレビ第1期の第10話「ニューヨークのジョジョ」から。12月7日深夜の放送を日本の暦日に換算。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "green",
+        "anilistId": 14719,
+        "image": "/images/anime/jojo-battle-tendency.jpg",
+        "coverSourceOverride": "https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/index/img_kv_02.jpg",
+        "coverSource": "https://jojo-portal.com/wp-content/themes/jojo-portal/1st/assets/images/common/index/img_kv_02.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "danganronpa-the-animation",
+        "title": "ダンガンロンパ 希望の学園と絶望の高校生 The Animation",
+        "firstReleased": "2013-06-23",
+        "firstReleasedSource": "https://nbcuni.co.jp/rondorobe/anime/danganronpa/news/hp0001/index00190000.html",
+        "firstReleasedNote": "第1話の劇場先行上映日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "purple",
+        "anilistId": 16592,
+        "image": "/images/anime/danganronpa-the-animation.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16592-mFn1gfMXlKtw.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "beyond-the-boundary",
         "title": "境界の彼方",
         "firstReleased": "2013-10-02",
@@ -1786,6 +1839,19 @@
         "image": "/images/anime/nisekoi.jpg",
         "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18897-G2Fx2ZACsXBU.jpg",
         "coverCheckedOn": "2026-08-22"
+      },
+      {
+        "id": "jojo-stardust-crusaders",
+        "title": "ジョジョの奇妙な冒険 スターダストクルセイダース",
+        "firstReleased": "2014-03-30",
+        "firstReleasedSource": "https://www.animatetimes.com/news/details.php?id=1396332237",
+        "firstReleasedNote": "2014年テレビ版の第1話・第2話の完成披露試写会。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "blue",
+        "anilistId": 20474,
+        "image": "/images/anime/jojo-stardust-crusaders.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20474-xuqem5GBlBtb.jpg",
+        "coverCheckedOn": "2026-11-28"
       },
       {
         "id": "no-game-no-life",
@@ -1848,6 +1914,19 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "ansatsu-kyoushitsu",
+        "title": "暗殺教室",
+        "firstReleased": "2015-01-10",
+        "firstReleasedSource": "https://www.ansatsu-anime.com/2014-2016/news/detail.php?id=1017824",
+        "firstReleasedNote": "テレビ第1期の第1話。1月9日26時の放送を日本の暦日に換算。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "green",
+        "anilistId": 20755,
+        "image": "/images/anime/ansatsu-kyoushitsu.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20755-dWrhs569YGUO.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "ranpo-kitan",
         "title": "乱歩奇譚 Game of Laplace",
         "firstReleased": "2015-07-02",
@@ -1906,6 +1985,18 @@
         "image": "/images/anime/konosuba.png",
         "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21202-mPOr80AEjUcZ.png",
         "coverCheckedOn": "2026-08-22"
+      },
+      {
+        "id": "jojo-diamond-is-unbreakable",
+        "title": "ジョジョの奇妙な冒険 ダイヤモンドは砕けない",
+        "firstReleased": "2016-04-02",
+        "firstReleasedSource": "https://anilist.co/anime/21450/",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "purple",
+        "anilistId": 21450,
+        "image": "/images/anime/jojo-diamond-is-unbreakable.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21450-D7XFwEQjZ5GA.jpg",
+        "coverCheckedOn": "2026-11-28"
       },
       {
         "id": "bungo-stray-dogs",
@@ -1969,6 +2060,18 @@
         "image": "/images/anime/gabriel-dropout.jpg",
         "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21878-rfzDjP2gjxGR.jpg",
         "coverCheckedOn": "2026-08-22"
+      },
+      {
+        "id": "one-room",
+        "title": "One Room",
+        "firstReleased": "2017-01-11",
+        "firstReleasedSource": "https://oneroom-anime.com/news/op1_yui/",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "green",
+        "anilistId": 97857,
+        "image": "/images/anime/one-room.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97857-ICKs86L2ymjU.jpg",
+        "coverCheckedOn": "2026-11-28"
       },
       {
         "id": "kakegurui",
@@ -2111,6 +2214,19 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "jojo-golden-wind",
+        "title": "ジョジョの奇妙な冒険 黄金の風",
+        "firstReleased": "2018-07-05",
+        "firstReleasedSource": "https://www.gigazine.net/news/20180705-jojo-gw-event/",
+        "firstReleasedNote": "東京で開催されたジャパンプレミアでの第1話上映日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "pink",
+        "anilistId": 102883,
+        "image": "/images/anime/jojo-golden-wind.png",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx102883-S9KzdMJhDswJ.png",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "angels-of-death",
         "title": "殺戮の天使",
         "firstReleased": "2018-07-06",
@@ -2201,6 +2317,31 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "munou-na-nana",
+        "title": "無能なナナ",
+        "firstReleased": "2020-09-06",
+        "firstReleasedSource": "https://munounanana.com/news/",
+        "firstReleasedNote": "ニコニコ生放送での第1話先行上映日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "pink",
+        "anilistId": 117343,
+        "image": "/images/anime/munou-na-nana.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx117343-NgCLZTaxallv.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "majo-no-tabitabi",
+        "title": "魔女の旅々",
+        "firstReleased": "2020-10-02",
+        "firstReleasedSource": "https://majotabi.jp/",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "purple",
+        "anilistId": 112609,
+        "image": "/images/anime/majo-no-tabitabi.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112609-hBCbnYlEHluz.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "fgo-camelot",
         "title": "劇場版 Fate/Grand Order -神聖円卓領域キャメロット-",
         "firstReleased": "2020-12-05",
@@ -2251,6 +2392,32 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "hanma-baki",
+        "title": "範馬刃牙",
+        "firstReleased": "2021-09-30",
+        "firstReleasedSource": "https://baki-anime.jp/3rd/hb/news/8679/",
+        "firstReleasedNote": "Netflixでの第1期配信日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "purple",
+        "anilistId": 124195,
+        "image": "/images/anime/hanma-baki.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124195-5Z1JSrRlbMRe.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "jojo-stone-ocean",
+        "title": "ジョジョの奇妙な冒険 ストーンオーシャン",
+        "firstReleased": "2021-12-01",
+        "firstReleasedSource": "https://www.youtube.com/watch?v=mgxDyrEnnoE",
+        "firstReleasedNote": "Netflixでの第1話から第12話の先行配信日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "green",
+        "anilistId": 131942,
+        "image": "/images/anime/jojo-stone-ocean.png",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131942-rermlZ9lplHX.png",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "summer-time-rendering",
         "title": "サマータイムレンダ",
         "firstReleased": "2022-04-14",
@@ -2259,6 +2426,32 @@
         "image": "/images/anime/summer-time-rendering.png",
         "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx129201-HJBauga2be8I.png",
         "coverCheckedOn": "2026-08-22"
+      },
+      {
+        "id": "lycoris-recoil",
+        "title": "リコリス・リコイル",
+        "firstReleased": "2022-06-12",
+        "firstReleasedSource": "https://lycoris-recoil.com/news/?id=60576",
+        "firstReleasedNote": "第1話から第3話までの劇場先行上映日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "pink",
+        "anilistId": 143270,
+        "image": "/images/anime/lycoris-recoil.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx143270-rfkyiYXhek5w.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "engage-kiss",
+        "title": "Engage Kiss",
+        "firstReleased": "2022-06-22",
+        "firstReleasedSource": "https://engage-kiss.com/special/report/",
+        "firstReleasedNote": "第1話・第2話の先行上映日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "pink",
+        "anilistId": 146625,
+        "image": "/images/anime/engage-kiss.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146625-DmXjpJ2y8fDn.jpg",
+        "coverCheckedOn": "2026-11-28"
       },
       {
         "id": "bocchi-the-rock",
@@ -2281,6 +2474,32 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "suzume-no-tojimari",
+        "title": "すずめの戸締まり",
+        "firstReleased": "2022-10-25",
+        "firstReleasedSource": "https://www.toho.co.jp/our-moments/2022/10/suzume-tojimari-movie-221025.html",
+        "firstReleasedNote": "東京国際フォーラムでの完成披露試写会。全国公開は11月11日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "blue",
+        "anilistId": 142770,
+        "image": "/images/anime/suzume-no-tojimari.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142770-dDaDIRnsv5jN.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "onimai",
+        "title": "お兄ちゃんはおしまい！",
+        "firstReleased": "2022-12-24",
+        "firstReleasedSource": "https://onimai.jp/news/20221215_01.html",
+        "firstReleasedNote": "ABEMAでの第1話先行配信日。テレビ放送は2023年1月5日開始。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "pink",
+        "anilistId": 147864,
+        "image": "/images/anime/onimai.png",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx147864-EBt29GeJ6G2P.png",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "fgo-fujimaru-ritsuka-wa-wakaranai",
         "title": "Fate/Grand Order 藤丸立香はわからない",
         "firstReleased": "2022-12-31",
@@ -2289,6 +2508,18 @@
         "image": "/images/anime/fgo-fujimaru-ritsuka-wa-wakaranai.jpg",
         "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx159569-7UanLTkqLJOy.jpg",
         "coverCheckedOn": "2026-08-22"
+      },
+      {
+        "id": "tengoku-daimakyou",
+        "title": "天国大魔境",
+        "firstReleased": "2023-04-01",
+        "firstReleasedSource": "https://tdm-anime.com/onair/",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "blue",
+        "anilistId": 155783,
+        "image": "/images/anime/tengoku-daimakyou.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx155783-YosKbsmZzuDE.jpg",
+        "coverCheckedOn": "2026-11-28"
       },
       {
         "id": "fate-strange-fake",
@@ -2301,6 +2532,31 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "kimitachi-wa-dou-ikiru-ka",
+        "title": "君たちはどう生きるか",
+        "firstReleased": "2023-07-14",
+        "firstReleasedSource": "https://www.ghibli.jp/works/kimitachi/",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "blue",
+        "anilistId": 109979,
+        "image": "/images/anime/kimitachi-wa-dou-ikiru-ka.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109979-BRHXpBkCw4oc.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "kusuriya-no-hitorigoto",
+        "title": "薬屋のひとりごと",
+        "firstReleased": "2023-10-01",
+        "firstReleasedSource": "https://kusuriyanohitorigoto.jp/season1/news/",
+        "firstReleasedNote": "第1期の第1話から第3話までの劇場先行上映日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "green",
+        "anilistId": 161645,
+        "image": "/images/anime/kusuriya-no-hitorigoto.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx161645-QLbzHXiYRgV2.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "solo-leveling",
         "title": "俺だけレベルアップな件",
         "firstReleased": "2024-01-06",
@@ -2309,6 +2565,19 @@
         "image": "/images/anime/solo-leveling.png",
         "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
         "coverCheckedOn": "2026-08-22"
+      },
+      {
+        "id": "look-back",
+        "title": "ルックバック",
+        "firstReleased": "2024-06-01",
+        "firstReleasedSource": "https://lookback-anime.com/news/detail/?id=1116705",
+        "firstReleasedNote": "完成披露試写会での上映日。全国公開は6月28日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "green",
+        "anilistId": 174788,
+        "image": "/images/anime/look-back.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx174788-9LsUnn0oEppv.jpg",
+        "coverCheckedOn": "2026-11-28"
       },
       {
         "id": "makeine",
@@ -2321,6 +2590,19 @@
         "coverCheckedOn": "2026-08-22"
       },
       {
+        "id": "sakamoto-days",
+        "title": "SAKAMOTO DAYS",
+        "firstReleased": "2025-01-05",
+        "firstReleasedSource": "https://sakamotodays.jp/news/?page=2",
+        "firstReleasedNote": "テレビ放送に先立つ先行上映会の開催日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "green",
+        "anilistId": 177709,
+        "image": "/images/anime/sakamoto-days.png",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177709-e5Qx6RlsBgD5.png",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
         "id": "summer-pockets",
         "title": "Summer Pockets",
         "firstReleased": "2025-04-07",
@@ -2329,6 +2611,71 @@
         "image": "/images/anime/summer-pockets.png",
         "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx143200-42OaDCS6VEy3.png",
         "coverCheckedOn": "2026-08-22"
+      },
+      {
+        "id": "takopii-no-genzai",
+        "title": "タコピーの原罪",
+        "firstReleased": "2025-05-20",
+        "firstReleasedSource": "https://www.tbs.co.jp/anime/takopi_project/series/news/news_20250530_01.html",
+        "firstReleasedNote": "池袋で開催された第1話の先行上映日。通常配信は6月28日開始。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "blue",
+        "anilistId": 185407,
+        "image": "/images/anime/takopii-no-genzai.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185407-7uzY4fA3hokP.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "nukitashi",
+        "title": "ぬきたし THE ANIMATION",
+        "firstReleased": "2025-06-22",
+        "firstReleasedSource": "https://nukiani.com/news.html",
+        "firstReleasedNote": "第1話から第3話までの劇場先行上映日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "blue",
+        "anilistId": 174188,
+        "image": "/images/anime/nukitashi.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx174188-fZg8iePD9Dca.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "shibou-yuugi-de-meshi-wo-kuu",
+        "title": "死亡遊戯で飯を食う。",
+        "firstReleased": "2025-12-20",
+        "firstReleasedSource": "https://shiboyugi-anime.com/news/index00300000.html",
+        "firstReleasedNote": "大阪・名古屋での第1話の先行上映日。テレビ放送は2026年1月7日開始。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "purple",
+        "anilistId": 180746,
+        "image": "/images/anime/shibou-yuugi-de-meshi-wo-kuu.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180746-eqDiHbzoHMFh.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "jojo-steel-ball-run",
+        "title": "スティール・ボール・ラン ジョジョの奇妙な冒険",
+        "firstReleased": "2026-03-19",
+        "firstReleasedSource": "https://jojo-portal.com/news/info/498/",
+        "firstReleasedNote": "Netflixでの1st STAGE配信日。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "blue",
+        "anilistId": 190327,
+        "image": "/images/anime/jojo-steel-ball-run.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx190327-riJNCFL7w9y4.jpg",
+        "coverCheckedOn": "2026-11-28"
+      },
+      {
+        "id": "kimi-ga-shinu-made-koi-wo-shitai",
+        "title": "きみが死ぬまで恋をしたい",
+        "firstReleased": "2026-06-21",
+        "firstReleasedSource": "https://www.kimishinu-anime.com/news/20260609_02.html",
+        "firstReleasedNote": "KADOKAWA Anime Channelでの第1話先行配信日。テレビ放送は7月7日開始。",
+        "metadataCheckedOn": "2026-11-28",
+        "tone": "pink",
+        "anilistId": 187260,
+        "image": "/images/anime/kimi-ga-shinu-made-koi-wo-shitai.jpg",
+        "coverSource": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx187260-WW5RBa5NINRP.jpg",
+        "coverCheckedOn": "2026-11-28"
       },
       {
         "id": "yanineko",

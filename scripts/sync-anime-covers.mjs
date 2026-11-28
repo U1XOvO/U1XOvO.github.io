@@ -96,8 +96,9 @@ async function fetchMedia(ids) {
 }
 
 const mediaById = new Map();
-for (let index = 0; index < works.length; index += 50) {
-  const media = await fetchMedia(works.slice(index, index + 50).map(({ anilistId }) => anilistId));
+const anilistIds = [...new Set(works.filter((work) => !work.coverSourceOverride).map((work) => work.anilistId))];
+for (let index = 0; index < anilistIds.length; index += 50) {
+  const media = await fetchMedia(anilistIds.slice(index, index + 50));
   for (const entry of media) mediaById.set(entry.id, entry);
 }
 
@@ -125,7 +126,7 @@ async function worker() {
     const work = works[nextIndex];
     nextIndex += 1;
     const media = mediaById.get(work.anilistId);
-    const source = media?.coverImage?.extraLarge || media?.coverImage?.large;
+    const source = work.coverSourceOverride || media?.coverImage?.extraLarge || media?.coverImage?.large;
     if (!source) {
       failures.push(`${work.id}: AniList did not provide a cover image`);
       continue;
@@ -135,7 +136,7 @@ async function worker() {
     const image = `/images/anime/${work.id}${extension}`;
     const destination = path.join(root, "public", image.slice(1));
     try {
-      if (await hasExistingCover(destination)) {
+      if (source === work.coverSource && await hasExistingCover(destination)) {
         skipped += 1;
       } else {
         const bytes = await requestWithRetry(source);
