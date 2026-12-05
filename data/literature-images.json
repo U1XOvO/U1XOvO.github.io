@@ -6559,6 +6559,174 @@
       "graphicalAbstractCheck": "Checked the attached article PDF for graphical-abstract markers and visually reviewed its opening page, last page and selected figure. No graphical abstract verified in that PDF. Publisher website not checked.",
       "width": 1100,
       "height": 855
+    },
+    "JXZFLWQW": {
+      "image": "/images/literature/jxzflwqw.webp",
+      "imageAlt": "Figure 1 from A general framework for modelling realistic protein evolution in time: Diagrams compare site-independent substitution models with PENT, which predicts transitions between full protein sequences.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s41586-026-11370-1",
+      "attachmentKey": "IYHLPCYM",
+      "sourceSha256": "a84605b6b65bb244a73ce429828ab9e299ab5721c00f6d5bef065be93542afdb",
+      "page": 2,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        110,
+        48,
+        493,
+        284
+      ],
+      "reviewedOn": "2026-12-05",
+      "graphicalAbstractCheck": "Searched the attached article PDF for graphical-abstract markers and visually reviewed the first page and Figure 1. No separate graphical abstract was identified in the PDF. Publisher website not checked.",
+      "width": 1100,
+      "height": 678
+    },
+    "895LAN3T": {
+      "image": "/images/literature/895lan3t.webp",
+      "imageAlt": "Figure 1 from BiomniBench: Process-level Evaluation of LLM Agents for Real-world Biomedical Research: Two workflow diagrams compare outcome-only scoring with a rubric that evaluates individual steps in a biomedical research agent trajectory.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.05.12.724604",
+      "attachmentKey": "RKJ32SAH",
+      "sourceSha256": "04c0ce9f210d6f1f35910e037b55e1cd412a355819c519eb3e84d6cc9b1f15c1",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        128,
+        94,
+        482,
+        359
+      ],
+      "reviewedOn": "2026-12-05",
+      "graphicalAbstractCheck": "Searched the attached article PDF for graphical-abstract markers and visually reviewed the first page and Figure 1. No separate graphical abstract was identified in the PDF. Publisher website not checked.",
+      "width": 1062,
+      "height": 795
+    },
+    "7XYC8LXU": {
+      "image": "/images/literature/7xyc8lxu.webp",
+      "imageAlt": "Figure 1 from Enzymado: Are Protein Language Models Getting Better at Enzyme Tasks?: An enzyme sequence, its properties and its language-model embedding illustrate the multi-property prediction tasks in Enzymado.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.11.26.769339",
+      "attachmentKey": "N647DED5",
+      "sourceSha256": "2fe18246639ddd6ce33257749117c04d0c41d604d388f0e0642a38b246ff0f23",
+      "page": 1,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        67,
+        507,
+        545,
+        677
+      ],
+      "reviewedOn": "2026-12-05",
+      "graphicalAbstractCheck": "Searched the attached article PDF for graphical-abstract markers and visually reviewed the first page and Figure 1. No separate graphical abstract was identified in the PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 391
+    },
+    "XJNB3X7P": {
+      "image": "/images/literature/xjnb3x7p.webp",
+      "imageAlt": "Graphical abstract from Evaluating the Generalizability of Machine-Learning-Guided Directed Evolution Across Protein Fitness Landscapes: A simulated directed-evolution campaign links 16 experimental protein fitness landscapes to model configurations and comparisons of experimental cost.",
+      "kind": "graphical-abstract",
+      "figureLabel": "Graphical abstract",
+      "sourceUrl": "https://doi.org/10.64898/2026.11.24.769005",
+      "attachmentKey": "AHM94HJ9",
+      "sourceSha256": "1b6087916232e65cfc58cc28d713b7887703f51abef1ed773a410bc7850e4631",
+      "page": 32,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        68,
+        91,
+        545,
+        339
+      ],
+      "reviewedOn": "2026-12-05",
+      "graphicalAbstractCheck": "The attached article PDF labels the graphic on page 32 as a TOC Figure. Visually reviewed the cover and the TOC figure. Publisher website not checked.",
+      "width": 1100,
+      "height": 572
+    },
+    "PXC8RZ6W": {
+      "image": "/images/literature/pxc8rz6w.webp",
+      "imageAlt": "Figure 1 from Generating proteins with computationally predicted functions and multiple states via multimodal diffusion: ProDiT overview with joint sequence and structure diffusion, plots comparing generation modes, and example protein structures.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.1038/s42256-026-01329-2",
+      "attachmentKey": "KLBHJ2XA",
+      "sourceSha256": "ad627149eb6fe8500e863f03bf2b4252672951a6fbca75bec03371333ef438e3",
+      "page": 3,
+      "pageSize": [
+        595.28,
+        790.87
+      ],
+      "crop": [
+        77,
+        52,
+        524,
+        549
+      ],
+      "reviewedOn": "2026-12-05",
+      "graphicalAbstractCheck": "Searched the attached article PDF for graphical-abstract markers and visually reviewed the first page and Figure 1. No separate graphical abstract was identified in the PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 1223
+    },
+    "ZGGN4I2F": {
+      "image": "/images/literature/zggn4i2f.webp",
+      "imageAlt": "Figure 1 from VibeProteinBench: An Evaluation Benchmark for Language-interfaced Vibe Protein Design: Three example queries illustrate the recognition, engineering and generation stages of VibeProteinBench.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.48550/arXiv.2605.10978",
+      "attachmentKey": "MWQ463AW",
+      "sourceSha256": "906705089434e94b0502f45bcec98b700726f37ebd8e6bb21ae8b9cd12550e6e",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        104,
+        77,
+        505,
+        211
+      ],
+      "reviewedOn": "2026-12-05",
+      "graphicalAbstractCheck": "Searched the attached article PDF for graphical-abstract markers and visually reviewed the first page and Figure 1. No separate graphical abstract was identified in the PDF. The attached arXiv abstract-page snapshot also had no graphical-abstract marker. Publisher website not checked.",
+      "width": 1099,
+      "height": 367
+    },
+    "5RTY8U8P": {
+      "image": "/images/literature/5rty8u8p.webp",
+      "imageAlt": "Figure 1 from Zero-burial background calibration improves zero-shot protein stability prediction across modeling paradigms: A heatmap of amino-acid prediction bias, zero-burial extrapolation plots and bars comparing errors after calibration.",
+      "kind": "figure-1",
+      "figureLabel": "Figure 1",
+      "sourceUrl": "https://doi.org/10.64898/2026.12.01.770148",
+      "attachmentKey": "X88GZCP8",
+      "sourceSha256": "5d3ee47236a26a0011458ac140576d247820f087ed5db3ffb8506ab882d6d18a",
+      "page": 2,
+      "pageSize": [
+        612.0,
+        792.0
+      ],
+      "crop": [
+        76,
+        303,
+        525,
+        605
+      ],
+      "reviewedOn": "2026-12-05",
+      "graphicalAbstractCheck": "Searched the attached article PDF for graphical-abstract markers and visually reviewed the first page and Figure 1. No separate graphical abstract was identified in the PDF. Publisher website not checked.",
+      "width": 1099,
+      "height": 739
     }
   }
 }

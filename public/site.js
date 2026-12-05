@@ -486,10 +486,28 @@ if (imageViewer) {
   const zoomOut = imageViewer.querySelector("[data-viewer-out]");
   const fit = imageViewer.querySelector("[data-viewer-fit]");
   const pointers = new Map();
-  let entries = [], index = 0, opener = null, generation = 0, frame = 0, closeTimer;
+  let entries = [], index = 0, opener = null, generation = 0, frame = 0;
   let scale = 1, x = 0, y = 0, width = 0, height = 0, areaWidth = 0, areaHeight = 0;
-  let gesture = null, backdropDown = false;
+  let gesture = null, backdropDown = false, dragGuardUntil = 0;
+  let supportsDisplayTransition;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const canTransitionDisplay = () => {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) return false;
+    const probe = document.createElement("div");
+    probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = "none";
+    supportsDisplayTransition = getComputedStyle(probe).display === "block";
+    probe.remove();
+    return supportsDisplayTransition;
+  };
+  const supportsTopLayerExit = () => Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+  const outsideDialog = (event) => {
+    const rect = imageViewer.getBoundingClientRect();
+    return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+  };
 
   // Pointer moves only update a single composited image; no layout reads in this path.
   const paint = () => {
@@ -563,11 +581,21 @@ if (imageViewer) {
     const updated = clamp(index + step, 0, entries.length - 1);
     if (updated !== index) { index = updated; show(); }
   };
-  const close = () => {
-    if (!imageViewer.open || imageViewer.classList.contains("is-closing")) return;
-    if (reduceMotion.matches) { imageViewer.close(); return; }
-    imageViewer.classList.add("is-closing");
-    closeTimer = setTimeout(() => imageViewer.close(), 120);
+  const close = async () => {
+    if (!imageViewer.open || imageViewer.hasAttribute("data-closing")) return;
+    if (!reduceMotion.matches && !supportsTopLayerExit()) {
+      imageViewer.setAttribute("data-closing", "");
+      const animations = typeof imageViewer.getAnimations === "function" ? imageViewer.getAnimations({ subtree: true }) : [];
+      if (animations.length) {
+        await Promise.race([
+          Promise.allSettled(animations.map((animation) => animation.finished)),
+          new Promise((resolve) => setTimeout(resolve, 260))
+        ]);
+      }
+      if (!imageViewer.hasAttribute("data-closing")) return;
+      imageViewer.removeAttribute("data-closing");
+    }
+    if (imageViewer.open) imageViewer.close();
   };
   list.addEventListener("click", (event) => {
     const button = event.target.closest("[data-reading-image]");
@@ -576,15 +604,22 @@ if (imageViewer) {
     index = entries.indexOf(button);
     if (index < 0) return;
     opener = button;
-    imageViewer.classList.remove("is-closing");
-    document.documentElement.classList.add("image-viewer-open");
+    imageViewer.removeAttribute("data-closing");
     imageViewer.showModal();
     show();
   });
-  closeButton.addEventListener("click", close);
-  imageViewer.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
+  closeButton.addEventListener("click", () => { close(); });
+  imageViewer.addEventListener("cancel", (event) => {
+    if (performance.now() < dragGuardUntil) {
+      event.preventDefault();
+      return;
+    }
+    if (!reduceMotion.matches && !supportsTopLayerExit()) {
+      event.preventDefault();
+      close();
+    }
+  });
   imageViewer.addEventListener("close", () => {
-    clearTimeout(closeTimer);
     ++generation;
     cancelAnimationFrame(frame);
     frame = 0;
@@ -592,13 +627,25 @@ if (imageViewer) {
     gesture = null;
     image.hidden = true;
     image.removeAttribute("src");
-    imageViewer.classList.remove("is-closing");
-    document.documentElement.classList.remove("image-viewer-open");
+    imageViewer.removeAttribute("data-closing");
+    imageViewer.returnValue = "";
     opener?.focus({ preventScroll: true });
   });
-  // Require both ends of a click on the backdrop; finishing an image drag never closes it.
-  imageViewer.addEventListener("pointerdown", (event) => { backdropDown = event.target === imageViewer; });
-  imageViewer.addEventListener("click", (event) => { if (event.target === imageViewer && backdropDown) close(); });
+  // Fallback for browsers without native dialog[closedby="any"] (e.g., Safari);
+  // require both press and release outside the dialog so image drags never dismiss.
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    imageViewer.addEventListener("pointerdown", (event) => {
+      backdropDown = event.target === imageViewer && outsideDialog(event);
+    });
+    imageViewer.addEventListener("pointerup", (event) => {
+      if (backdropDown && event.target === imageViewer && outsideDialog(event) && performance.now() >= dragGuardUntil) {
+        backdropDown = false;
+        close();
+      } else {
+        backdropDown = false;
+      }
+    });
+  }
   previous.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
   zoomIn.addEventListener("click", () => zoom(scale * 1.4));
@@ -607,6 +654,7 @@ if (imageViewer) {
   imageViewer.addEventListener("keydown", (event) => {
     if (event.key === "Tab") {
       const buttons = [...imageViewer.querySelectorAll("button:not(:disabled)")];
+      if (!buttons.length) return;
       const target = event.shiftKey ? buttons.at(-1) : buttons[0];
       if (document.activeElement === (event.shiftKey ? buttons[0] : buttons.at(-1))) {
         event.preventDefault();
@@ -659,6 +707,7 @@ if (imageViewer) {
   });
   const endPointer = (event) => {
     if (!pointers.delete(event.pointerId)) return;
+    dragGuardUntil = performance.now() + 120;
     startGesture();
     if (!pointers.size) stage.classList.remove("is-dragging");
   };
@@ -1177,25 +1226,19 @@ if (workTriptych) {
   });
 }
 
-// Homepage Scroll Progress Bar, 4-Act Chapter Rail & Scroll-Scrub Depth
+// Homepage Scroll Progress (native CSS scroll-timeline fallback) & Scroll-Scrub Depth
 if (document.body.classList.contains("page-home")) {
   const scrollBarFill = document.querySelector("[data-home-scroll-bar]");
-  const chapterRailFill = document.querySelector("[data-chapter-fill]");
-  const chapterSections = [...document.querySelectorAll("[data-home-chapter]")];
-  const railLinks = [...document.querySelectorAll("[data-chapter-target]")];
   const scrubSections = [...document.querySelectorAll("[data-scroll-scrub]")];
+  const nativeScrollTimeline = Boolean(window.CSS?.supports?.("animation-timeline", "scroll()"));
   let scrollFrame = 0, metricsDirty = true;
   let maxScroll = 1, viewH = innerHeight;
-  let lastProgressText = "", lastActiveChapterId = null;
-  let chapterOffsets = [], scrubOffsets = [];
+  let lastProgressText = "";
+  let scrubOffsets = [];
 
   const measureHomeScroll = () => {
     viewH = innerHeight;
     maxScroll = Math.max(1, document.documentElement.scrollHeight - viewH);
-    chapterOffsets = chapterSections.map((section) => ({
-      id: section.dataset.homeChapter,
-      top: section.getBoundingClientRect().top + scrollY
-    }));
     scrubOffsets = scrubSections.map((section) => {
       const rect = section.getBoundingClientRect();
       return { node: section, top: rect.top + scrollY, height: rect.height, lastValue: "" };
@@ -1208,31 +1251,11 @@ if (document.body.classList.contains("page-home")) {
     if (!enhancementsActive) return;
     if (metricsDirty) measureHomeScroll();
     const y = scrollY;
-    const progress = Math.max(0, Math.min(1, y / maxScroll));
-    const progressText = progress.toFixed(4);
-    // Write directly to the two leaf progress indicators instead of documentElement,
-    // avoiding full-document inherited custom property invalidation on every scroll frame.
-    if (progressText !== lastProgressText) {
-      lastProgressText = progressText;
-      if (scrollBarFill) scrollBarFill.style.transform = `scaleX(${progressText})`;
-      if (chapterRailFill) chapterRailFill.style.transform = `scaleY(${progressText})`;
-    }
-
-    if (chapterOffsets.length && railLinks.length) {
-      const triggerLine = y + viewH * 0.36;
-      let activeId = chapterOffsets[0].id;
-      for (const item of chapterOffsets) {
-        if (item.top <= triggerLine) activeId = item.id;
-      }
-      if (y >= maxScroll - 8) activeId = chapterOffsets.at(-1).id;
-      if (activeId !== lastActiveChapterId) {
-        lastActiveChapterId = activeId;
-        railLinks.forEach((link) => {
-          const active = link.dataset.chapterTarget === activeId;
-          link.classList.toggle("is-active", active);
-          if (active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
+    if (!nativeScrollTimeline && scrollBarFill) {
+      const progressText = Math.max(0, Math.min(1, y / maxScroll)).toFixed(4);
+      if (progressText !== lastProgressText) {
+        lastProgressText = progressText;
+        scrollBarFill.style.transform = `scaleX(${progressText})`;
       }
     }
 

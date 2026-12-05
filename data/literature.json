@@ -3,10 +3,10 @@
     "provider": "Zotero",
     "collection": "AI+Protein",
     "collectionKey": "DEMEZICD",
-    "snapshotDate": "2026-11-28",
-    "collectionVersion": "768",
-    "totalItems": 283,
-    "includedItems": 272,
+    "snapshotDate": "2026-12-05",
+    "collectionVersion": "927",
+    "totalItems": 290,
+    "includedItems": 279,
     "excludedReviewCount": 11,
     "exclusionRule": "Exclude records carrying the Zotero tag “Review”.",
     "excludedReviewKeys": [
@@ -37,7 +37,7 @@
       "y": 50,
       "mobileX": 50,
       "mobileY": 10,
-      "count": 272
+      "count": 279
     },
     {
       "id": "kinetic-prediction",
@@ -70,7 +70,7 @@
       "y": 76,
       "mobileX": 27,
       "mobileY": 59,
-      "count": 56
+      "count": 59
     },
     {
       "id": "de-novo-design",
@@ -81,7 +81,7 @@
       "y": 86,
       "mobileX": 73,
       "mobileY": 59,
-      "count": 32
+      "count": 33
     },
     {
       "id": "enzyme-discovery",
@@ -92,7 +92,7 @@
       "y": 76,
       "mobileX": 27,
       "mobileY": 84,
-      "count": 37
+      "count": 38
     },
     {
       "id": "agent",
@@ -103,7 +103,7 @@
       "y": 14,
       "mobileX": 73,
       "mobileY": 84,
-      "count": 40
+      "count": 42
     }
   ],
   "edges": [
@@ -123,25 +123,25 @@
       "source": "all",
       "target": "directed-evolution",
       "relation": "collection topic",
-      "count": 56
+      "count": 59
     },
     {
       "source": "all",
       "target": "de-novo-design",
       "relation": "collection topic",
-      "count": 32
+      "count": 33
     },
     {
       "source": "all",
       "target": "enzyme-discovery",
       "relation": "collection topic",
-      "count": 37
+      "count": 38
     },
     {
       "source": "all",
       "target": "agent",
       "relation": "collection topic",
-      "count": 40
+      "count": 42
     }
   ],
   "records": [
@@ -175,6 +175,37 @@
         "prediction",
         "Protein engineering",
         "Sequence-based features"
+      ]
+    },
+    {
+      "id": "zotero-jxzflwqw",
+      "zoteroKey": "JXZFLWQW",
+      "itemType": "journalArticle",
+      "title": "A general framework for modelling realistic protein evolution in time",
+      "date": "2026-12-02",
+      "year": "2026",
+      "authors": [
+        "Antoine Koehl",
+        "Sebastian Prillo",
+        "Yufan Cao",
+        "Matthew Liu",
+        "Junhao Xiong",
+        "Lillian Weng",
+        "David F. Savage",
+        "Yun S. Song"
+      ],
+      "venue": "Nature",
+      "doi": "10.1038/s41586-026-11370-1",
+      "url": "https://doi.org/10.1038/s41586-026-11370-1",
+      "theme": "enzyme-discovery",
+      "topics": [
+        "enzyme-discovery"
+      ],
+      "tags": [
+        "Discovery",
+        "Machine learning",
+        "Molecular evolution",
+        "Protein design"
       ]
     },
     {
@@ -482,9 +513,9 @@
         "directed-evolution"
       ],
       "tags": [
+        "DE",
         "Biocatalysis",
-        "Biosynthesis",
-        "DE"
+        "Biosynthesis"
       ]
     },
     {
@@ -1181,6 +1212,50 @@
       ]
     },
     {
+      "id": "zotero-895lan3t",
+      "zoteroKey": "895LAN3T",
+      "itemType": "preprint",
+      "title": "BiomniBench: Process-level Evaluation of LLM Agents for Real-world Biomedical Research",
+      "date": "2026-05-18",
+      "year": "2026",
+      "authors": [
+        "Yuanhao Qu",
+        "Yingzhou Lu",
+        "Xinming Tu",
+        "Serena Zhang",
+        "Tianwei She",
+        "Alexander Glenn Shaw",
+        "Jou-Ho Shih",
+        "Bingqing Zhao",
+        "Minjie Shen",
+        "Haochen Yang",
+        "Jielin Yan",
+        "Rongchuan Zhang",
+        "Xinze Wu",
+        "Tingting Li",
+        "Bin Zhou",
+        "Ning Wang",
+        "Adam Ma",
+        "Le Cong",
+        "Xiaobo Hu",
+        "Yuan Jiang",
+        "Jiayun Dong",
+        "Tao Peng",
+        "Jure Leskovec",
+        "Kexin Huang"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.05.12.724604",
+      "url": "https://doi.org/10.64898/2026.05.12.724604",
+      "theme": "agent",
+      "topics": [
+        "agent"
+      ],
+      "tags": [
+        "AGENT"
+      ]
+    },
+    {
       "id": "zotero-zf6mvk76",
       "zoteroKey": "ZF6MVK76",
       "itemType": "preprint",
@@ -1774,8 +1849,8 @@
       ],
       "tags": [
         "Denovo",
-        "Proteases",
-        "Protein design"
+        "Protein design",
+        "Proteases"
       ]
     },
     {
@@ -2251,6 +2326,35 @@
       ]
     },
     {
+      "id": "zotero-7xyc8lxu",
+      "zoteroKey": "7XYC8LXU",
+      "itemType": "preprint",
+      "title": "Enzymado: Are Protein Language Models Getting Better at Enzyme Tasks?",
+      "date": "2026-11-28",
+      "year": "2026",
+      "authors": [
+        "Jose Manuel Barraza Chavez",
+        "Ricardo Almada Monter",
+        "William Chau",
+        "Rana A. Barghout",
+        "Aziz Abdur Rakib",
+        "Maxim Kirby",
+        "Radhakrishnan Mahadevan",
+        "Adrian Jinich",
+        "Benjamin Sanchez-Lengeling"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.11.26.769339",
+      "url": "https://doi.org/10.64898/2026.11.26.769339",
+      "theme": "protein-language-models",
+      "topics": [
+        "protein-language-models"
+      ],
+      "tags": [
+        "PLM"
+      ]
+    },
+    {
       "id": "zotero-a8pexhay",
       "zoteroKey": "A8PEXHAY",
       "itemType": "journalArticle",
@@ -2428,6 +2532,29 @@
       ]
     },
     {
+      "id": "zotero-xjnb3x7p",
+      "zoteroKey": "XJNB3X7P",
+      "itemType": "preprint",
+      "title": "Evaluating the Generalizability of Machine-Learning-Guided Directed Evolution Across Protein Fitness Landscapes",
+      "date": "2026-11-25",
+      "year": "2026",
+      "authors": [
+        "Rajarshi SinhaRoy",
+        "Alexander Tauber",
+        "Georg Künze"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.11.24.769005",
+      "url": "https://doi.org/10.64898/2026.11.24.769005",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
+      ]
+    },
+    {
       "id": "zotero-ssjtvkze",
       "zoteroKey": "SSJTVKZE",
       "itemType": "preprint",
@@ -2506,13 +2633,13 @@
         "protein-language-models"
       ],
       "tags": [
-        "artificial intelligence",
         "deep learning",
-        "evolutionary biology",
         "machine learning",
-        "neural networks",
         "PLM",
         "protein engineering",
+        "artificial intelligence",
+        "evolutionary biology",
+        "neural networks",
         "protein evolution",
         "protein language modeling",
         "protein-protein interactions",
@@ -2774,6 +2901,37 @@
       ],
       "tags": [
         "Predict Kinetic"
+      ]
+    },
+    {
+      "id": "zotero-pxc8rz6w",
+      "zoteroKey": "PXC8RZ6W",
+      "itemType": "journalArticle",
+      "title": "Generating proteins with computationally predicted functions and multiple states via multimodal diffusion",
+      "date": "2026-11",
+      "year": "2026",
+      "authors": [
+        "Bowen Jing",
+        "Anna Sappington",
+        "Mihir Bafna",
+        "Ravi Shah",
+        "Adrina Tang",
+        "Rohith Krishna",
+        "Adam Klivans",
+        "Daniel J. Diaz",
+        "Bonnie Berger"
+      ],
+      "venue": "Nature Machine Intelligence",
+      "doi": "10.1038/s42256-026-01329-2",
+      "url": "https://doi.org/10.1038/s42256-026-01329-2",
+      "theme": "de-novo-design",
+      "topics": [
+        "de-novo-design"
+      ],
+      "tags": [
+        "Denovo",
+        "Machine learning",
+        "Protein design"
       ]
     },
     {
@@ -3229,8 +3387,8 @@
         "de-novo-design"
       ],
       "tags": [
-        "Computer Science - Machine Learning",
         "Denovo",
+        "Computer Science - Machine Learning",
         "Quantitative Biology - Quantitative Methods"
       ]
     },
@@ -3392,15 +3550,15 @@
       "venue": "arXiv",
       "doi": "10.48550/arXiv.2610.07607",
       "url": "https://doi.org/10.48550/arXiv.2610.07607",
-      "theme": "protein-language-models",
+      "theme": "directed-evolution",
       "topics": [
-        "protein-language-models"
+        "directed-evolution"
       ],
       "tags": [
+        "DE",
         "Computer Science - Artificial Intelligence",
         "Computer Science - Machine Learning",
-        "Quantitative Biology - Quantitative Methods",
-        "PLM"
+        "Quantitative Biology - Quantitative Methods"
       ]
     },
     {
@@ -3480,10 +3638,10 @@
         "directed-evolution"
       ],
       "tags": [
-        "asymmetric synthesis",
-        "biocatalysis",
         "DE",
         "machine learning",
+        "asymmetric synthesis",
+        "biocatalysis",
         "organofluorine chemistry",
         "photoenzymes"
       ]
@@ -4759,6 +4917,69 @@
       ]
     },
     {
+      "id": "zotero-zggn4i2f",
+      "zoteroKey": "ZGGN4I2F",
+      "itemType": "preprint",
+      "title": "VibeProteinBench: An Evaluation Benchmark for Language-interfaced Vibe Protein Design",
+      "date": "2026-09-26",
+      "year": "2026",
+      "authors": [
+        "Hyunjin Seo",
+        "Hongjoon Ahn",
+        "Jimin Park",
+        "Sungjun Han",
+        "Gyubok Lee",
+        "Soojung Yang",
+        "Cheng-Hao Liu",
+        "Joseph S. Brown",
+        "Leo Chen",
+        "Gina El Nesr",
+        "Feyisayo Eweje",
+        "Sarah Gurev",
+        "Hyejin Lee",
+        "Junlang Liu",
+        "Zhihui Qi",
+        "Gyu Rie Lee",
+        "Sungsoo Ahn",
+        "Jamin Shin",
+        "Sangwon Jung"
+      ],
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2605.10978",
+      "url": "https://doi.org/10.48550/arXiv.2605.10978",
+      "theme": "agent",
+      "topics": [
+        "agent"
+      ],
+      "tags": [
+        "AGENT",
+        "Quantitative Biology - Quantitative Methods"
+      ]
+    },
+    {
+      "id": "zotero-5rty8u8p",
+      "zoteroKey": "5RTY8U8P",
+      "itemType": "preprint",
+      "title": "Zero-burial background calibration improves zero-shot protein stability prediction across modeling paradigms",
+      "date": "2026-12-02",
+      "year": "2026",
+      "authors": [
+        "Yijie Ren",
+        "Zhenya Chen",
+        "Yi-Xin Huo"
+      ],
+      "venue": "bioRxiv",
+      "doi": "10.64898/2026.12.01.770148",
+      "url": "https://doi.org/10.64898/2026.12.01.770148",
+      "theme": "directed-evolution",
+      "topics": [
+        "directed-evolution"
+      ],
+      "tags": [
+        "DE"
+      ]
+    },
+    {
       "id": "zotero-s2wntqis",
       "zoteroKey": "S2WNTQIS",
       "itemType": "journalArticle",
@@ -5137,8 +5358,8 @@
         "agent"
       ],
       "tags": [
-        "AGENT",
         "Computer Science - Artificial Intelligence",
+        "AGENT",
         "Quantitative Biology - Quantitative Methods"
       ]
     },
@@ -5374,11 +5595,11 @@
         "de-novo-design"
       ],
       "tags": [
-        "Biocatalysis",
         "Denovo",
+        "Protein design",
+        "Biocatalysis",
         "Metals",
-        "Organic chemistry",
-        "Protein design"
+        "Organic chemistry"
       ]
     },
     {
@@ -5498,11 +5719,11 @@
         "directed-evolution"
       ],
       "tags": [
-        "active learning",
         "DE",
         "enzyme engineering",
-        "high-throughput screening",
         "machine learning",
+        "active learning",
+        "high-throughput screening",
         "protein engineering"
       ]
     },
@@ -5620,13 +5841,13 @@
         "directed-evolution"
       ],
       "tags": [
-        "combinatorial mutagenesis",
         "DE",
-        "directed evolution",
-        "epistasis",
         "fitness prediction",
         "machine learning",
+        "epistasis",
         "protein engineering",
+        "combinatorial mutagenesis",
+        "directed evolution",
         "zero-shot predictor"
       ]
     },
@@ -5837,9 +6058,9 @@
         "protein-language-models"
       ],
       "tags": [
+        "Software",
         "PLM",
-        "Protein analysis",
-        "Software"
+        "Protein analysis"
       ]
     },
     {
@@ -6290,12 +6511,12 @@
         "agent"
       ],
       "tags": [
-        "AGENT",
-        "Computational platforms and environments",
-        "Computational science",
-        "Data mining",
         "Machine learning",
-        "Software"
+        "Software",
+        "Computational science",
+        "Computational platforms and environments",
+        "AGENT",
+        "Data mining"
       ]
     },
     {
@@ -6369,8 +6590,8 @@
         "directed-evolution"
       ],
       "tags": [
-        "Computer Science - Machine Learning",
         "DE",
+        "Computer Science - Machine Learning",
         "Quantitative Biology - Biomolecules"
       ]
     },
@@ -6665,10 +6886,10 @@
       ],
       "tags": [
         "Denovo",
-        "Drug discovery",
         "Machine learning",
+        "Structural biology",
         "Protein structure predictions",
-        "Structural biology"
+        "Drug discovery"
       ]
     },
     {
@@ -6694,11 +6915,11 @@
         "enzyme-discovery"
       ],
       "tags": [
-        "Bioinformatics",
         "Computational models",
-        "Discovery",
         "Machine learning",
-        "Protein function predictions"
+        "Protein function predictions",
+        "Bioinformatics",
+        "Discovery"
       ]
     },
     {
@@ -6856,8 +7077,8 @@
       ],
       "tags": [
         "Computer Science - Machine Learning",
-        "PLM",
-        "Quantitative Biology - Quantitative Methods"
+        "Quantitative Biology - Quantitative Methods",
+        "PLM"
       ]
     },
     {
@@ -6881,12 +7102,12 @@
         "de-novo-design"
       ],
       "tags": [
-        "Cheminformatics",
-        "Computational chemistry",
-        "Computer science",
         "Denovo",
+        "Machine learning",
         "Drug discovery",
-        "Machine learning"
+        "Computer science",
+        "Cheminformatics",
+        "Computational chemistry"
       ]
     },
     {
@@ -7387,10 +7608,10 @@
       ],
       "tags": [
         "Computer Science - Artificial Intelligence",
-        "Computer Science - Computational Engineering, Finance, and Science",
         "Computer Science - Machine Learning",
         "Discovery",
-        "Quantitative Biology - Quantitative Methods"
+        "Quantitative Biology - Quantitative Methods",
+        "Computer Science - Computational Engineering, Finance, and Science"
       ]
     },
     {
@@ -7634,11 +7855,11 @@
         "enzyme-discovery"
       ],
       "tags": [
+        "Discovery",
         "base editing",
         "context preference",
         "Ddd",
         "deaminase",
-        "Discovery",
         "protein classification",
         "Sdd",
         "specificity",
@@ -7810,11 +8031,11 @@
         "enzyme-discovery"
       ],
       "tags": [
+        "prediction",
         "Discovery",
         "function",
         "learning",
         "neural network",
-        "prediction",
         "protein"
       ]
     },
