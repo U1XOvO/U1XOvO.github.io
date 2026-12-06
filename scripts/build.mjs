@@ -150,7 +150,7 @@ function layout({ title, description, pathname, content, pageClass = "", languag
         <a class="footer-github" href="${escapeHtml(profile.github)}" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
-    <script type="module" src="/site.js"></script>${pageClass === "page-home" ? `\n    <script type="module" src="/overture.js"></script>` : ""}${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
+    <script type="module" src="/site.js"></script>${pageClass === "page-home" ? `\n    <script type="module" src="/hero-stage.js"></script>\n    <script type="module" src="/overture.js"></script>` : ""}${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
   </body>
 </html>`;
 }
@@ -226,35 +226,56 @@ const home = layout({
       <button class="overture-skip" type="button" data-overture-skip aria-label="Skip intro animation">Skip <span aria-hidden="true">✦</span></button>
     </div>
     <div class="home-scroll-bar" aria-hidden="true"><span data-home-scroll-bar></span></div>
-    <div class="hero-scroll" data-hero-scroll data-section-ambiance="mint" data-home-chapter="hero">
-    <section class="home-profile editorial-hero shell" id="hero-stage" data-hero-playground data-glass-lab aria-labelledby="profile-title">
-      <div class="lab-ribbon lab-ribbon-back" aria-hidden="true"><img src="/images/lab-ribbon-back.svg" alt="" width="1400" height="850" decoding="async" fetchpriority="high"></div>
-      <div class="lab-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="hero-pedestal" aria-hidden="true">
-        <span class="pedestal-ring pedestal-ring-outer"></span>
-        <span class="pedestal-ring pedestal-ring-inner"></span>
-        <span class="pedestal-glow"></span>
+    <div class="hero-scroll" data-hero-scroll data-glass-lab data-section-ambiance="mint" data-home-chapter="hero">
+      <div class="hero-field-backdrop" aria-hidden="true">
+        <span class="hero-caustic-wash hero-caustic-wash-a"></span>
+        <span class="hero-caustic-wash hero-caustic-wash-b"></span>
+        <canvas class="hero-kinetic-canvas" data-hero-canvas></canvas>
       </div>
-      <div class="hero-copy">
-        <h1 class="hero-title" id="profile-title" aria-label="${escapeHtml(researchWords.join(" "))}">${researchHeading}</h1>
-      </div>
-      <div class="lab-ribbon lab-ribbon-front" aria-hidden="true"><img src="/images/lab-ribbon-front.svg" alt="" width="1400" height="850" decoding="async"></div>
-      <svg class="lab-energy" viewBox="0 0 1400 850" preserveAspectRatio="none" fill="none" aria-hidden="true"><path data-lab-pulse pathLength="1" d="M-80 642C180 750 353 611 473 343C590 82 802 56 972 207C1140 356 1110 532 963 570C806 610 690 465 810 333C921 212 1178 208 1490 294"/></svg>
-      <button class="hero-mascot" type="button" data-hero-remix aria-label="${escapeHtml(profile.heroMascot.interactionLabel)}" title="${escapeHtml(profile.heroMascot.interactionLabel)}" disabled>${heroMascot}</button>
-      <p class="sr-only" data-lab-status role="status"></p>
-      <aside class="profile-information hero-profile" data-spotlight data-tilt-card>
-        <span class="holo-glare" aria-hidden="true"></span>
-        <a class="hero-avatar" href="${escapeHtml(profile.github)}" rel="noreferrer" aria-label="Open ${escapeHtml(profile.handle)} on GitHub">${optionalOptimizedPicture(profile.avatar, `<img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.avatarAlt)}" width="1149" height="1149" fetchpriority="high" decoding="async">`)}</a>
-        <div class="profile-details-group">
-          <div class="identity-copy"><strong>${escapeHtml(profileValues.Name || profile.name)}</strong><span>${escapeHtml(profileValues.Affiliation || "Affiliation to be added")}</span></div>
-          <div class="profile-meta-list">
-            ${profileValues.Location ? `<p class="profile-location">${escapeHtml(profileValues.Location)}</p>` : ""}
-            ${contactEmail ? `<p class="profile-email">email: ${escapeHtml(contactEmail)}</p>` : ""}
+      <section class="home-profile editorial-hero shell" id="hero-stage" data-hero-playground aria-labelledby="profile-title">
+        <div class="hero-identity-column">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="profile-title" aria-label="${escapeHtml(researchWords.join(" "))}">${researchHeading}</h1>
           </div>
+          <aside class="profile-information hero-profile" data-spotlight data-tilt-card>
+            <span class="holo-glare" aria-hidden="true"></span>
+            <a class="hero-avatar" href="${escapeHtml(profile.github)}" rel="noreferrer" aria-label="Open ${escapeHtml(profile.handle)} on GitHub">${optionalOptimizedPicture(profile.avatar, `<img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.avatarAlt)}" width="1149" height="1149" fetchpriority="high" decoding="async">`)}</a>
+            <div class="profile-details-group">
+              <div class="identity-copy"><strong>${escapeHtml(profileValues.Name || profile.name)}</strong><span>${escapeHtml(profileValues.Affiliation || "Affiliation to be added")}</span></div>
+              <div class="profile-meta-list">
+                ${profileValues.Location ? `<p class="profile-location">${escapeHtml(profileValues.Location)}</p>` : ""}
+                ${contactEmail ? `<p class="profile-email">email: ${escapeHtml(contactEmail)}</p>` : ""}
+              </div>
+            </div>
+          </aside>
         </div>
-      </aside>
-    </section>
-    <div class="lab-growth" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M850-20C850 90 500 15 500 150"/><path d="M874-20C874 114 524 39 524 150"/></svg><span></span></div>
+        <div class="hero-showcase-column">
+          <div class="hero-observatory-halo" aria-hidden="true">
+            <span class="halo-arc halo-arc-outer"></span>
+            <span class="halo-arc halo-arc-inner"></span>
+            <span class="halo-lens-glow"></span>
+          </div>
+          <div class="hero-pedestal" aria-hidden="true">
+            <span class="pedestal-pulse" data-pedestal-pulse></span>
+            <span class="pedestal-ring pedestal-ring-outer"></span>
+            <span class="pedestal-ring pedestal-ring-inner"></span>
+            <span class="pedestal-shadow"></span>
+          </div>
+          <button class="hero-mascot" type="button" data-hero-remix aria-label="${escapeHtml(profile.heroMascot.interactionLabel)}" disabled>
+            ${heroMascot}
+            <span class="hero-mascot-cue" aria-hidden="true">
+              <span class="mascot-cue-glyph">✦</span>
+              <span class="mascot-cue-text">${escapeHtml(profile.heroMascot.interactionLabel)}</span>
+            </span>
+          </button>
+        </div>
+        <button class="hero-motion-toggle" type="button" data-hero-motion-toggle aria-label="Pause background animation" title="Pause background animation">
+          <span class="motion-toggle-icon" aria-hidden="true"></span>
+          <span class="motion-toggle-text" data-motion-toggle-label>Pause</span>
+        </button>
+        <p class="sr-only" data-lab-status role="status"></p>
+      </section>
+      <div class="hero-horizon" aria-hidden="true"><span class="hero-horizon-node"></span></div>
     </div>
     <section class="home-work shell" id="home-work-section" aria-labelledby="home-work-title" data-section-ambiance="pink" data-home-chapter="work">
       <div class="section-heading editorial-section-heading">

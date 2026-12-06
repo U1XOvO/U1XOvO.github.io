@@ -195,7 +195,7 @@ if (heroPlayground) {
       { transform: "translateY(2px) rotate(0)", offset: .68 },
       { transform: "translateY(0) rotate(0)" }
     ], { duration: 680, delay: index * 26, easing: "cubic-bezier(.22,1,.36,1)" }));
-    if (!heroPlayground.hasAttribute("data-glass-lab")) {
+    if (!heroPlayground.closest("[data-glass-lab]")) {
       const arrivals = arrivalAnimations();
       arrivals.forEach((animation) => { animation.currentTime = 0; animation.play(); });
       if (!arrivals.length) animations.push(mascot.animate([
@@ -222,157 +222,170 @@ if (heroPlayground) {
   updateMotion();
 }
 
-// A bounded, event-driven scene: no idle rendering loop or layout reads on move/scroll.
+// Optical Molecular Lattice Hero choreography: coordinates mascot activation,
+// pedestal pulse rings, observatory halo flare, and gentle scroll-depth drift.
 const glassLab = document.querySelector("[data-glass-lab]");
 if (glassLab) {
   const trigger = glassLab.querySelector("[data-hero-remix]");
   const character = glassLab.querySelector("[data-mascot-entry]");
   const heroCopyNode = glassLab.querySelector(".hero-copy");
-  const pulse = glassLab.querySelector("[data-lab-pulse]");
-  const front = glassLab.querySelector(".lab-ribbon-front");
-  const ribbonLayers = [glassLab.querySelector(".lab-ribbon-back"), front, glassLab.querySelector(".lab-energy")].filter(Boolean);
-  const orbit = glassLab.querySelector(".lab-orbit");
+  const pedestalPulse = glassLab.querySelector("[data-pedestal-pulse]");
+  const haloGlow = glassLab.querySelector(".halo-lens-glow");
+  const mascotSparks = [...glassLab.querySelectorAll(".mascot-spark")];
   const status = glassLab.querySelector("[data-lab-status]");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  let frame = 0, bounds = null, point = null, inView = true, pageActive = true;
+  let frame = 0, bounds = null, inView = true, pageActive = true;
   let measurePending = true, animations = [], awakeCount = 0, lastFrameTime = 0;
-  let lastCopyTransform = "";
-  const position = { x: 0, y: 0, scroll: 0 };
-  const layerTransforms = new Map();
+  let scrollPos = 0, lastCopyTransform = "";
+
   const stopAwakening = () => {
     animations.forEach((animation) => animation.cancel());
     animations = [];
     delete glassLab.dataset.labAwake;
   };
   const motionAllowed = () => pageActive && !document.hidden && !reduceMotion.matches;
-  const paint = (timestamp) => {
+
+  const paintScroll = (timestamp) => {
     frame = 0;
     if (!motionAllowed() || !inView) return;
     if (measurePending || !bounds) {
       const rect = glassLab.getBoundingClientRect();
-      bounds = { left: rect.left, top: rect.top + scrollY, width: rect.width, height: rect.height };
+      bounds = { top: rect.top + scrollY, height: Math.max(360, rect.height) };
       measurePending = false;
     }
-    const target = {
-      scroll: Math.max(0, Math.min(1, (scrollY - bounds.top + 45) / (bounds.height * .85))),
-      x: point ? Math.max(-1, Math.min(1, (point.x - bounds.left) / bounds.width * 2 - 1)) * 14 : 0,
-      y: point ? Math.max(-1, Math.min(1, (point.y - (bounds.top - scrollY)) / bounds.height * 2 - 1)) * 9 : 0
-    };
-    if (!point && Math.abs(target.scroll - position.scroll) < .0003 && Math.abs(position.x) < .015 && Math.abs(position.y) < .015) {
+    const targetScroll = Math.max(0, Math.min(1, (scrollY - bounds.top + 80) / (bounds.height * 0.85)));
+    if (Math.abs(targetScroll - scrollPos) < 0.0005) {
+      scrollPos = targetScroll;
       lastFrameTime = 0;
-      return;
+    } else {
+      const elapsed = lastFrameTime ? Math.min(64, timestamp - lastFrameTime) : 1000 / 60;
+      lastFrameTime = timestamp;
+      const blend = 1 - Math.exp(-elapsed / 80);
+      scrollPos += (targetScroll - scrollPos) * blend;
+      if (Math.abs(targetScroll - scrollPos) < 0.0005) scrollPos = targetScroll;
+      else queue();
     }
-    // Time-based damping feels the same on 60/120/144 Hz displays. Stop once settled.
-    const elapsed = lastFrameTime ? Math.min(64, timestamp - lastFrameTime) : 1000 / 60;
-    lastFrameTime = timestamp;
-    const blend = 1 - Math.exp(-elapsed / 75);
-    let settling = false;
-    for (const key of ["x", "y", "scroll"]) {
-      position[key] += (target[key] - position[key]) * blend;
-      if (Math.abs(target[key] - position[key]) < (key === "scroll" ? .0003 : .015)) position[key] = target[key];
-      else settling = true;
-    }
-    // Write directly to composited layer transforms rather than an inherited hero custom property.
     if (heroCopyNode) {
-      const copyTransform = `translate3d(0,${(position.scroll * -22).toFixed(2)}px,0)`;
+      const copyTransform = scrollPos > 0.001 ? `translate3d(0,${(scrollPos * -18).toFixed(2)}px,0)` : "";
       if (copyTransform !== lastCopyTransform) {
-        heroCopyNode.style.transform = copyTransform;
+        if (copyTransform) heroCopyNode.style.transform = copyTransform;
+        else heroCopyNode.style.removeProperty("transform");
         lastCopyTransform = copyTransform;
       }
     }
-    const transform = `perspective(1200px) translate3d(${position.x.toFixed(2)}px,${(position.y - position.scroll * 75).toFixed(2)}px,0) rotateY(${(position.x * .06).toFixed(3)}deg) rotate(${(-position.scroll * 7).toFixed(3)}deg) scale(${(1 - position.scroll * .065).toFixed(4)})`;
-    ribbonLayers.forEach((layer) => {
-      if (layerTransforms.get(layer) === transform) return;
-      layer.style.transform = transform;
-      layerTransforms.set(layer, transform);
-    });
-    if (settling) queue();
-    else lastFrameTime = 0;
   };
-  const queue = () => { if (!frame && motionAllowed() && inView) frame = requestAnimationFrame(paint); };
-  const clearPointer = () => { point = null; if (inView) queue(); };
+
+  const queue = () => { if (!frame && motionAllowed() && inView) frame = requestAnimationFrame(paintScroll); };
+
   const synchronize = () => {
-    glassLab.dataset.labComposited = String(motionAllowed() && inView);
     if (!motionAllowed()) {
       cancelAnimationFrame(frame);
       frame = 0;
-      point = null;
       lastFrameTime = 0;
-      position.x = position.y = position.scroll = 0;
+      scrollPos = 0;
       stopAwakening();
       if (heroCopyNode) {
         heroCopyNode.style.removeProperty("transform");
         lastCopyTransform = "";
       }
-      ribbonLayers.forEach((layer) => layer.style.removeProperty("transform"));
-      layerTransforms.clear();
-    } else { measurePending = true; queue(); }
+    } else {
+      measurePending = true;
+      queue();
+    }
   };
-  glassLab.addEventListener("pointerenter", () => { if (!isScrolling) { measurePending = true; queue(); } });
-  glassLab.addEventListener("pointermove", (event) => {
-    if (isScrolling || event.pointerType === "touch" || !finePointer.matches || !motionAllowed()) return;
-    point = { x: event.clientX, y: event.clientY };
-    queue();
-  }, { passive: true });
-  glassLab.addEventListener("pointerleave", clearPointer);
-  glassLab.addEventListener("pointercancel", clearPointer);
-  window.addEventListener("scroll", clearPointer, { passive: true });
-  window.addEventListener("resize", () => { point = null; measurePending = true; queue(); }, { passive: true });
+
   const playLabPulse = (announce = true) => {
-    if (!motionAllowed() || typeof pulse?.animate !== "function") return;
+    let harmonyName = "";
+    window.dispatchEvent(new CustomEvent("u1x:hero-awaken", {
+      detail: {
+        cyclePalette: announce,
+        onHarmony: (name) => { harmonyName = name; }
+      }
+    }));
+
+    if (!motionAllowed()) {
+      if (announce && status) {
+        awakeCount += 1;
+        status.textContent = harmonyName ? `Glass laboratory theme set to ${harmonyName}.` : "Glass laboratory theme updated.";
+      }
+      return;
+    }
+
     stopAwakening();
     glassLab.dataset.labAwake = "true";
-    if (announce) status.textContent = "";
+    if (announce && status) status.textContent = "";
     const easing = "cubic-bezier(.22,1,.36,1)";
-    const current = [
-      ...(announce && typeof character?.animate === "function" ? [character.animate([
-        { transform: "translateY(0) rotate(0)" },
-        { transform: "translateY(-10px) rotate(-2deg)", offset: .3 },
-        { transform: "translateY(2px) rotate(1deg)", offset: .68 },
-        { transform: "translateY(0) rotate(0)" }
-      ], { duration: 1100, easing })] : []),
-      pulse.animate([
-        { strokeDashoffset: "1.14", opacity: 0 },
-        { strokeDashoffset: ".95", opacity: .95, offset: .12 },
-        { strokeDashoffset: "-.9", opacity: .9, offset: .85 },
-        { strokeDashoffset: "-1.14", opacity: 0 }
-      ], { duration: 1750, easing: "linear" }),
-      front.animate([{ opacity: .75 }, { opacity: 1, offset: .4 }, { opacity: .84 }], { duration: 1500, easing }),
-      orbit.animate([{ opacity: 1 }, { opacity: .28, offset: .35 }, { opacity: 1 }], { duration: 1700, easing }),
-      ...[...orbit.children].map((pearl, index) => pearl.animate([
-        { transform: "translate(0,0) scale(1)" },
-        { transform: `translate(${(index - 1) * 18}px,-18px) scale(1.6)`, offset: .4 },
-        { transform: "translate(0,0) scale(1)" }
-      ], { duration: 1400, delay: index * 80, easing }))
-    ];
+    const current = [];
+
+    if (announce && typeof character?.animate === "function") {
+      current.push(character.animate([
+        { transform: "translateY(0) rotate(0) scale(1)" },
+        { transform: "translateY(-11px) rotate(-1.8deg) scale(1.018)", offset: 0.32 },
+        { transform: "translateY(2px) rotate(0.9deg) scale(0.995)", offset: 0.68 },
+        { transform: "translateY(0) rotate(0) scale(1)" }
+      ], { duration: 960, easing }));
+    }
+
+    if (typeof pedestalPulse?.animate === "function") {
+      current.push(pedestalPulse.animate([
+        { transform: "scale(0.84)", opacity: 0 },
+        { transform: "scale(1.06)", opacity: 0.62, offset: 0.18 },
+        { transform: "scale(1.48)", opacity: 0 }
+      ], { duration: 1150, easing }));
+    }
+
+    if (typeof haloGlow?.animate === "function") {
+      current.push(haloGlow.animate([
+        { opacity: 0.72, transform: "scale(1)" },
+        { opacity: 1, transform: "scale(1.09)", offset: 0.35 },
+        { opacity: 0.72, transform: "scale(1)" }
+      ], { duration: 1200, easing }));
+    }
+
+    if (announce && mascotSparks.length) {
+      mascotSparks.forEach((spark, index) => {
+        if (typeof spark.animate !== "function") return;
+        const dx = (index % 2 === 0 ? -1 : 1) * (12 + (index % 3) * 5);
+        const dy = -12 - (index % 3) * 8;
+        current.push(spark.animate([
+          { opacity: 0, transform: "translate(0, 8px) scale(0.25) rotate(-25deg)" },
+          { opacity: 0.9, offset: 0.3 },
+          { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(0.7) rotate(35deg)` }
+        ], { duration: 820, delay: index * 45, easing }));
+      });
+    }
+
     animations = current;
     Promise.allSettled(current.map((animation) => animation.finished)).then(() => {
       if (animations !== current) return;
       animations = [];
       delete glassLab.dataset.labAwake;
-      if (announce) {
+      if (announce && status) {
         awakeCount += 1;
-        status.textContent = `Light pulse played${awakeCount > 1 ? ` ${awakeCount} times` : ""}.`;
+        status.textContent = harmonyName
+          ? `Glass laboratory awakened: ${harmonyName}${awakeCount > 1 ? ` (${awakeCount})` : ""}.`
+          : `Glass laboratory awakened${awakeCount > 1 ? ` ${awakeCount} times` : ""}.`;
       }
     });
   };
-  trigger.addEventListener("click", () => {
+
+  trigger?.addEventListener("click", () => {
     if (!trigger.disabled) playLabPulse(true);
   });
   window.addEventListener("u1x:overture-ribbon-pulse", () => {
     playLabPulse(false);
   }, { once: true });
+
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", () => { measurePending = true; queue(); }, { passive: true });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      glassLab.dataset.labComposited = String(motionAllowed() && inView);
       if (inView) { measurePending = true; queue(); }
-      else { cancelAnimationFrame(frame); frame = 0; lastFrameTime = 0; point = null; stopAwakening(); }
-    }, { rootMargin: "80px" }).observe(glassLab);
+      else { cancelAnimationFrame(frame); frame = 0; lastFrameTime = 0; stopAwakening(); }
+    }, { rootMargin: "100px" }).observe(glassLab);
   }
   if ("ResizeObserver" in window) new ResizeObserver(() => { measurePending = true; queue(); }).observe(glassLab);
   document.fonts?.ready.then(() => { measurePending = true; queue(); });
-  finePointer.addEventListener("change", clearPointer);
   reduceMotion.addEventListener("change", synchronize);
   document.addEventListener("visibilitychange", synchronize);
   window.addEventListener("pagehide", () => { pageActive = false; synchronize(); });
