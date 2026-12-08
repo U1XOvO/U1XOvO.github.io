@@ -998,6 +998,7 @@
   }
 }
 
+/* @bundle home */
 /* ==========================================================================
    6. Module 1: Homepage — Overture, Glass Lab Hero, 1+2 Bento, Paper & Portal
    ========================================================================== */
@@ -2093,6 +2094,10 @@
     border-color: rgba(255, 255, 255, 0.94);
   }
 
+}
+
+/* @bundle home projects */
+@layer pages {
   .work-visual {
     position: relative;
     display: block;
@@ -2136,6 +2141,10 @@
     }
   }
 
+}
+
+/* @bundle home */
+@layer pages {
   .home-work-content {
     display: flex;
     flex: 1;
@@ -2448,6 +2457,10 @@
     box-shadow: 0 10px 24px rgba(72, 88, 120, 0.09), inset 0 1px 0 #ffffff;
   }
 
+}
+
+/* @bundle projects */
+@layer pages {
   /* ==========================================================================
      7. Module 2: Projects — Editorial Filmstrip & Hairline Workflow Pipeline
      ========================================================================== */
@@ -2800,6 +2813,10 @@
     margin: 3px 0 0;
   }
 
+}
+
+/* @bundle library */
+@layer pages {
   /* ==========================================================================
      8. Module 3: Literature — Two-Tier Command Deck, Year Rail & Modal Viewer
      ========================================================================== */
@@ -3180,6 +3197,10 @@
     font-variant-numeric: tabular-nums;
   }
 
+}
+
+/* @bundle library acgn */
+@layer pages {
   @media (min-width: 901px) {
     .page-library .site-header,
     .page-library .page-shell,
@@ -3191,6 +3212,10 @@
     }
   }
 
+}
+
+/* @bundle library */
+@layer pages {
   .reading-browse-layout {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);
@@ -3869,6 +3894,10 @@
     text-align: center;
   }
 
+}
+
+/* @bundle paper */
+@layer pages {
   /* ==========================================================================
      9. Module 4: Paper — Exhibition Monograph Showcase (AGENTS.md Rules)
      ========================================================================== */
@@ -3969,6 +3998,10 @@
     line-height: 1.2;
   }
 
+}
+
+/* @bundle home paper */
+@layer pages {
   .paper-year {
     color: var(--pink-ink);
     font-variant-numeric: lining-nums tabular-nums;
@@ -3979,6 +4012,10 @@
     text-align: end;
   }
 
+}
+
+/* @bundle paper */
+@layer pages {
   .paper-card h2 {
     margin: 16px 0 12px;
     color: var(--ink-strong);
@@ -4095,6 +4132,10 @@
     overflow-wrap: anywhere;
   }
 
+}
+
+/* @bundle acgn */
+@layer pages {
   /* ==========================================================================
      10. Module 5: Gamer — Compact Steam Vitrine & 10/5/2 Collector Grids
      ========================================================================== */
@@ -4344,6 +4385,10 @@
     font-size: var(--text-ui);
   }
 
+}
+
+/* @bundle anime */
+@layer pages {
   /* ==========================================================================
      11. Module 6: Anime — Magical Kaleid Prism Shrine & 6-Col Archive
      ========================================================================== */
@@ -4540,6 +4585,10 @@
     line-height: 1.4;
   }
 
+}
+
+/* @bundle acgn anime */
+@layer pages {
   /* 11B. Collector Shelf Motion (Gamer & Anime 3D Foil Tilt + Class Cards) */
   .game-card,
   .anime-card {
@@ -4717,6 +4766,10 @@
     pointer-events: none;
   }
 
+}
+
+/* @bundle 404 */
+@layer pages {
   /* ==========================================================================
      12. Module 7: 404 Observatory Playground
      ========================================================================== */
@@ -4806,6 +4859,7 @@
   }
 }
 
+/* @bundle shared */
 /* ==========================================================================
    13. Motion Keyframes, Cross-Document Transitions & Scroll Reveals
    ========================================================================== */

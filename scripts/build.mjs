@@ -81,7 +81,35 @@ const pageUi = {
   }
 };
 
+// A top-level /* @bundle home projects */ section is copied into both page assets.
+// Unmarked opening code and /* @bundle shared */ sections are cached across pages.
+async function readPageBundles(sourceFile) {
+  const source = await readFile(path.join(root, "public", sourceFile), "utf8");
+  const [preamble, ...sections] = source.split(/^\/\* @bundle ([\w -]+) \*\/\r?$/m);
+  const bundles = new Map([["shared", preamble]]);
+  for (let i = 0; i < sections.length; i += 2) {
+    for (const name of sections[i].split(" ")) {
+      bundles.set(name, (bundles.get(name) || "") + sections[i + 1]);
+    }
+  }
+  return bundles;
+}
+
+const [styles, scripts] = await Promise.all([readPageBundles("styles.css"), readPageBundles("site.js")]);
+const usedBundles = new Set(["shared"]);
+async function writePageAssets(bundles, extension) {
+  for (const [name, source] of bundles) {
+    if (!usedBundles.has(name)) throw new Error(`No page uses the ${name}.${extension} bundle`);
+    const imports = extension === "js" && name !== "shared"
+      ? 'import { enhancementsActive, fineHover, isScrolling, reduceMotion } from "./shared.js";\n'
+      : "";
+    await writeFile(path.join(dist, "assets", `${name}.${extension}`), imports + source);
+  }
+}
+
 function layout({ title, description, pathname, content, pageClass = "", language = site.language, navigationLanguage = language, navigationActivePath = pathname }) {
+  const assetName = pageClass.replace(/^page-/, "");
+  usedBundles.add(assetName);
   const pageTitle = title ? `${title} · ${site.shortTitle}` : site.title;
   const canonical = new URL(pathname, site.url).href;
   const ui = pageUi[language] || pageUi.en;
@@ -119,9 +147,32 @@ function layout({ title, description, pathname, content, pageClass = "", languag
     <link rel="canonical" href="${canonical}">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>${pageClass === "page-home" ? `\n    <link rel="preload" href="${escapeHtml(profile.heroMascot.image)}" as="image" type="image/webp" fetchpriority="high">` : ""}
-    <link rel="stylesheet" href="/styles.css">
-    <link rel="expect" href="${expectTarget}" blocking="render">${pageClass === "page-home" ? `\n    <script>try{const n=performance.getEntriesByType("navigation")[0]?.type;if(!location.hash&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&(n==="reload"||!sessionStorage.getItem("u1x-overture"))){document.documentElement.dataset.overture="local"}}catch{}</script>` : ""}
+    <link rel="stylesheet" href="/assets/shared.css">${styles.has(assetName) ? `\n    <link rel="stylesheet" href="/assets/${assetName}.css">` : ""}
+    <link rel="expect" href="${expectTarget}" blocking="render">${pageClass === "page-home" ? `
+    <script>
+      try {
+        const navigation = performance.getEntriesByType("navigation")[0];
+        if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (navigation?.type === "reload" || !sessionStorage.getItem("u1x-overture"))) {
+          document.documentElement.dataset.overture = "local";
+          const preload = document.createElement("link");
+          preload.rel = "modulepreload";
+          preload.href = "/overture.js";
+          document.head.append(preload);
+        }
+      } catch {}
+    </script>` : ""}
     <title>${escapeHtml(pageTitle)}</title>
+    <script type="module" src="/assets/shared.js"></script>${scripts.has(assetName) ? `\n    <script type="module" src="/assets/${assetName}.js"></script>` : ""}${pageClass === "page-home" ? `
+    <script type="module" src="/hero-stage.js"></script>
+    <script type="module">
+      if (document.documentElement.dataset.overture === "local") {
+        import("/overture.js").catch(() => {
+          delete document.documentElement.dataset.overture;
+          window.dispatchEvent(new CustomEvent("u1x:overture-done"));
+        });
+      }
+    </script>` : ""}${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
   </head>
   <body${pageClass ? ` class="${escapeHtml(pageClass)}"` : ""} data-ambiance="${({ "page-projects": "pink", "page-library": "blue", "page-paper": "mint", "page-acgn": "lavender", "page-anime": "lavender" })[pageClass] || "mint"}">
     <a class="skip-link" href="#main">${escapeHtml(ui.skipLink)}</a>
@@ -150,7 +201,6 @@ function layout({ title, description, pathname, content, pageClass = "", languag
         <a class="footer-github" href="${escapeHtml(profile.github)}" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
-    <script type="module" src="/site.js"></script>${pageClass === "page-home" ? `\n    <script type="module" src="/hero-stage.js"></script>\n    <script type="module" src="/overture.js"></script>` : ""}${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
   </body>
 </html>`;
 }
@@ -440,7 +490,7 @@ literature.records.forEach((record) => {
     ? `<span class="reading-featured" title="${escapeHtml(featuredVenueLabel)}" aria-label="${escapeHtml(featuredVenueLabel)}"><span aria-hidden="true">★</span></span>`
     : "";
 
-  const markup = `<li class="reading-list-item" id="reading-${escapeHtml(record.id)}" tabindex="-1" data-reveal data-record-id="${escapeHtml(record.id)}" data-reading-topics="${escapeHtml(record.topics.join(" "))}" data-reading-search="${escapeHtml(searchText)}" data-reading-year="${escapeHtml(record.year)}" data-reading-featured="${isFeaturedVenue}">
+  const markup = `<li class="reading-list-item" id="reading-${escapeHtml(record.id)}" tabindex="-1" data-record-id="${escapeHtml(record.id)}" data-reading-topics="${escapeHtml(record.topics.join(" "))}" data-reading-search="${escapeHtml(searchText)}" data-reading-year="${escapeHtml(record.year)}" data-reading-featured="${isFeaturedVenue}">
     <article class="reading-card" data-zotero-key="${escapeHtml(record.zoteroKey)}">
       ${figure}
       <div class="reading-card-content">
@@ -736,6 +786,8 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(path.join(root, "public"), dist, { recursive: true });
 await cp(path.join(root, "data"), path.join(dist, "data"), { recursive: true });
+await mkdir(path.join(dist, "assets"), { recursive: true });
+await Promise.all([writePageAssets(styles, "css"), writePageAssets(scripts, "js")]);
 for (const [relativePath, html] of pages) {
   const output = path.join(dist, relativePath);
   await mkdir(path.dirname(output), { recursive: true });

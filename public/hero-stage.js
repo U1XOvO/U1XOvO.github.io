@@ -276,6 +276,14 @@ if (heroLab && canvas) {
 
     // Reusable contour polyline ring buffer for caustic light arcs.
     const CONTOUR_STEPS = 72;
+    const contourAngles = Array.from({ length: CONTOUR_STEPS + 1 }, (_, step) => {
+      const angle = (step / CONTOUR_STEPS) * TAU;
+      return {
+        cos: Math.cos(angle), sin: Math.sin(angle),
+        cos2: Math.cos(angle * 2), sin2: Math.sin(angle * 2),
+        cos3: Math.cos(angle * 3), sin3: Math.sin(angle * 3)
+      };
+    });
     const contourPtsX = new Float32Array(CONTOUR_STEPS + 1);
     const contourPtsY = new Float32Array(CONTOUR_STEPS + 1);
 
@@ -357,16 +365,25 @@ if (heroLab && canvas) {
       updateScrollTarget();
     };
 
-    const rot3 = (x, y, z, sinX, cosX, sinY, cosY, sinZ, cosZ) => {
-      const y1 = y * cosX - z * sinX;
-      const z1 = y * sinX + z * cosX;
-      const x2 = x * cosY + z1 * sinY;
-      const z2 = -x * sinY + z1 * cosY;
-      return [
-        x2 * cosZ - y1 * sinZ,
-        x2 * sinZ + y1 * cosZ,
-        z2
-      ];
+    // Each small mesh is painted before the next one reuses its projected vertices.
+    const smallMeshPoints = OCTA_VERTS.map(() => [0, 0, 0]);
+    const projectSmallMesh = (verts, radius, cx, cy, rx, ry, fov, depthOffset = 0) => {
+      const sinX = Math.sin(rx), cosX = Math.cos(rx);
+      const sinY = Math.sin(ry), cosY = Math.cos(ry);
+      for (let i = 0; i < verts.length; i += 1) {
+        const [vx, vy, vz] = verts[i];
+        const x = vx * radius, y = vy * radius, z = vz * radius;
+        const y1 = y * cosX - z * sinX;
+        const z1 = y * sinX + z * cosX;
+        const x2 = x * cosY + z1 * sinY;
+        const z2 = -x * sinY + z1 * cosY;
+        const scale = fov / (fov + z2 + depthOffset);
+        const point = smallMeshPoints[i];
+        point[0] = cx + x2 * scale;
+        point[1] = cy + y1 * scale;
+        point[2] = z2;
+      }
+      return smallMeshPoints;
     };
 
     // Layer 1: Breathing Folding Energy Landscape Iso-Contours + Gliding Specular Caustic Arcs.
@@ -397,17 +414,21 @@ if (heroLab && canvas) {
         const tiltAngle = -0.22 + Math.sin(t * 0.18 + r * 0.5) * 0.045;
         const cosT = Math.cos(tiltAngle);
         const sinT = Math.sin(tiltAngle);
+        const phase3 = t * 0.4 + r * 0.65;
+        const phase2 = -t * 0.3 + r * 1.1;
+        const cos3 = Math.cos(phase3), sin3 = Math.sin(phase3);
+        const cos2 = Math.cos(phase2), sin2 = Math.sin(phase2);
+        const breathe = Math.sin(t * 0.6 - norm * 2.8) * (4.5 + exciteEnergy * 11);
 
         ctx.beginPath();
         for (let s = 0; s <= CONTOUR_STEPS; s += 1) {
-          const ang = (s / CONTOUR_STEPS) * TAU;
-          const lobe1 = Math.sin(ang * 3 + t * 0.4 + r * 0.65) * (9 + norm * 16);
-          const lobe2 = Math.cos(ang * 2 - t * 0.3 + r * 1.1) * (5 + norm * 11);
-          const breathe = Math.sin(t * 0.6 - norm * 2.8) * (4.5 + exciteEnergy * 11);
+          const angle = contourAngles[s];
+          const lobe1 = (angle.sin3 * cos3 + angle.cos3 * sin3) * (9 + norm * 16);
+          const lobe2 = (angle.cos2 * cos2 - angle.sin2 * sin2) * (5 + norm * 11);
           const rad = baseR + lobe1 + lobe2 + breathe;
 
-          const lx = Math.cos(ang) * rad;
-          const ly = Math.sin(ang) * rad * aspectY;
+          const lx = angle.cos * rad;
+          const ly = angle.sin * rad * aspectY;
           let px = cx + lx * cosT - ly * sinT;
           let py = cy + lx * sinT + ly * cosT;
 
@@ -429,7 +450,7 @@ if (heroLab && canvas) {
             if (sw.age < 0) continue;
             const dx = px - sw.x;
             const dy = py - sw.y;
-            const dist = Math.hypot(dx, dy) + 0.001;
+            const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
             const band = Math.abs(dist - sw.radius);
             if (band < 75) {
               const bump = Math.cos((band / 75) * Math.PI * 0.5);
@@ -447,10 +468,10 @@ if (heroLab && canvas) {
         ctx.closePath();
         ctx.strokeStyle = rgba(ringColor, alpha);
         ctx.lineWidth = r === 0 ? 1.4 : 1.0;
-        if (r % 2 === 1) ctx.setLineDash([4, 7]);
-        else ctx.setLineDash([]);
+        const dashed = r % 2 === 1;
+        if (dashed) ctx.setLineDash([4, 7]);
         ctx.stroke();
-        ctx.setLineDash([]);
+        if (dashed) ctx.setLineDash([]);
 
         // Gliding specular caustic light arc orbiting smoothly along key contour rings.
         if (r === 1 || r === 3 || r === 5) {
@@ -520,7 +541,13 @@ if (heroLab && canvas) {
 
       for (let i = 0; i < rawVerts.length; i += 1) {
         const v = rawVerts[i];
-        const [x3, y3, z3] = rot3(v[0] * radius, v[1] * radius, v[2] * radius, sinX, cosX, sinY, cosY, sinZ, cosZ);
+        const x = v[0] * radius, y = v[1] * radius, z = v[2] * radius;
+        const y1 = y * cosX - z * sinX;
+        const z1 = y * sinX + z * cosX;
+        const x2 = x * cosY + z1 * sinY;
+        const z3 = -x * sinY + z1 * cosY;
+        const x3 = x2 * cosZ - y1 * sinZ;
+        const y3 = x2 * sinZ + y1 * cosZ;
         const persp = fov / Math.max(200, fov + z3 + 120);
         projX[i] = cx + x3 * persp;
         projY[i] = cy + y3 * persp;
@@ -531,13 +558,7 @@ if (heroLab && canvas) {
       const innerR = radius * 0.56;
       const irx = -rx * 1.15 + 0.4;
       const iry = -ry * 1.35 + 0.7;
-      const isinX = Math.sin(irx), icosX = Math.cos(irx);
-      const isinY = Math.sin(iry), icosY = Math.cos(iry);
-      const innerPts = OCTA_VERTS.map(([vx, vy, vz]) => {
-        const [x3, y3, z3] = rot3(vx * innerR, vy * innerR, vz * innerR, isinX, icosX, isinY, icosY, 0, 1);
-        const p = fov / Math.max(200, fov + z3 + 120);
-        return [cx + x3 * p, cy + y3 * p, z3];
-      });
+      const innerPts = projectSmallMesh(OCTA_VERTS, innerR, cx, cy, irx, iry, fov, 120);
       ctx.beginPath();
       for (let e = 0; e < OCTA_EDGES.length; e += 1) {
         const [u, v] = OCTA_EDGES[e];
@@ -641,13 +662,7 @@ if (heroLab && canvas) {
         const hcx = width * 0.44;
         const hcy = height * 0.62 - smoothScroll * 38 + Math.sin(t * 0.52) * 8;
         const hr = 44;
-        const sinX = Math.sin(0.65 + t * 0.22), cosX = Math.cos(0.65 + t * 0.22);
-        const sinY = Math.sin(t * 0.28), cosY = Math.cos(t * 0.28);
-        const hPts = HEX_RING_VERTS.map(([vx, vy, vz]) => {
-          const [x3, y3, z3] = rot3(vx * hr, vy * hr, vz * hr, sinX, cosX, sinY, cosY, 0, 1);
-          const p = 440 / (440 + z3);
-          return [hcx + x3 * p, hcy + y3 * p, z3];
-        });
+        const hPts = projectSmallMesh(HEX_RING_VERTS, hr, hcx, hcy, 0.65 + t * 0.22, t * 0.28, 440);
         ctx.beginPath();
         for (let i = 0; i < 6; i += 1) {
           const pt = hPts[i];
@@ -676,9 +691,9 @@ if (heroLab && canvas) {
       }
 
       // Faceted 3D octahedral prisms.
-      const list = compact ? FLOATING_CRYSTALS.slice(0, 3) : FLOATING_CRYSTALS;
-      for (let c = 0; c < list.length; c += 1) {
-        const cr = list[c];
+      const count = compact ? 3 : FLOATING_CRYSTALS.length;
+      for (let c = 0; c < count; c += 1) {
+        const cr = FLOATING_CRYSTALS[c];
         let cx = compact && c === 0 ? width * 0.86 : cr.nx * width;
         let cy = (compact && c === 0 ? height * 0.17 : cr.ny * height) + Math.sin(t * 0.68 + cr.bobPhase) * cr.bobAmp - smoothScroll * (30 + cr.depth * 34);
 
@@ -695,14 +710,8 @@ if (heroLab && canvas) {
 
         const rx = cr.rx + t * cr.sx;
         const ry = cr.ry + t * cr.sy;
-        const sinX = Math.sin(rx), cosX = Math.cos(rx);
-        const sinY = Math.sin(ry), cosY = Math.cos(ry);
         const r = cr.radius * (compact ? 0.72 : 1);
-        const pts = OCTA_VERTS.map(([vx, vy, vz]) => {
-          const [x3, y3, z3] = rot3(vx * r, vy * r, vz * r, sinX, cosX, sinY, cosY, 0, 1);
-          const p = 420 / (420 + z3);
-          return [cx + x3 * p, cy + y3 * p, z3];
-        });
+        const pts = projectSmallMesh(OCTA_VERTS, r, cx, cy, rx, ry, 420);
 
         const col = cur[cr.colorKey];
         for (let f = 0; f < OCTA_FACES.length; f += 1) {
@@ -730,12 +739,7 @@ if (heroLab && canvas) {
         ctx.lineWidth = 1.25;
         ctx.stroke();
 
-        ctx.beginPath();
-        for (let e = 0; e < OCTA_EDGES.length; e += 1) {
-          const [u, v] = OCTA_EDGES[e];
-          ctx.moveTo(pts[u][0], pts[u][1]);
-          ctx.lineTo(pts[v][0], pts[v][1]);
-        }
+        // stroke() preserves the path for the narrower tinted edge.
         ctx.strokeStyle = rgba(col, 0.44 * fade);
         ctx.lineWidth = 0.75;
         ctx.stroke();
@@ -1096,10 +1100,7 @@ if (heroLab && canvas) {
       if (!isAnimating()) renderFrame(0);
     });
 
-    window.addEventListener("scroll", () => {
-      updateScrollTarget();
-      if (userPaused || reduceMotion.matches) renderFrame(0);
-    }, { passive: true });
+    window.addEventListener("scroll", updateScrollTarget, { passive: true });
 
     let resizeTimer = 0;
     window.addEventListener("resize", () => {

@@ -3,13 +3,11 @@ const toggle = document.querySelector(".nav-toggle");
 const navigation = document.querySelector(".site-nav");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// Shared scroll-activity flag suppresses accidental hover measurements/decodes while wheel-scrolling.
-let isScrolling = false;
-let scrollIdleTimer = 0;
+// Only hover handlers need the idle deadline; scrolling never needs to start a timer.
+let hoverBlockedUntil = 0;
+const isScrolling = () => performance.now() < hoverBlockedUntil;
 window.addEventListener("scroll", () => {
-  isScrolling = true;
-  clearTimeout(scrollIdleTimer);
-  scrollIdleTimer = setTimeout(() => { isScrolling = false; }, 120);
+  hoverBlockedUntil = performance.now() + 120;
 }, { passive: true });
 
 if (siteHeader) {
@@ -29,6 +27,7 @@ if (siteHeader) {
   syncHeaderScroll();
 }
 
+/* @bundle home */
 const heroPlayground = document.querySelector("[data-hero-playground]");
 if (heroPlayground) {
   const heroCopy = heroPlayground.querySelector(".hero-copy") || heroPlayground;
@@ -393,6 +392,7 @@ if (glassLab) {
   synchronize();
 }
 
+/* @bundle shared */
 if (toggle && navigation) {
   const menuLabel = toggle.querySelector(".sr-only");
   const japanese = document.documentElement.lang === "ja";
@@ -449,6 +449,7 @@ if (toggle && navigation) {
   });
 
   const setMenuOpen = (open, returnFocus = false) => {
+    if (toggle.getAttribute("aria-expanded") === String(open)) return;
     toggle.setAttribute("aria-expanded", String(open));
     navigation.classList.toggle("is-open", open);
     if (menuLabel) menuLabel.textContent = japanese ? (open ? "メニューを閉じる" : "メニューを開く") : (open ? "Close navigation" : "Open navigation");
@@ -483,6 +484,7 @@ if (toggle && navigation) {
   measureNavPill();
 }
 
+/* @bundle library */
 const imageViewer = document.querySelector("#literature-viewer");
 if (imageViewer) {
   const list = document.querySelector("#reading-list");
@@ -730,12 +732,16 @@ if (imageViewer) {
   window.addEventListener("resize", resize, { passive: true });
 }
 
+/* @bundle shared */
 // Enhancement state is scoped to this document, including back/forward-cache restores.
 const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 let enhancementsActive = true;
 window.addEventListener("pagehide", () => { enhancementsActive = false; });
 window.addEventListener("pageshow", () => { enhancementsActive = true; });
 
+export { enhancementsActive, fineHover, isScrolling, reduceMotion };
+
+/* @bundle library */
 const hoverPreview = document.querySelector("[data-reading-preview]");
 const readingList = document.querySelector("#reading-list");
 if (hoverPreview && readingList) {
@@ -747,6 +753,7 @@ if (hoverPreview && readingList) {
   // Filtering is owned by literature.js; observe hidden attributes only while a preview is active.
   const filterObserver = new MutationObserver(() => { if (sourceButton || pendingButton) hidePreview(); });
   const hidePreview = () => {
+    if (!sourceButton && !pendingButton) return;
     ++generation;
     clearTimeout(hoverTimer);
     hoverTimer = 0;
@@ -772,7 +779,7 @@ if (hoverPreview && readingList) {
   };
   const queuePreview = () => { if (!frame) frame = requestAnimationFrame(paintPreview); };
   readingList.addEventListener("pointerover", (event) => {
-    if (isScrolling) return;
+    if (isScrolling()) return;
     const button = event.target.closest("[data-reading-image]");
     if (!button || button === sourceButton || button === pendingButton || button.contains(event.relatedTarget)
       || event.pointerType === "touch" || !fineHover.matches || !enhancementsActive
@@ -789,7 +796,7 @@ if (hoverPreview && readingList) {
     }
     hoverTimer = setTimeout(() => {
       hoverTimer = 0;
-      if (generation !== token || pendingButton !== button || isScrolling || !fineHover.matches || !enhancementsActive || imageViewer?.open || button.closest("[hidden]")) {
+      if (generation !== token || pendingButton !== button || isScrolling() || !fineHover.matches || !enhancementsActive || imageViewer?.open || button.closest("[hidden]")) {
         hidePreview();
         return;
       }
@@ -838,16 +845,8 @@ if (hoverPreview && readingList) {
   if (imageViewer) new MutationObserver(() => { if (imageViewer.open) hidePreview(); }).observe(imageViewer, { attributes: true, attributeFilter: ["open"] });
 }
 
-const allRevealItems = [...document.querySelectorAll("[data-reveal]")];
-const revealItems = [];
-allRevealItems.forEach((item) => {
-  // Never gate Literature reading-list items behind opacity:0 pending reveal.
-  if (item.classList.contains("reading-list-item")) {
-    item.dataset.revealState = "visible";
-  } else {
-    revealItems.push(item);
-  }
-});
+/* @bundle shared */
+const revealItems = [...document.querySelectorAll("[data-reveal]:not(.reading-list-item)")];
 if (revealItems.length) {
   if ("IntersectionObserver" in window) {
     let revealObserver;
@@ -950,6 +949,7 @@ if (footer) {
   updateClock();
 }
 
+/* @bundle projects */
 const filmstrip = document.querySelector("[data-project-filmstrip]");
 if (filmstrip) {
   const track = filmstrip.querySelector("[data-project-track]");
@@ -1084,6 +1084,7 @@ if (filmstrip) {
   restoreProjectPosition();
 }
 
+/* @bundle 404 */
 const lostPlayground = document.querySelector("[data-lost-playground]");
 if (lostPlayground) {
   const remix = lostPlayground.querySelector("[data-lost-remix]");
@@ -1144,6 +1145,7 @@ if (lostPlayground) {
   stopLost();
 }
 
+/* @bundle home */
 const ambianceSections = [...document.querySelectorAll("[data-section-ambiance]")];
 if (ambianceSections.length && "IntersectionObserver" in window) {
   const visibleSections = new Map();
@@ -1168,6 +1170,7 @@ if (ambianceSections.length && "IntersectionObserver" in window) {
   observeSections();
 }
 
+/* @bundle home projects paper anime 404 */
 // Specular optical spotlight on primary liquid-glass surfaces: caches card bounds
 // on pointerenter and writes only custom properties in requestAnimationFrame.
 const spotlightCards = [...document.querySelectorAll("[data-spotlight], .paper-card, .anime-deity-heading")];
@@ -1194,7 +1197,7 @@ if (spotlightCards.length) {
   };
   spotlightCards.forEach((card) => {
     card.addEventListener("pointerenter", (event) => {
-      if (isScrolling || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
+      if (isScrolling() || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
       if (activeCard && activeCard !== card) activeCard.style.setProperty("--spot-opacity", "0");
       activeCard = card;
       cardBounds = card.getBoundingClientRect();
@@ -1216,11 +1219,7 @@ if (spotlightCards.length) {
   fineHover.addEventListener("change", clearSpotlight);
 }
 
-// Homepage Overture engine lives in /overture.js (loaded exclusively on page-home).
-if (!document.querySelector("[data-home-overture]") && document.documentElement.dataset.overture) {
-  delete document.documentElement.dataset.overture;
-}
-
+/* @bundle home */
 // Homepage Act II: Triptych Card Highlight
 const workTriptych = document.querySelector("[data-work-triptych]");
 if (workTriptych) {
@@ -1233,7 +1232,7 @@ if (workTriptych) {
   };
   workCards.forEach((card) => {
     card.addEventListener("pointerenter", (event) => {
-      if (!isScrolling && event.pointerType !== "touch" && fineHover.matches) activateWorkCard(card);
+      if (!isScrolling() && event.pointerType !== "touch" && fineHover.matches) activateWorkCard(card);
     });
     card.addEventListener("focusin", () => activateWorkCard(card));
   });
@@ -1331,7 +1330,7 @@ if (tiltCards.length) {
   };
   tiltCards.forEach((card) => {
     card.addEventListener("pointerenter", (event) => {
-      if (isScrolling || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
+      if (isScrolling() || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
       if (tiltActive && tiltActive !== card) resetTilt();
       tiltActive = card;
       tiltRect = card.getBoundingClientRect();
@@ -1350,6 +1349,7 @@ if (tiltCards.length) {
   reduceMotion.addEventListener("change", resetTilt);
 }
 
+/* @bundle acgn anime */
 // Collector shelves (Gamer & Anime): above-the-fold cards paint immediately without
 // concealing initial viewport content; below-the-fold cards deal in smoothly and
 // release their CSS animations once settled.
@@ -1409,21 +1409,20 @@ if (collectionGrids.length) {
   };
 
   if ("IntersectionObserver" in window && !reduceMotion.matches) {
-    // Batch-read initial viewport visibility before arming [data-collect-armed="true"].
+    // These grids lay out cards in document order, including at the mobile breakpoints.
+    // Stop measuring as soon as the next row is beyond the reveal boundary.
     const foldLimit = window.innerHeight + 120;
-    const initialStates = allCards.map((card) => ({
-      card,
-      visible: card.getBoundingClientRect().top < foldLimit
-    }));
+    const firstPending = allCards.findIndex((card) => card.getBoundingClientRect().top >= foldLimit);
     const sweepPendingCards = () => {
       dealCheckFrame = 0;
       if (!pendingCards.size) return;
       const limit = window.innerHeight + 240;
       const ready = [];
-      pendingCards.forEach((card) => {
+      for (const card of pendingCards) {
         const rect = card.getBoundingClientRect();
-        if (rect.top <= limit) ready.push({ card, top: rect.top, left: rect.left, bottom: rect.bottom });
-      });
+        if (rect.top > limit) break;
+        ready.push({ card, top: rect.top, left: rect.left, bottom: rect.bottom });
+      }
       dealArrivingCards(ready);
     };
     const scheduleCardCheck = () => {
@@ -1440,8 +1439,8 @@ if (collectionGrids.length) {
       });
       dealArrivingCards(arriving);
     }, { rootMargin: "180px 0px 260px 0px", threshold: 0 });
-    initialStates.forEach(({ card, visible }) => {
-      if (visible) {
+    allCards.forEach((card, index) => {
+      if (firstPending < 0 || index < firstPending) {
         card.dataset.collect = "done";
       } else {
         pendingCards.add(card);
@@ -1456,7 +1455,7 @@ if (collectionGrids.length) {
   window.addEventListener("pagehide", () => { if (dealObserver) revealAllCards(); });
 
   let tiltCard = null, tiltRect = null, tiltPoint = null, tiltFrame = 0;
-  const canTilt = (event) => !isScrolling && event.pointerType !== "touch" && fineHover.matches && !reduceMotion.matches && enhancementsActive;
+  const canTilt = (event) => !isScrolling() && event.pointerType !== "touch" && fineHover.matches && !reduceMotion.matches && enhancementsActive;
   const paintCardTilt = () => {
     tiltFrame = 0;
     if (!tiltCard || !tiltRect || !tiltPoint) return;
@@ -1494,7 +1493,7 @@ if (collectionGrids.length) {
     });
     // O(1) pointer tracking without closest() DOM traversal on 1,000 Hz mouse move events.
     grid.addEventListener("pointermove", (event) => {
-      if (!tiltCard || isScrolling || event.pointerType === "touch") return;
+      if (!tiltCard || isScrolling() || event.pointerType === "touch") return;
       tiltPoint = { x: event.clientX, y: event.clientY };
       queueCardTilt();
     }, { passive: true });
@@ -1510,6 +1509,7 @@ if (collectionGrids.length) {
   reduceMotion.addEventListener("change", releaseCardTilt);
 }
 
+/* @bundle home */
 // Magnetic Pull Micro-Physics on Primary Interactive Pills
 const magneticControls = [...document.querySelectorAll("[data-magnetic]")];
 if (magneticControls.length) {
@@ -1535,7 +1535,7 @@ if (magneticControls.length) {
   };
   magneticControls.forEach((node) => {
     node.addEventListener("pointerenter", (event) => {
-      if (isScrolling || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
+      if (isScrolling() || event.pointerType === "touch" || !fineHover.matches || reduceMotion.matches || !enhancementsActive) return;
       if (magNode && magNode !== node) resetMagnetic();
       magNode = node;
       magRect = node.getBoundingClientRect();

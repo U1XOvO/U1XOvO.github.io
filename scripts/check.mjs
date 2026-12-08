@@ -413,11 +413,16 @@ for (const relativeHtml of htmlFiles) {
   if (relativeHtml !== "library/index.html") {
     assert.equal(tagsWithAttribute(html, "[a-z][a-z0-9]*", "data-reading-preview").length, 0, `${relativeHtml} must not contain the Literature preview`);
   }
-  const overtureScripts = tagsWithAttribute(html, "script", "src").filter((tag) => attributeValue(tag, "src") === "/overture.js");
+  const route = relativeHtml === "index.html" ? "home" : relativeHtml.split(/[/.]/)[0];
+  const stylesheets = tagsWithAttribute(html, "link", "href").filter((tag) => attributeValue(tag, "rel") === "stylesheet");
+  assert.deepEqual(stylesheets.map((tag) => attributeValue(tag, "href")), ["/assets/shared.css", `/assets/${route}.css`], `${relativeHtml} must use shared and route styles in layer order`);
+  const modules = tagsWithAttribute(html, "script", "src").map((tag) => attributeValue(tag, "src"));
+  const pageModules = route === "home" ? ["/hero-stage.js"] : route === "library" ? ["/literature.js"] : [];
+  assert.deepEqual(modules, ["/assets/shared.js", `/assets/${route}.js`, ...pageModules], `${relativeHtml} must load only its own modules`);
   if (relativeHtml === "index.html") {
-    assert.equal(overtureScripts.length, 1, "index.html must load /overture.js once");
+    assert.match(html, /if \(document\.documentElement\.dataset\.overture === "local"\)\s*\{\s*import\("\/overture\.js"\)/, "homepage must load the intro only on eligible visits");
   } else {
-    assert.equal(overtureScripts.length, 0, `${relativeHtml} must not load /overture.js`);
+    assert.doesNotMatch(html, /\/overture\.js/, `${relativeHtml} must not load /overture.js`);
   }
 
   for (const match of html.matchAll(linkPattern)) {
@@ -448,7 +453,7 @@ const projectsHtml = await readFile(path.join(dist, "projects", "index.html"), "
 const libraryHtml = await readFile(path.join(dist, "library", "index.html"), "utf8");
 const notFoundHtml = await readFile(path.join(dist, "404.html"), "utf8");
 assert.equal(tagsWithAttribute(homeHtml, "[a-z][a-z0-9]*", "data-hero-scroll").length, 1, "homepage must contain one hero scroll wrapper");
-assert.match(homeHtml, /dataset\.overture="local"/, "homepage overture bootstrap must use localized non-blocking mode");
+assert.match(homeHtml, /dataset\.overture\s*=\s*"local"/, "homepage overture bootstrap must use localized non-blocking mode");
 assert.doesNotMatch(homeHtml, /\b(?:data-helix-node|hero-guide)\b/, "homepage must omit the removed helix guide cards");
 assert.doesNotMatch(homeHtml, /\b(?:data-helix-canvas|data-dna-[\w-]+)\b/, "homepage must replace the old animated DNA artwork");
 const mascotImages = tagsWithAttribute(homeHtml, "img", "data-hero-mascot-art");

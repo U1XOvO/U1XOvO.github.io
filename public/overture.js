@@ -519,10 +519,13 @@ if (homeOverture && isOvertureActive) {
       window.removeEventListener("pagehide", completeOverture);
       window.removeEventListener("u1x:mascot-rig-ready", measureMascotRect);
       reduceMotion.removeEventListener("change", onReduceMotionChange);
+      skipButton?.removeEventListener("click", completeOverture);
+      mascotImg?.removeEventListener("load", attemptSample);
       try { sessionStorage.setItem("u1x-overture", "1"); } catch { /* Optional session hint */ }
       triggerCrystallize();
       convergedBuffer = null;
-      if (ctx) ctx.clearRect(0, 0, vw, vh);
+      // The finished overlay stays in the DOM; release its viewport-sized backing store.
+      if (canvas) canvas.width = canvas.height = 0;
       delete rootEl.dataset.overture;
       delete rootEl.dataset.overtureSkipping;
       window.dispatchEvent(new CustomEvent("u1x:overture-done"));
@@ -722,7 +725,6 @@ if (homeOverture && isOvertureActive) {
 
       const elapsed = now - startTime;
       const tSec = elapsed * 0.001;
-      updateFrameTrig(tSec);
 
       if (morphStart < 0 && elapsed >= MIN_ORBIT_MS && (portraitSampled || elapsed >= MAX_WAIT_MS)) {
         morphStart = elapsed;
@@ -773,6 +775,7 @@ if (homeOverture && isOvertureActive) {
         }
 
         ctx.clearRect(0, 0, vw, vh);
+        updateFrameTrig(tSec);
         const fov = 720;
         const introT = easeOutQuint(clamp01(elapsed / 360));
         const introScale = 0.78 + 0.22 * introT;
@@ -838,15 +841,6 @@ if (homeOverture && isOvertureActive) {
 
         const drawConstellation = ringFade > 0.06;
         const captureNow = mElapsed >= SNAPSHOT_OFFSET_MS && !snapshotCaptured;
-        let bSnapCtx = null;
-        if (captureNow) {
-          convergedBuffer = document.createElement("canvas");
-          convergedBuffer.width = canvas.width;
-          convergedBuffer.height = canvas.height;
-          snapshotScrollY = liveScrollY;
-          bSnapCtx = convergedBuffer.getContext("2d");
-          if (bSnapCtx) bSnapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
 
         // PASS 2 (Uninterrupted Single-Texture GPU Batch): ALL particle draws from unified `atlas`.
         for (let i = TOTAL - 1; i >= 0; i -= 1) {
@@ -963,10 +957,6 @@ if (homeOverture && isOvertureActive) {
             const pAlpha = alpha * colorMix;
             ctx.globalAlpha = pAlpha;
             ctx.drawImage(atlas, spriteU[pSlot], spriteV[pSlot], P_CELL, P_CELL, px - pHalf, py - pHalf, pHalf * 2, pHalf * 2);
-            if (bSnapCtx) {
-              bSnapCtx.globalAlpha = pAlpha;
-              bSnapCtx.drawImage(atlas, spriteU[pSlot], spriteV[pSlot], P_CELL, P_CELL, px - pHalf, py - pHalf, pHalf * 2, pHalf * 2);
-            }
           }
         }
 
@@ -986,6 +976,12 @@ if (homeOverture && isOvertureActive) {
         ctx.globalAlpha = 1;
 
         if (captureNow) {
+          // Only the settled portrait remains at this point. Copy it before adding the bloom.
+          convergedBuffer = document.createElement("canvas");
+          convergedBuffer.width = canvas.width;
+          convergedBuffer.height = canvas.height;
+          convergedBuffer.getContext("2d")?.drawImage(canvas, 0, 0);
+          snapshotScrollY = liveScrollY;
           snapshotCaptured = true;
         }
 
@@ -1004,11 +1000,12 @@ if (homeOverture && isOvertureActive) {
 
     resizeCanvas();
     const attemptSample = () => {
-      if (!mascotImg || portraitSampled) return;
+      if (settled || !mascotImg || portraitSampled) return;
       if (mascotImg.naturalWidth > 0) {
         const afterDecode = () => {
+          if (settled) return;
           sampleMascotSilhouette();
-          if (!settled) measureMascotRect();
+          measureMascotRect();
         };
         if (typeof mascotImg.decode === "function") {
           Promise.resolve(mascotImg.decode()).then(afterDecode, afterDecode);
@@ -1028,7 +1025,7 @@ if (homeOverture && isOvertureActive) {
     });
 
     safetyTimer = setTimeout(() => completeOverture(), FAILSAFE_MS);
-    skipButton?.addEventListener("click", () => completeOverture(), { once: true });
+    skipButton?.addEventListener("click", completeOverture, { once: true });
     window.addEventListener("keydown", onOvertureKey);
     window.addEventListener("resize", resizeCanvas, { passive: true });
     window.addEventListener("scroll", onOvertureScroll, { passive: true });

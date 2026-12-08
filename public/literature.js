@@ -25,8 +25,8 @@ if (readingList) {
     topics: node.dataset.readingTopics.split(" "),
     year: node.dataset.readingYear,
     featured: node.dataset.readingFeatured === "true",
-    search: normalize(node.dataset.readingSearch),
   }));
+  let searchIndex;
   const yearNavByYear = new Map(yearNavLinks.map((link) => [link.dataset.readingYearLink, link]));
   const groupMeta = yearGroups.map((group) => ({
     group,
@@ -39,7 +39,8 @@ if (readingList) {
   let yearFrame = null;
   let yearMetricsDirty = true;
   let visibleYearOffsets = [];
-  let lastActiveYear = null;
+  let activeYearLink = yearNavLinks.find((link) => link.hasAttribute("aria-current"));
+  let centerYearLink = true;
 
   const syncYearPicker = () => {
     const selected = yearOptions.find((option) => option.dataset.readingYearOption === yearSelect.value);
@@ -47,6 +48,7 @@ if (readingList) {
     yearOptions.forEach((option) => option.setAttribute("aria-selected", String(option === selected)));
   };
   const setYearPickerOpen = (open) => {
+    if (yearMenu.hidden === !open) return;
     yearPicker.classList.toggle("is-open", open);
     yearTrigger.setAttribute("aria-expanded", String(open));
     yearMenu.hidden = !open;
@@ -86,20 +88,17 @@ if (readingList) {
     for (const entry of visibleYearOffsets) {
       if (entry.top <= threshold) activeYear = entry.year;
     }
-    if (activeYear === lastActiveYear) return;
-    lastActiveYear = activeYear;
-    let activeLink = null;
-    yearNavLinks.forEach((link) => {
-      const active = activeYear !== null && activeYear === link.dataset.readingYearLink;
-      link.classList.toggle("is-active", active);
-      if (active) {
-        link.setAttribute("aria-current", "location");
-        activeLink = link;
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-    if (activeLink) syncMobileYearRail(activeLink);
+    const link = yearNavByYear.get(activeYear);
+    if (link !== activeYearLink) {
+      activeYearLink?.classList.remove("is-active");
+      activeYearLink?.removeAttribute("aria-current");
+      link?.classList.add("is-active");
+      link?.setAttribute("aria-current", "location");
+      activeYearLink = link;
+      centerYearLink = true;
+    }
+    if (centerYearLink && link) syncMobileYearRail(link);
+    centerYearLink = false;
   };
   const requestYearUpdate = () => {
     if (yearFrame === null) yearFrame = requestAnimationFrame(updateActiveYear);
@@ -127,15 +126,20 @@ if (readingList) {
     const year = yearSelect.value;
     const starred = featuredFilter.getAttribute("aria-pressed") === "true";
     const yearCounts = new Map();
-    let count = 0;
-    recordIndex.forEach(({ node, topics, year: itemYear, featured, search }) => {
+    let count = 0, visibilityChanged = false;
+    // Browsing, topic, year and journal filters use only compact metadata.
+    if (q && !searchIndex) searchIndex = records.map((node) => normalize(node.dataset.readingSearch));
+    recordIndex.forEach(({ node, topics, year: itemYear, featured }, index) => {
       const shouldHide = Boolean(
         (activeTopic && !topics.includes(activeTopic)) ||
         (year && itemYear !== year) ||
         (starred && !featured) ||
-        (q && !search.includes(q))
+        (q && !searchIndex[index].includes(q))
       );
-      if (node.hidden !== shouldHide) node.hidden = shouldHide;
+      if (node.hidden !== shouldHide) {
+        node.hidden = shouldHide;
+        visibilityChanged = true;
+      }
       if (!shouldHide) {
         count += 1;
         yearCounts.set(itemYear, (yearCounts.get(itemYear) || 0) + 1);
@@ -147,7 +151,7 @@ if (readingList) {
       if (group.hidden !== groupHidden) group.hidden = groupHidden;
       const countText = `${n} ${n === 1 ? "paper" : "papers"}`;
       if (countNode.textContent !== countText) countNode.textContent = countText;
-      if (navLink) {
+      if (navLink && navLink.getAttribute("aria-disabled") !== String(groupHidden)) {
         navLink.classList.toggle("is-unavailable", groupHidden);
         navLink.setAttribute("aria-disabled", String(groupHidden));
         if (groupHidden) navLink.setAttribute("tabindex", "-1");
@@ -162,10 +166,14 @@ if (readingList) {
       q ? `matching “${searchInput.value.trim()}”` : "",
     ].filter(Boolean).join(" ");
     readingStatus.textContent = `Showing ${count} of ${records.length} papers${detail ? ` ${detail}` : ""}`;
-    resetFilters.forEach((button) => { button.disabled = !(q || year || activeTopic || starred); });
-    topicFilters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.topicFilter === (activeTopic || "all"))));
-    yearMetricsDirty = true;
-    lastActiveYear = null;
+    const filtersCleared = !(q || year || activeTopic || starred);
+    resetFilters.forEach((button) => { if (button.disabled !== filtersCleared) button.disabled = filtersCleared; });
+    topicFilters.forEach((button) => {
+      const pressed = String(button.dataset.topicFilter === (activeTopic || "all"));
+      if (button.getAttribute("aria-pressed") !== pressed) button.setAttribute("aria-pressed", pressed);
+    });
+    if (visibilityChanged) yearMetricsDirty = true;
+    centerYearLink = true;
     requestYearUpdate();
     if (persist) persistFilters();
   };
