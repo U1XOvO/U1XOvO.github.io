@@ -1185,13 +1185,13 @@
     contain: strict;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 48% 56% at 74% 46%, rgba(255, 255, 255, 0.86), transparent 70%),
-      radial-gradient(ellipse 70% 60% at 88% 12%, rgba(220, 238, 250, 0.62), transparent 72%),
-      radial-gradient(ellipse 60% 64% at 8% 78%, rgba(248, 220, 230, 0.52), transparent 70%),
-      radial-gradient(ellipse 54% 50% at 46% 96%, rgba(232, 225, 248, 0.5), transparent 72%),
-      var(--paper);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+      radial-gradient(ellipse 68% 60% at 86% 14%, rgba(188, 216, 240, 0.72), transparent 72%),
+      radial-gradient(ellipse 62% 64% at 12% 78%, rgba(238, 198, 214, 0.64), transparent 70%),
+      radial-gradient(ellipse 58% 54% at 46% 18%, rgba(192, 224, 206, 0.56), transparent 72%),
+      radial-gradient(ellipse 56% 52% at 84% 82%, rgba(212, 200, 238, 0.62), transparent 72%),
+      #efeaf0;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
   }
 
   .hero-caustic-wash {
@@ -1420,7 +1420,7 @@
     bottom: 14px;
     width: 92%;
     height: 70px;
-    background: radial-gradient(ellipse closest-side, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.28) 54%, transparent);
+    background: radial-gradient(ellipse closest-side, rgba(255, 252, 254, 0.42), rgba(255, 252, 254, 0.14) 56%, transparent);
     transition: background-color 600ms ease;
   }
 
@@ -1628,7 +1628,7 @@
     position: absolute;
     inset: 14% 8% 12%;
     border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.72), var(--hero-accent-wash) 46%, transparent 72%);
+    background: radial-gradient(ellipse, rgba(255, 252, 254, 0.28), var(--hero-accent-wash) 44%, transparent 72%);
     animation: mascot-idle-glow 5.8s ease-in-out infinite;
     animation-play-state: paused;
   }
