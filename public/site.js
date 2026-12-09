@@ -221,15 +221,14 @@ if (heroPlayground) {
   updateMotion();
 }
 
-// Optical Molecular Lattice Hero choreography: coordinates mascot activation,
-// pedestal pulse rings, observatory halo flare, and gentle scroll-depth drift.
+// Hero choreography: coordinates mascot activation, the pedestal light pulse,
+// and gentle scroll-depth drift.
 const glassLab = document.querySelector("[data-glass-lab]");
 if (glassLab) {
   const trigger = glassLab.querySelector("[data-hero-remix]");
   const character = glassLab.querySelector("[data-mascot-entry]");
   const heroCopyNode = glassLab.querySelector(".hero-copy");
   const pedestalPulse = glassLab.querySelector("[data-pedestal-pulse]");
-  const haloGlow = glassLab.querySelector(".halo-lens-glow");
   const mascotSparks = [...glassLab.querySelectorAll(".mascot-spark")];
   const status = glassLab.querySelector("[data-lab-status]");
   let frame = 0, bounds = null, inView = true, pageActive = true;
@@ -330,14 +329,6 @@ if (glassLab) {
         { transform: "scale(1.06)", opacity: 0.62, offset: 0.18 },
         { transform: "scale(1.48)", opacity: 0 }
       ], { duration: 1150, easing }));
-    }
-
-    if (typeof haloGlow?.animate === "function") {
-      current.push(haloGlow.animate([
-        { opacity: 0.72, transform: "scale(1)" },
-        { opacity: 1, transform: "scale(1.09)", offset: 0.35 },
-        { opacity: 0.72, transform: "scale(1)" }
-      ], { duration: 1200, easing }));
     }
 
     if (announce && mascotSparks.length) {

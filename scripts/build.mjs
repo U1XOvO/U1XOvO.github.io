@@ -244,11 +244,6 @@ const heroMascot = `<span class="hero-mascot-entry" data-mascot-entry>
   <span class="hero-mascot-effects" aria-hidden="true">
     <span class="mascot-arrival-flash"></span><span class="mascot-arrival-ring"></span>
     ${Array.from({ length: 6 }, (_, index) => `<span class="mascot-spark mascot-spark-${index + 1}"></span>`).join("")}
-    <span class="mascot-ambient">
-      <span class="mascot-ambient-orbit mascot-ambient-orbit-one"></span>
-      ${Array.from({ length: 2 }, (_, index) => `<span class="mascot-ambient-cell mascot-ambient-cell-${index + 1}"></span>`).join("")}
-      ${Array.from({ length: 2 }, (_, index) => `<span class="mascot-ambient-star mascot-ambient-star-${index + 1}"></span>`).join("")}
-    </span>
   </span>
   <span class="hero-mascot-idle">
     <img class="hero-mascot-art" data-hero-mascot-art src="${escapeHtml(profile.heroMascot.image)}" alt="${escapeHtml(profile.heroMascot.imageAlt)}" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="high">${heroMascotRig}
@@ -281,6 +276,7 @@ const home = layout({
         <span class="hero-caustic-wash hero-caustic-wash-a"></span>
         <span class="hero-caustic-wash hero-caustic-wash-b"></span>
         <canvas class="hero-kinetic-canvas" data-hero-canvas></canvas>
+        <span class="hero-field-grain"></span>
       </div>
       <section class="home-profile editorial-hero shell" id="hero-stage" data-hero-playground aria-labelledby="profile-title">
         <div class="hero-identity-column">
@@ -300,15 +296,9 @@ const home = layout({
           </aside>
         </div>
         <div class="hero-showcase-column">
-          <div class="hero-observatory-halo" aria-hidden="true">
-            <span class="halo-arc halo-arc-outer"></span>
-            <span class="halo-arc halo-arc-inner"></span>
-            <span class="halo-lens-glow"></span>
-          </div>
           <div class="hero-pedestal" aria-hidden="true">
             <span class="pedestal-pulse" data-pedestal-pulse></span>
-            <span class="pedestal-ring pedestal-ring-outer"></span>
-            <span class="pedestal-ring pedestal-ring-inner"></span>
+            <span class="pedestal-pool"></span>
             <span class="pedestal-shadow"></span>
           </div>
           <button class="hero-mascot" type="button" data-hero-remix aria-label="${escapeHtml(profile.heroMascot.interactionLabel)}" disabled>
@@ -319,13 +309,9 @@ const home = layout({
             </span>
           </button>
         </div>
-        <button class="hero-motion-toggle" type="button" data-hero-motion-toggle aria-label="Pause background animation" title="Pause background animation">
-          <span class="motion-toggle-icon" aria-hidden="true"></span>
-          <span class="motion-toggle-text" data-motion-toggle-label>Pause</span>
-        </button>
         <p class="sr-only" data-lab-status role="status"></p>
       </section>
-      <div class="hero-horizon" aria-hidden="true"><span class="hero-horizon-node"></span></div>
+      <div class="hero-horizon" aria-hidden="true"></div>
     </div>
     <section class="home-work shell" id="home-work-section" aria-labelledby="home-work-title" data-section-ambiance="pink" data-home-chapter="work">
       <div class="section-heading editorial-section-heading">
