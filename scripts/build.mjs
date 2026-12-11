@@ -146,33 +146,11 @@ function layout({ title, description, pathname, content, pageClass = "", languag
     <meta name="twitter:image" content="${site.url}/images/og.png">
     <link rel="canonical" href="${canonical}">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>${pageClass === "page-home" ? `\n    <link rel="preload" href="${escapeHtml(profile.heroMascot.image)}" as="image" type="image/webp" fetchpriority="high">` : ""}
+    <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>${pageClass === "page-home" ? `\n    <link rel="preload" href="${escapeHtml(profile.heroWallpaper.image)}" as="image" type="image/webp" fetchpriority="high">` : ""}
     <link rel="stylesheet" href="/assets/shared.css">${styles.has(assetName) ? `\n    <link rel="stylesheet" href="/assets/${assetName}.css">` : ""}
-    <link rel="expect" href="${expectTarget}" blocking="render">${pageClass === "page-home" ? `
-    <script>
-      try {
-        const navigation = performance.getEntriesByType("navigation")[0];
-        if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-            (navigation?.type === "reload" || !sessionStorage.getItem("u1x-overture"))) {
-          document.documentElement.dataset.overture = "local";
-          const preload = document.createElement("link");
-          preload.rel = "modulepreload";
-          preload.href = "/overture.js";
-          document.head.append(preload);
-        }
-      } catch {}
-    </script>` : ""}
+    <link rel="expect" href="${expectTarget}" blocking="render">
     <title>${escapeHtml(pageTitle)}</title>
-    <script type="module" src="/assets/shared.js"></script>${scripts.has(assetName) ? `\n    <script type="module" src="/assets/${assetName}.js"></script>` : ""}${pageClass === "page-home" ? `
-    <script type="module" src="/hero-stage.js"></script>
-    <script type="module">
-      if (document.documentElement.dataset.overture === "local") {
-        import("/overture.js").catch(() => {
-          delete document.documentElement.dataset.overture;
-          window.dispatchEvent(new CustomEvent("u1x:overture-done"));
-        });
-      }
-    </script>` : ""}${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
+    <script type="module" src="/assets/shared.js"></script>${scripts.has(assetName) ? `\n    <script type="module" src="/assets/${assetName}.js"></script>` : ""}${pageClass === "page-home" ? `\n    <script type="module" src="/hero-stage.js"></script>` : ""}${pageClass === "page-library" ? `\n    <script type="module" src="/literature.js"></script>` : ""}
   </head>
   <body${pageClass ? ` class="${escapeHtml(pageClass)}"` : ""} data-ambiance="${({ "page-projects": "pink", "page-library": "blue", "page-paper": "mint", "page-acgn": "lavender", "page-anime": "lavender" })[pageClass] || "mint"}">
     <a class="skip-link" href="#main">${escapeHtml(ui.skipLink)}</a>
@@ -232,51 +210,19 @@ const homePortalTopics = literature.topics
   .filter(({ id }) => id !== "all")
   .map((topic, index) => `<a class="portal-topic-pill tone-${escapeHtml(topic.tone)}" style="--pill-index:${index}" href="/library/?topic=${escapeHtml(topic.id)}" data-magnetic><span>${escapeHtml(topic.label)}</span><strong>${topic.count}</strong></a>`)
   .join("");
-const heroMascotRig = profile.heroMascot.rig?.hair && profile.heroMascot.rig?.body && profile.heroMascot.rig?.blink
-  ? `\n    <span class="mascot-rig" aria-hidden="true">
-      <span class="mascot-rig-hair mascot-rig-motion"><img data-mascot-part src="${escapeHtml(profile.heroMascot.rig.hair)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low"></span>
-      <img class="mascot-rig-body" data-mascot-part src="${escapeHtml(profile.heroMascot.rig.body)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low">
-      <img class="mascot-rig-arm" data-mascot-part src="${escapeHtml(profile.heroMascot.image)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async">
-      <img class="mascot-rig-blink mascot-rig-motion" data-mascot-part src="${escapeHtml(profile.heroMascot.rig.blink)}" alt="" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="low">
-    </span>`
-  : "";
-const heroMascot = `<span class="hero-mascot-entry" data-mascot-entry>
-  <span class="hero-mascot-effects" aria-hidden="true">
-    <span class="mascot-arrival-flash"></span><span class="mascot-arrival-ring"></span>
-    ${Array.from({ length: 6 }, (_, index) => `<span class="mascot-spark mascot-spark-${index + 1}"></span>`).join("")}
-  </span>
-  <span class="hero-mascot-idle">
-    <img class="hero-mascot-art" data-hero-mascot-art src="${escapeHtml(profile.heroMascot.image)}" alt="${escapeHtml(profile.heroMascot.imageAlt)}" width="${profile.heroMascot.width}" height="${profile.heroMascot.height}" decoding="async" fetchpriority="high">${heroMascotRig}
-  </span>
-</span>`;
-
 const home = layout({
   title: "",
   description: site.description,
   pathname: "/",
   pageClass: "page-home",
   content: `
-    <div class="home-overture" data-home-overture>
-      <div class="overture-backdrop" aria-hidden="true">
-        <span class="overture-grain"></span>
-      </div>
-      <canvas class="overture-particle-canvas" data-overture-canvas aria-hidden="true"></canvas>
-      <div class="overture-center" aria-hidden="true">
-        <span class="overture-ring-halo" data-overture-halo></span>
-        <div class="overture-crest" data-overture-crest>
-          <span class="overture-wordmark">U1X<span class="brand-dot">.</span></span>
-          <span class="overture-tagline">${escapeHtml(researchWords.join(" "))}</span>
-        </div>
-      </div>
-      <button class="overture-skip" type="button" data-overture-skip aria-label="Skip intro animation">Skip <span aria-hidden="true">✦</span></button>
-    </div>
     <div class="home-scroll-bar" aria-hidden="true"><span data-home-scroll-bar></span></div>
-    <div class="hero-scroll" data-hero-scroll data-glass-lab data-section-ambiance="mint" data-home-chapter="hero">
-      <div class="hero-field-backdrop" aria-hidden="true">
-        <span class="hero-caustic-wash hero-caustic-wash-a"></span>
-        <span class="hero-caustic-wash hero-caustic-wash-b"></span>
-        <canvas class="hero-kinetic-canvas" data-hero-canvas></canvas>
-        <span class="hero-field-grain"></span>
+    <div class="hero-scroll" data-hero-scroll data-glass-lab data-section-ambiance="blue" data-home-chapter="hero">
+      <div class="hero-field-backdrop">
+        <img class="hero-wallpaper-fallback" data-hero-wallpaper data-hero-mask="${escapeHtml(profile.heroWallpaper.mask)}" src="${escapeHtml(profile.heroWallpaper.image)}" alt="${escapeHtml(profile.heroWallpaper.imageAlt)}" width="${profile.heroWallpaper.width}" height="${profile.heroWallpaper.height}" fetchpriority="high" decoding="async">
+        <canvas class="hero-kinetic-canvas" data-hero-canvas aria-hidden="true"></canvas>
+        <span class="hero-readability-veil" aria-hidden="true"></span>
+        <span class="hero-field-grain" aria-hidden="true"></span>
       </div>
       <section class="home-profile editorial-hero shell" id="hero-stage" data-hero-playground aria-labelledby="profile-title">
         <div class="hero-identity-column">
@@ -295,21 +241,6 @@ const home = layout({
             </div>
           </aside>
         </div>
-        <div class="hero-showcase-column">
-          <div class="hero-pedestal" aria-hidden="true">
-            <span class="pedestal-pulse" data-pedestal-pulse></span>
-            <span class="pedestal-pool"></span>
-            <span class="pedestal-shadow"></span>
-          </div>
-          <button class="hero-mascot" type="button" data-hero-remix aria-label="${escapeHtml(profile.heroMascot.interactionLabel)}" disabled>
-            ${heroMascot}
-            <span class="hero-mascot-cue" aria-hidden="true">
-              <span class="mascot-cue-glyph">✦</span>
-              <span class="mascot-cue-text">${escapeHtml(profile.heroMascot.interactionLabel)}</span>
-            </span>
-          </button>
-        </div>
-        <p class="sr-only" data-lab-status role="status"></p>
       </section>
       <div class="hero-horizon" aria-hidden="true"></div>
     </div>

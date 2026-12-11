@@ -77,10 +77,15 @@ assert.ok(Array.isArray(profile.featuredProjectIds), "homepage featured projects
 assert.equal(new Set(profile.featuredProjectIds).size, profile.featuredProjectIds.length, "homepage featured projects must be unique");
 for (const id of profile.featuredProjectIds) assert.ok(projects.projects.some((project) => project.id === id), `unknown homepage project: ${id}`);
 assert.ok(papers.papers.some((paper) => paper.id === profile.featuredPaperId), "homepage publication must reference a real paper");
-assert.match(profile.heroMascot?.image || "", /^\/images\/[a-z0-9-]+\.webp$/, "homepage mascot must use a local WebP path");
-assert.ok(profile.heroMascot.imageAlt?.trim(), "homepage mascot needs meaningful alternative text");
-assert.ok(profile.heroMascot.interactionLabel?.trim(), "homepage mascot interaction needs an accessible label");
-assert.ok(Number.isInteger(profile.heroMascot.width) && profile.heroMascot.width > 0 && Number.isInteger(profile.heroMascot.height) && profile.heroMascot.height > 0, "homepage mascot needs positive native dimensions");
+assert.match(profile.heroWallpaper?.image || "", /^\/images\/[a-z0-9-]+\.webp$/, "homepage wallpaper must use a local WebP path");
+assert.match(profile.heroWallpaper?.mask || "", /^\/images\/[a-z0-9-]+\.png$/, "homepage wallpaper mask must use a local PNG path");
+assert.ok(profile.heroWallpaper.imageAlt?.trim(), "homepage wallpaper needs meaningful alternative text");
+assert.ok(Number.isInteger(profile.heroWallpaper.width) && profile.heroWallpaper.width > 0 && Number.isInteger(profile.heroWallpaper.height) && profile.heroWallpaper.height > 0, "homepage wallpaper needs positive native dimensions");
+const heroWallpaperBytes = await readFile(path.join(root, "public", profile.heroWallpaper.image.slice(1)));
+assert.equal(heroWallpaperBytes.toString("ascii", 0, 4), "RIFF", "homepage wallpaper must be a valid WebP");
+assert.equal(heroWallpaperBytes.toString("ascii", 8, 12), "WEBP", "homepage wallpaper must be a valid WebP");
+const heroMaskBytes = await readFile(path.join(root, "public", profile.heroWallpaper.mask.slice(1)));
+assert.equal(heroMaskBytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "homepage wallpaper mask must be a valid PNG");
 
 assert.ok(Array.isArray(literature.topics), "literature.json topics must be an array");
 assert.ok(Array.isArray(literature.edges), "literature.json edges must be an array");
@@ -419,11 +424,7 @@ for (const relativeHtml of htmlFiles) {
   const modules = tagsWithAttribute(html, "script", "src").map((tag) => attributeValue(tag, "src"));
   const pageModules = route === "home" ? ["/hero-stage.js"] : route === "library" ? ["/literature.js"] : [];
   assert.deepEqual(modules, ["/assets/shared.js", `/assets/${route}.js`, ...pageModules], `${relativeHtml} must load only its own modules`);
-  if (relativeHtml === "index.html") {
-    assert.match(html, /if \(document\.documentElement\.dataset\.overture === "local"\)\s*\{\s*import\("\/overture\.js"\)/, "homepage must load the intro only on eligible visits");
-  } else {
-    assert.doesNotMatch(html, /\/overture\.js/, `${relativeHtml} must not load /overture.js`);
-  }
+  assert.doesNotMatch(html, /\/overture\.js/, `${relativeHtml} must not load /overture.js`);
 
   for (const match of html.matchAll(linkPattern)) {
     const reference = match[1].split("#")[0].split("?")[0];
@@ -453,14 +454,14 @@ const projectsHtml = await readFile(path.join(dist, "projects", "index.html"), "
 const libraryHtml = await readFile(path.join(dist, "library", "index.html"), "utf8");
 const notFoundHtml = await readFile(path.join(dist, "404.html"), "utf8");
 assert.equal(tagsWithAttribute(homeHtml, "[a-z][a-z0-9]*", "data-hero-scroll").length, 1, "homepage must contain one hero scroll wrapper");
-assert.match(homeHtml, /dataset\.overture\s*=\s*"local"/, "homepage overture bootstrap must use localized non-blocking mode");
-assert.doesNotMatch(homeHtml, /\b(?:data-helix-node|hero-guide)\b/, "homepage must omit the removed helix guide cards");
+assert.doesNotMatch(homeHtml, /\b(?:data-helix-node|hero-guide|data-hero-mascot-art|hero-showcase-column|data-home-overture)\b/, "homepage must omit the removed mascot, overture, and helix guide markup");
 assert.doesNotMatch(homeHtml, /\b(?:data-helix-canvas|data-dna-[\w-]+)\b/, "homepage must replace the old animated DNA artwork");
-const mascotImages = tagsWithAttribute(homeHtml, "img", "data-hero-mascot-art");
-assert.equal(mascotImages.length, 1, "homepage must contain one biology mascot image");
-for (const [attribute, value] of [["src", profile.heroMascot.image], ["alt", profile.heroMascot.imageAlt], ["width", String(profile.heroMascot.width)], ["height", String(profile.heroMascot.height)]]) {
-  assert.equal(attributeValue(mascotImages[0], attribute), escapeHtml(value), `homepage mascot ${attribute} must match its configured artwork`);
+const wallpaperImages = tagsWithAttribute(homeHtml, "img", "data-hero-wallpaper");
+assert.equal(wallpaperImages.length, 1, "homepage must contain one hero wallpaper image");
+for (const [attribute, value] of [["src", profile.heroWallpaper.image], ["data-hero-mask", profile.heroWallpaper.mask], ["alt", profile.heroWallpaper.imageAlt], ["width", String(profile.heroWallpaper.width)], ["height", String(profile.heroWallpaper.height)], ["fetchpriority", "high"]]) {
+  assert.equal(attributeValue(wallpaperImages[0], attribute), escapeHtml(value), `homepage wallpaper ${attribute} must match its configured artwork`);
 }
+assert.equal(tagsWithAttribute(homeHtml, "button", "data-hero-motion-toggle").length, 0, "homepage must omit the removed pause motion button");
 for (const className of ["home-publication", "home-library"]) {
   const section = tagsWithAttribute(homeHtml, "section", "data-reveal").find((tag) => attributeValue(tag, "class")?.split(/\s+/).includes(className));
   assert.ok(section, `homepage ${className} must participate in progressive scroll reveals`);
@@ -652,7 +653,9 @@ for (const [index, cardBody] of paperCardBodies.entries()) {
   assert.match(cardBody, new RegExp(`<span>IF<\\/span><strong>${metrics.impactFactor.replace(".", "\\.")}<\\/strong>`), `${papers.papers[index].id} missing current IF`);
   assert.match(cardBody, new RegExp(`<span>5Y IF<\\/span><strong>${metrics.fiveYearImpactFactor.replace(".", "\\.")}<\\/strong>`), `${papers.papers[index].id} missing current 5Y IF`);
 }
-await access(path.join(dist, "overture.js"));
+await access(path.join(dist, "hero-stage.js"));
+await access(path.join(dist, profile.heroWallpaper.image.slice(1)));
+await access(path.join(dist, profile.heroWallpaper.mask.slice(1)));
 await access(path.join(dist, "images", "og.png"));
 await access(path.join(dist, "images", "favicon.svg"));
 await access(path.join(dist, "images", "github-avatar.jpg"));

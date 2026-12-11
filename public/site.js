@@ -32,20 +32,10 @@ const heroPlayground = document.querySelector("[data-hero-playground]");
 if (heroPlayground) {
   const heroCopy = heroPlayground.querySelector(".hero-copy") || heroPlayground;
   const letters = [...heroPlayground.querySelectorAll("[data-hero-letter]")];
-  const remix = heroPlayground.querySelector("[data-hero-remix]");
-  const mascot = remix.querySelector("[data-hero-mascot-art]");
-  const mascotEntry = remix.querySelector("[data-mascot-entry]") || mascot;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const offsets = letters.map(() => ({ lift: "0.00px", tilt: "0.00deg" }));
-  let visible = !("IntersectionObserver" in window), pageActive = true;
-  let mascotReady = false, mascotEntered = false, preparingMascot = false;
-  let frame = 0, pointer = null, centers = [], burst = [], decodeTimer;
-  heroPlayground.dataset.mascotReady = "false";
-  // A stalled request must not leave the no-JavaScript-visible artwork hidden.
-  const preparationTimer = setTimeout(() => { heroPlayground.dataset.mascotReady = "true"; }, 8000);
-  const arrivalAnimations = () => typeof mascotEntry.getAnimations === "function"
-    ? mascotEntry.getAnimations({ subtree: true }).filter((animation) => animation.animationName?.startsWith("mascot-arrive-"))
-    : [];
+  let frame = 0, pointer = null, centers = [];
+
   const clearPointer = () => {
     if (!frame && !pointer) return;
     cancelAnimationFrame(frame);
@@ -57,102 +47,6 @@ if (heroPlayground) {
       if (offset.tilt !== "0.00deg") { letter.style.removeProperty("--letter-tilt"); offset.tilt = "0.00deg"; }
     });
   };
-  const cancelBurst = () => { burst.forEach((animation) => animation.cancel()); burst = []; };
-  const updateMotion = () => {
-    const overtureState = document.documentElement.dataset.overture;
-    const curtainHolding = overtureState === "local" || overtureState === "active" || overtureState === "revealing";
-    const foreground = visible && pageActive && !document.hidden && !curtainHolding;
-    if (mascotReady && foreground && !mascotEntered) {
-      mascotEntered = true;
-      heroPlayground.dataset.mascotEntered = "true";
-    }
-    const active = mascotReady && foreground && !reduceMotion.matches;
-    heroPlayground.dataset.motionActive = String(active);
-    remix.disabled = !active || typeof mascot.animate !== "function";
-    if (!active) { clearPointer(); cancelBurst(); }
-    arrivalAnimations().forEach((animation) => {
-      if (!active && animation.playState === "running") animation.pause();
-      else if (active && animation.playState === "paused") animation.play();
-    });
-  };
-  window.addEventListener("u1x:overture-crystallize", () => {
-    mascotEntered = true;
-    heroPlayground.dataset.mascotEntered = "true";
-    heroPlayground.dataset.particleCrystallized = "true";
-    remix.dataset.crystallized = "true";
-  }, { once: true });
-  window.addEventListener("u1x:overture-done", () => {
-    delete remix.dataset.crystallized;
-    updateMotion();
-  }, { once: true });
-  const finishMascotPreparation = () => {
-    if (mascotReady) return;
-    mascotReady = true;
-    clearTimeout(preparationTimer);
-    clearTimeout(decodeTimer);
-    heroPlayground.dataset.mascotReady = "true";
-    updateMotion();
-  };
-  const prepareMascot = () => {
-    if (preparingMascot || mascotReady) return;
-    preparingMascot = true;
-    if (!mascot.naturalWidth || typeof mascot.decode !== "function") {
-      finishMascotPreparation();
-      return;
-    }
-    // Loading has completed; decode failures or a hung decode still release the artwork.
-    decodeTimer = setTimeout(finishMascotPreparation, 8000);
-    try { Promise.resolve(mascot.decode()).then(finishMascotPreparation, finishMascotPreparation); }
-    catch { finishMascotPreparation(); }
-  };
-  mascot.addEventListener("load", prepareMascot, { once: true });
-  mascot.addEventListener("error", finishMascotPreparation, { once: true });
-  // Reveal the articulated character only after every layer is usable. The
-  // complete illustration remains visible if a request or decode fails.
-  const mascotParts = [...remix.querySelectorAll("[data-mascot-part]")];
-  if (mascotParts.length === 4) {
-    let rigSettled = false, preparedParts = 0;
-    const rigListeners = [];
-    const finishRigPreparation = (ready) => {
-      if (rigSettled) return;
-      rigSettled = true;
-      clearTimeout(rigTimer);
-      rigListeners.forEach(([part, loaded, failed]) => {
-        part.removeEventListener("load", loaded);
-        part.removeEventListener("error", failed);
-      });
-      heroPlayground.dataset.mascotRig = ready ? "ready" : "fallback";
-      if (ready) window.dispatchEvent(new CustomEvent("u1x:mascot-rig-ready"));
-    };
-    const rigTimer = setTimeout(() => finishRigPreparation(false), 8000);
-    mascotParts.forEach((part) => {
-      if (rigSettled) return;
-      let preparing = false;
-      const failed = () => finishRigPreparation(false);
-      const loaded = () => {
-        if (preparing || rigSettled) return;
-        preparing = true;
-        if (!part.naturalWidth || !part.naturalHeight || typeof part.decode !== "function") {
-          failed();
-          return;
-        }
-        const decoded = () => {
-          if (rigSettled) return;
-          if (!part.naturalWidth || !part.naturalHeight) { failed(); return; }
-          preparedParts += 1;
-          if (preparedParts === mascotParts.length) finishRigPreparation(true);
-        };
-        try { Promise.resolve(part.decode()).then(decoded, failed); }
-        catch { failed(); }
-      };
-      part.addEventListener("load", loaded, { once: true });
-      part.addEventListener("error", failed, { once: true });
-      rigListeners.push([part, loaded, failed]);
-      if (part.complete) loaded();
-    });
-  } else if (mascotParts.length) {
-    heroPlayground.dataset.mascotRig = "fallback";
-  }
   const measureLetters = () => {
     centers = letters.map((letter) => {
       const rect = letter.parentElement.getBoundingClientRect();
@@ -176,7 +70,6 @@ if (heroPlayground) {
   heroCopy.addEventListener("pointerenter", () => {
     if (finePointer.matches && !reduceMotion.matches) measureLetters();
   });
-  // Refresh invalidated geometry on demand and skip unchanged style writes.
   heroCopy.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch" || !finePointer.matches || reduceMotion.matches) return;
     pointer = { x: event.clientX, y: event.clientY };
@@ -185,61 +78,18 @@ if (heroPlayground) {
   heroCopy.addEventListener("pointerleave", clearPointer);
   window.addEventListener("scroll", () => { clearPointer(); centers = []; }, { passive: true });
   window.addEventListener("resize", () => { clearPointer(); centers = []; }, { passive: true });
-  remix.addEventListener("click", () => {
-    if (remix.disabled) return;
-    cancelBurst();
-    const animations = letters.map((letter, index) => letter.animate([
-      { transform: "translateY(0) rotate(0)" },
-      { transform: `translateY(-5px) rotate(${index % 2 ? 1.8 : -1.8}deg)`, offset: .34 },
-      { transform: "translateY(2px) rotate(0)", offset: .68 },
-      { transform: "translateY(0) rotate(0)" }
-    ], { duration: 680, delay: index * 26, easing: "cubic-bezier(.22,1,.36,1)" }));
-    if (!heroPlayground.closest("[data-glass-lab]")) {
-      const arrivals = arrivalAnimations();
-      arrivals.forEach((animation) => { animation.currentTime = 0; animation.play(); });
-      if (!arrivals.length) animations.push(mascot.animate([
-        { transform: "translateY(0) rotate(0)" },
-        { transform: "translateY(-6px) rotate(-2deg)", offset: .32 },
-        { transform: "translateY(-2px) rotate(1.5deg)", offset: .65 },
-        { transform: "translateY(0) rotate(0)" }
-      ], { duration: 900, easing: "cubic-bezier(.22,1,.36,1)" }));
-    }
-    burst = animations;
-    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
-      if (burst === animations) burst = [];
-    });
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateMotion(); }).observe(remix);
-  }
-  document.addEventListener("visibilitychange", updateMotion);
-  reduceMotion.addEventListener("change", updateMotion);
+  reduceMotion.addEventListener("change", clearPointer);
   finePointer.addEventListener("change", clearPointer);
-  window.addEventListener("pagehide", () => { pageActive = false; updateMotion(); });
-  window.addEventListener("pageshow", () => { pageActive = true; updateMotion(); });
-  if (mascot.complete) prepareMascot();
-  updateMotion();
 }
 
-// Hero choreography: coordinates mascot activation, the pedestal light pulse,
-// and gentle scroll-depth drift.
+// Hero choreography: gentle scroll-depth drift on the headline lockup.
 const glassLab = document.querySelector("[data-glass-lab]");
 if (glassLab) {
-  const trigger = glassLab.querySelector("[data-hero-remix]");
-  const character = glassLab.querySelector("[data-mascot-entry]");
   const heroCopyNode = glassLab.querySelector(".hero-copy");
-  const pedestalPulse = glassLab.querySelector("[data-pedestal-pulse]");
-  const mascotSparks = [...glassLab.querySelectorAll(".mascot-spark")];
-  const status = glassLab.querySelector("[data-lab-status]");
   let frame = 0, bounds = null, inView = true, pageActive = true;
-  let measurePending = true, animations = [], awakeCount = 0, lastFrameTime = 0;
+  let measurePending = true, lastFrameTime = 0;
   let scrollPos = 0, lastCopyTransform = "";
 
-  const stopAwakening = () => {
-    animations.forEach((animation) => animation.cancel());
-    animations = [];
-    delete glassLab.dataset.labAwake;
-  };
   const motionAllowed = () => pageActive && !document.hidden && !reduceMotion.matches;
 
   const paintScroll = (timestamp) => {
@@ -280,7 +130,6 @@ if (glassLab) {
       frame = 0;
       lastFrameTime = 0;
       scrollPos = 0;
-      stopAwakening();
       if (heroCopyNode) {
         heroCopyNode.style.removeProperty("transform");
         lastCopyTransform = "";
@@ -291,87 +140,13 @@ if (glassLab) {
     }
   };
 
-  const playLabPulse = (announce = true) => {
-    let harmonyName = "";
-    window.dispatchEvent(new CustomEvent("u1x:hero-awaken", {
-      detail: {
-        cyclePalette: announce,
-        onHarmony: (name) => { harmonyName = name; }
-      }
-    }));
-
-    if (!motionAllowed()) {
-      if (announce && status) {
-        awakeCount += 1;
-        status.textContent = harmonyName ? `Glass laboratory theme set to ${harmonyName}.` : "Glass laboratory theme updated.";
-      }
-      return;
-    }
-
-    stopAwakening();
-    glassLab.dataset.labAwake = "true";
-    if (announce && status) status.textContent = "";
-    const easing = "cubic-bezier(.22,1,.36,1)";
-    const current = [];
-
-    if (announce && typeof character?.animate === "function") {
-      current.push(character.animate([
-        { transform: "translateY(0) rotate(0) scale(1)" },
-        { transform: "translateY(-11px) rotate(-1.8deg) scale(1.018)", offset: 0.32 },
-        { transform: "translateY(2px) rotate(0.9deg) scale(0.995)", offset: 0.68 },
-        { transform: "translateY(0) rotate(0) scale(1)" }
-      ], { duration: 960, easing }));
-    }
-
-    if (typeof pedestalPulse?.animate === "function") {
-      current.push(pedestalPulse.animate([
-        { transform: "scale(0.84)", opacity: 0 },
-        { transform: "scale(1.06)", opacity: 0.62, offset: 0.18 },
-        { transform: "scale(1.48)", opacity: 0 }
-      ], { duration: 1150, easing }));
-    }
-
-    if (announce && mascotSparks.length) {
-      mascotSparks.forEach((spark, index) => {
-        if (typeof spark.animate !== "function") return;
-        const dx = (index % 2 === 0 ? -1 : 1) * (12 + (index % 3) * 5);
-        const dy = -12 - (index % 3) * 8;
-        current.push(spark.animate([
-          { opacity: 0, transform: "translate(0, 8px) scale(0.25) rotate(-25deg)" },
-          { opacity: 0.9, offset: 0.3 },
-          { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(0.7) rotate(35deg)` }
-        ], { duration: 820, delay: index * 45, easing }));
-      });
-    }
-
-    animations = current;
-    Promise.allSettled(current.map((animation) => animation.finished)).then(() => {
-      if (animations !== current) return;
-      animations = [];
-      delete glassLab.dataset.labAwake;
-      if (announce && status) {
-        awakeCount += 1;
-        status.textContent = harmonyName
-          ? `Glass laboratory awakened: ${harmonyName}${awakeCount > 1 ? ` (${awakeCount})` : ""}.`
-          : `Glass laboratory awakened${awakeCount > 1 ? ` ${awakeCount} times` : ""}.`;
-      }
-    });
-  };
-
-  trigger?.addEventListener("click", () => {
-    if (!trigger.disabled) playLabPulse(true);
-  });
-  window.addEventListener("u1x:overture-ribbon-pulse", () => {
-    playLabPulse(false);
-  }, { once: true });
-
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", () => { measurePending = true; queue(); }, { passive: true });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       if (inView) { measurePending = true; queue(); }
-      else { cancelAnimationFrame(frame); frame = 0; lastFrameTime = 0; stopAwakening(); }
+      else { cancelAnimationFrame(frame); frame = 0; lastFrameTime = 0; }
     }, { rootMargin: "100px" }).observe(glassLab);
   }
   if ("ResizeObserver" in window) new ResizeObserver(() => { measurePending = true; queue(); }).observe(glassLab);

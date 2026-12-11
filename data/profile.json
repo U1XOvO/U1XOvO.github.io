@@ -11,12 +11,12 @@
     "haru"
   ],
   "featuredPaperId": "magnetic-hydrogel-biosensor",
-  "heroMascot": {
-    "image": "/images/bio-mascot-illya.webp",
-    "imageAlt": "Chibi casual-outfit Illyasviel von Einzbern with silky silver-ivory hair, a soft crimson-rose side hair ribbon, warm ruby-rose eyes, a pastel blush-pink knit cardigan over a warm-white collared blouse and cream-lavender pleated skirt, holding a translucent frosted-glass protein-ribbon tablet while giving a cheerful wave.",
-    "width": 764,
-    "height": 1152,
-    "interactionLabel": "Awaken the glass laboratory"
+  "heroWallpaper": {
+    "image": "/images/hero-illya-wallpaper.webp",
+    "mask": "/images/hero-illya-mask.png",
+    "imageAlt": "Anime sky-mirror wallpaper featuring Illyasviel von Einzbern on the right in a sheer warm-white and blush-pink dress with flowing silver hair and pink ribbons, standing barefoot in shallow shimmering water reflecting pastel sunrise clouds and distant castles.",
+    "width": 3840,
+    "height": 2160
   },
   "details": [
     {

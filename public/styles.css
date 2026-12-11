@@ -315,7 +315,6 @@
   /* Shared Liquid-Glass Surfaces */
   .site-header,
   .site-footer,
-  .hero-mascot-cue,
   .portal-topic-pill,
   .reading-hover-preview,
   .lost-molecule,
@@ -999,117 +998,10 @@
 
 /* @bundle home */
 /* ==========================================================================
-   6. Module 1: Homepage — Overture, Glass Lab Hero, 1+2 Bento, Paper & Portal
+   6. Module 1: Homepage — Sky-Mirror Live Wallpaper Hero, 1+2 Bento, Paper & Portal
    ========================================================================== */
 @layer pages {
-  /* 6A. Non-Blocking Localized Prismatic Overture */
-  .home-overture {
-    display: none;
-  }
-
-  html[data-overture="local"] .home-overture,
-  html[data-overture="active"] .home-overture,
-  html[data-overture="revealing"] .home-overture {
-    position: fixed;
-    inset: 0;
-    z-index: 110;
-    display: grid;
-    place-items: center;
-    contain: strict;
-    pointer-events: none;
-    animation: overture-failsafe 3.6s linear forwards;
-  }
-
-  .overture-backdrop,
-  .overture-center {
-    display: none;
-  }
-
-  .overture-particle-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    display: block;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .overture-particle-canvas[data-ready="true"] {
-    opacity: 1;
-  }
-
-  .overture-particle-canvas[data-dissolve="true"] {
-    opacity: 0;
-    transition: opacity 380ms ease-out;
-  }
-
-  .overture-skip {
-    position: fixed;
-    right: max(14px, env(safe-area-inset-right));
-    bottom: max(14px, env(safe-area-inset-bottom));
-    z-index: 3;
-    pointer-events: auto;
-    min-block-size: 38px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding-inline: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    border-bottom-color: var(--glass-edge);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.84);
-    box-shadow: 0 8px 20px rgba(72, 88, 120, 0.08), inset 0 1px 0 #ffffff;
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    backdrop-filter: blur(12px) saturate(140%);
-    color: var(--muted);
-    font-size: var(--text-ui);
-    font-weight: 680;
-    cursor: pointer;
-    transition: transform 180ms var(--liquid-ease), color 180ms ease, background-color 180ms ease, opacity 240ms ease;
-  }
-
-  .overture-skip:hover {
-    transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.96);
-    color: var(--pink-ink);
-  }
-
-  @media (pointer: coarse) {
-    .overture-skip {
-      min-block-size: 44px;
-      padding-inline: 16px;
-    }
-  }
-
-  html[data-overture="revealing"] .overture-skip {
-    opacity: 0;
-    transform: translate3d(0, 4px, 0);
-    pointer-events: none;
-  }
-
-  html[data-overture="local"] .page-home [data-hero-playground]:not([data-particle-crystallized="true"]) .hero-mascot:not([data-crystallized="true"]),
-  html[data-overture="active"] .page-home [data-hero-playground]:not([data-particle-crystallized="true"]) .hero-mascot:not([data-crystallized="true"]),
-  html[data-overture="revealing"] .page-home [data-hero-playground]:not([data-particle-crystallized="true"]) .hero-mascot:not([data-crystallized="true"]) {
-    opacity: 0;
-    animation: mascot-crystallize-failsafe 3.6s linear forwards;
-  }
-
-  html[data-overture="local"] .page-home .hero-mascot[data-crystallized="true"],
-  html[data-overture="active"] .page-home .hero-mascot[data-crystallized="true"],
-  html[data-overture="revealing"] .page-home .hero-mascot[data-crystallized="true"] {
-    opacity: 1;
-    animation: none;
-    transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  html[data-overture-skipping="true"] .page-home .hero-mascot[data-crystallized="true"] {
-    transition-duration: 280ms;
-  }
-
-  /* 6B. Top Scroll Hairline (native CSS scroll-driven progress when supported) */
+  /* 6A. Top Scroll Hairline (native CSS scroll-driven progress when supported) */
   .home-scroll-bar {
     position: fixed;
     inset-block-start: 0;
@@ -1137,46 +1029,24 @@
     }
   }
 
-  /* 6C. Act I — Optical Molecular Lattice & Folding Energy Landscape Hero Stage */
+  /* 6B. Act I — Sky-Mirror Interactive Live Wallpaper Hero Stage */
   .page-home .hero-scroll {
-    --hero-accent: var(--green-ink);
-    --hero-accent-soft: rgba(121, 170, 138, 0.24);
-    --hero-accent-secondary: rgba(120, 168, 199, 0.24);
-    --hero-accent-wash: rgba(221, 240, 228, 0.42);
-    --hero-accent-wash-b: rgba(220, 238, 250, 0.36);
+    --hero-accent: var(--blue-ink);
+    --hero-accent-soft: rgba(120, 168, 199, 0.28);
+    --hero-accent-secondary: rgba(217, 155, 177, 0.24);
+    --hero-accent-wash: rgba(220, 238, 250, 0.44);
+    --hero-accent-wash-b: rgba(248, 220, 230, 0.36);
+    --hero-focal-x: 56%;
+    --hero-focal-y: 8%;
     position: relative;
     isolation: isolate;
     overflow: clip;
-    /* Bleed sunlit hero atmosphere seamlessly behind the sticky liquid-glass header (y = 0) */
-    margin-block-start: -84px;
-    padding-block-start: 84px;
+    /* Start cleanly below the floating navigation bar so Illya's head and upper sky stay unobstructed */
+    margin-block-start: 12px;
+    padding-block-start: 0;
   }
 
-  .page-home .hero-scroll[data-lab-harmony="cerulean"] {
-    --hero-accent: var(--blue-ink);
-    --hero-accent-soft: rgba(120, 168, 199, 0.26);
-    --hero-accent-secondary: rgba(154, 130, 193, 0.24);
-    --hero-accent-wash: rgba(220, 238, 250, 0.46);
-    --hero-accent-wash-b: rgba(232, 225, 248, 0.38);
-  }
-
-  .page-home .hero-scroll[data-lab-harmony="wisteria"] {
-    --hero-accent: var(--purple-ink);
-    --hero-accent-soft: rgba(154, 130, 193, 0.26);
-    --hero-accent-secondary: rgba(217, 155, 177, 0.24);
-    --hero-accent-wash: rgba(232, 225, 248, 0.46);
-    --hero-accent-wash-b: rgba(248, 220, 230, 0.36);
-  }
-
-  .page-home .hero-scroll[data-lab-harmony="blush"] {
-    --hero-accent: var(--pink-ink);
-    --hero-accent-soft: rgba(217, 155, 177, 0.28);
-    --hero-accent-secondary: rgba(121, 170, 138, 0.22);
-    --hero-accent-wash: rgba(248, 220, 230, 0.46);
-    --hero-accent-wash-b: rgba(221, 240, 228, 0.36);
-  }
-
-  /* Full-bleed "pearl light" field: WebGL satin folds over a static pastel fallback */
+  /* Full-bleed live wallpaper stage: static high-priority 4K WebP enhanced by WebGL ripple/parallax canvas */
   .hero-field-backdrop {
     position: absolute;
     inset: 0;
@@ -1185,54 +1055,22 @@
     contain: strict;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 68% 60% at 86% 14%, rgba(188, 216, 240, 0.72), transparent 72%),
-      radial-gradient(ellipse 62% 64% at 12% 78%, rgba(238, 198, 214, 0.64), transparent 70%),
-      radial-gradient(ellipse 58% 54% at 46% 18%, rgba(192, 224, 206, 0.56), transparent 72%),
-      radial-gradient(ellipse 56% 52% at 84% 82%, rgba(212, 200, 238, 0.62), transparent 72%),
-      #efeaf0;
-    mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+      radial-gradient(ellipse 68% 60% at 86% 14%, rgba(220, 238, 250, 0.72), transparent 72%),
+      radial-gradient(ellipse 62% 64% at 12% 78%, rgba(248, 220, 230, 0.64), transparent 70%),
+      #f6f1f5;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 94%, transparent 100%);
   }
 
-  .hero-caustic-wash {
+  .hero-wallpaper-fallback {
     position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     display: block;
-    border-radius: 50%;
-    transition: background-color 900ms var(--liquid-ease), opacity 700ms ease;
-    pointer-events: none;
-  }
-
-  .hero-caustic-wash-a {
-    right: -4vw;
-    top: -6vh;
-    width: clamp(420px, 56vw, 820px);
-    height: clamp(420px, 56vw, 820px);
-    background: radial-gradient(circle, var(--hero-accent-wash) 0%, rgba(255, 250, 248, 0) 68%);
-    opacity: 0.78;
-  }
-
-  .hero-caustic-wash-b {
-    left: -8vw;
-    bottom: -14vh;
-    width: clamp(380px, 50vw, 720px);
-    height: clamp(380px, 50vw, 720px);
-    background: radial-gradient(circle, var(--hero-accent-wash-b) 0%, rgba(255, 250, 248, 0) 70%);
-    opacity: 0.68;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-caustic-wash-a {
-      animation: hero-caustic-drift-a 19s ease-in-out infinite;
-    }
-
-    .hero-caustic-wash-b {
-      animation: hero-caustic-drift-b 23s ease-in-out infinite;
-    }
-  }
-
-  .hero-scroll[data-hero-renderer="webgl"] .hero-caustic-wash {
-    opacity: 0;
-    animation: none;
+    object-fit: cover;
+    object-position: var(--hero-focal-x) var(--hero-focal-y);
+    user-select: none;
   }
 
   .hero-kinetic-canvas {
@@ -1242,49 +1080,63 @@
     height: 100%;
     display: block;
     opacity: 0;
-    transition: opacity 1400ms var(--liquid-ease);
+    transition: opacity 640ms var(--liquid-ease);
   }
 
   .hero-scroll[data-hero-renderer="webgl"] .hero-kinetic-canvas {
     opacity: 1;
   }
 
-  /* Fine photographic grain keeps the soft field from looking flat or banded */
+  /* Soft luminous daylight halo behind the left editorial stack while keeping right Illya & water vivid */
+  .hero-readability-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 48% 68% at 22% 50%, rgba(255, 250, 248, 0.50) 0%, rgba(255, 250, 248, 0.18) 58%, transparent 100%),
+      linear-gradient(90deg, rgba(255, 250, 248, 0.28) 0%, rgba(255, 250, 248, 0.08) 42%, transparent 62%);
+  }
+
+  /* Fine photographic grain keeps gradients smooth and natural */
   .hero-field-grain {
     position: absolute;
     inset: 0;
+    z-index: 2;
     display: block;
     background-image: url("/images/hero-grain.svg");
     background-size: 180px 180px;
-    opacity: 0.22;
+    opacity: 0.14;
     mix-blend-mode: soft-light;
   }
 
-  /* Asymmetric Architectural Hero Grid */
+  /* Balanced Editorial Hero Grid: Cohesive 2-tier left identity stack centered optically beside Illya */
   .home-profile.editorial-hero {
     position: relative;
     z-index: 2;
     isolation: isolate;
-    min-block-size: clamp(560px, calc(100svh - 92px), 740px);
+    min-block-size: clamp(660px, calc(100svh - 86px), 1080px);
     display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+    grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(28px, 4vw, 56px);
-    padding-block: clamp(28px, 3.8vw, 50px) clamp(44px, 5vw, 62px);
+    gap: clamp(24px, 3.6vw, 48px);
+    padding-block: clamp(34px, 4.5vh, 64px) clamp(40px, 5vh, 68px);
   }
 
   .editorial-hero > * {
     min-inline-size: 0;
   }
 
-  /* Left Architectural Identity Column: Display Lockup + Researcher Nameplate */
+  /* Left Architectural Identity Column: Display Lockup + Translucent Glass Profile Card */
   .hero-identity-column {
     position: relative;
     z-index: 6;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: flex-start;
-    gap: clamp(26px, 3.2vw, 38px);
+    gap: clamp(26px, 3.2vh, 36px);
     min-inline-size: 0;
   }
 
@@ -1299,7 +1151,7 @@
   .hero-copy h1 {
     margin: 0;
     font-family: var(--sans);
-    font-size: clamp(3.9rem, 2rem + 6vw, 7.25rem);
+    font-size: clamp(3.6rem, 2rem + 4.8vw, 6.4rem);
     font-weight: 620;
     line-height: 0.9;
     letter-spacing: 0.045em;
@@ -1320,14 +1172,15 @@
     align-items: baseline;
     gap: 0.2em;
     color: var(--ink-strong);
+    text-shadow: 0 2px 26px rgba(255, 250, 248, 0.82);
   }
 
   .hero-title-lead .hero-title-word + .hero-title-word {
     position: relative;
     padding-block-end: 0.14em;
-    color: var(--muted);
+    color: var(--ink);
     font-size: 0.42em;
-    font-weight: 480;
+    font-weight: 520;
     letter-spacing: 0.03em;
     transition: color 520ms var(--liquid-ease);
   }
@@ -1339,14 +1192,16 @@
     inset-block-end: 0.02em;
     block-size: 2px;
     border-radius: 999px;
-    background: linear-gradient(90deg var(--in-oklab), var(--hero-accent), var(--blue-strong), var(--purple-strong));
-    opacity: 0.62;
+    background: linear-gradient(90deg var(--in-oklab), var(--pink-strong), var(--purple-strong), var(--blue-strong));
+    opacity: 0.72;
   }
 
   .hero-copy .hero-title-biology {
     margin-block-start: 0.09em;
     color: var(--hero-accent);
-    text-shadow: 0 14px 36px var(--hero-accent-soft);
+    text-shadow:
+      0 2px 24px rgba(255, 250, 248, 0.88),
+      0 14px 36px var(--hero-accent-soft);
     transition: color 640ms var(--liquid-ease), text-shadow 640ms var(--liquid-ease);
   }
 
@@ -1368,314 +1223,6 @@
     .hero-letter > span {
       animation: hero-letter-enter 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
       animation-delay: calc(var(--letter-index) * 18ms);
-    }
-  }
-
-  /* Right Interactive Optical Observatory Column */
-  .hero-showcase-column {
-    position: relative;
-    z-index: 6;
-    display: grid;
-    place-items: center;
-    align-self: center;
-    min-inline-size: 0;
-  }
-
-  .hero-pedestal,
-  .hero-mascot {
-    grid-area: 1 / 1;
-  }
-
-  /* Soft light pool and contact shadow grounding the mascot in the light field */
-  .hero-pedestal {
-    position: relative;
-    z-index: 2;
-    justify-self: center;
-    align-self: end;
-    inline-size: min(100%, 356px);
-    block-size: 112px;
-    margin-block-end: 64px;
-    pointer-events: none;
-  }
-
-  .pedestal-pulse,
-  .pedestal-pool,
-  .pedestal-shadow {
-    position: absolute;
-    left: 50%;
-    border-radius: 50%;
-    translate: -50% 0;
-  }
-
-  .pedestal-pulse {
-    bottom: 18px;
-    width: 84%;
-    height: 58px;
-    background: radial-gradient(ellipse, transparent 46%, rgba(255, 255, 255, 0.9) 62%, var(--hero-accent-soft) 70%, transparent 76%);
-    opacity: 0;
-    transform: scale(0.84);
-  }
-
-  .pedestal-pool {
-    bottom: 14px;
-    width: 92%;
-    height: 70px;
-    background: radial-gradient(ellipse closest-side, rgba(255, 252, 254, 0.42), rgba(255, 252, 254, 0.14) 56%, transparent);
-    transition: background-color 600ms ease;
-  }
-
-  .pedestal-shadow {
-    bottom: 35px;
-    width: 44%;
-    height: 20px;
-    background: radial-gradient(ellipse closest-side, rgba(62, 64, 96, 0.24), rgba(110, 96, 150, 0.1) 58%, transparent);
-    filter: blur(2px);
-  }
-
-  /* Interactive Chibi Biology Researcher Trigger */
-  .hero-mascot {
-    position: relative;
-    z-index: 4;
-    justify-self: center;
-    align-self: end;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    inline-size: min(100%, 340px);
-    margin: 0;
-    padding: 8px 8px 4px;
-    border: 0;
-    border-radius: 36px;
-    background: transparent;
-    cursor: pointer;
-    translate: var(--mascot-center-shift, 0%) 0;
-    transition: transform 320ms var(--liquid-ease);
-    transition-timing-function: linear(0, 0.45 15%, 1.07 40%, 0.98 68%, 1);
-  }
-
-  .hero-mascot:hover:not(:disabled) {
-    transform: translateY(-4px);
-  }
-
-  .hero-mascot:active:not(:disabled) {
-    transform: scale(0.985);
-    transition-duration: 140ms;
-  }
-
-  .hero-mascot:disabled {
-    cursor: default;
-  }
-
-  .hero-mascot:focus-visible {
-    outline: none;
-  }
-
-  .hero-mascot:focus-visible .hero-mascot-cue {
-    outline: 3px solid rgba(68, 111, 142, 0.72);
-    outline-offset: 3px;
-  }
-
-  .hero-mascot-cue {
-    position: relative;
-    z-index: 6;
-    min-block-size: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 8px 20px;
-    border-radius: 999px;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.78), transparent 46%),
-      linear-gradient(138deg var(--in-oklab), rgba(255, 255, 255, 0.62), var(--hero-accent-wash));
-    color: var(--ink-strong);
-    font-size: var(--text-ui);
-    font-weight: 660;
-    white-space: nowrap;
-    transition:
-      transform 240ms var(--liquid-ease),
-      box-shadow 220ms ease,
-      border-color 200ms ease,
-      color 200ms ease;
-  }
-
-  .hero-mascot-cue::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(108deg, transparent 28%, rgba(255, 255, 255, 0.78) 48%, transparent 68%);
-    transform: translateX(-125%);
-    transition: transform 560ms var(--liquid-ease);
-    pointer-events: none;
-  }
-
-  .mascot-cue-glyph {
-    color: var(--hero-accent);
-    font-size: 0.95em;
-    line-height: 1;
-    transition: transform 340ms var(--spring-ease), color 420ms ease;
-  }
-
-  .hero-mascot:hover:not(:disabled) .hero-mascot-cue,
-  .hero-mascot:focus-visible:not(:disabled) .hero-mascot-cue {
-    border-color: rgba(255, 255, 255, 0.98);
-    box-shadow: var(--glass-shadow-hover);
-    transform: translateY(-1px);
-  }
-
-  .hero-mascot:hover:not(:disabled) .hero-mascot-cue::before {
-    transform: translateX(125%);
-  }
-
-  .hero-mascot:hover:not(:disabled) .mascot-cue-glyph {
-    transform: rotate(90deg) scale(1.18);
-  }
-
-  .hero-mascot-entry {
-    position: relative;
-    isolation: isolate;
-    display: block;
-    inline-size: min(100%, 308px);
-    transform-origin: 50% 86%;
-  }
-
-  .hero-mascot-idle {
-    position: relative;
-    z-index: 2;
-    display: block;
-  }
-
-  .hero-mascot-art {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 18px 32px rgba(78, 90, 122, 0.14));
-  }
-
-  .mascot-rig {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .mascot-rig img {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: auto;
-  }
-
-  .mascot-rig-hair {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    transform-origin: 31.7% 32.5%;
-    animation: mascot-idle-hair 5.6s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-
-  .mascot-rig-hair img {
-    inset: 21.3% auto auto -1.4%;
-    width: 75%;
-  }
-
-  .mascot-rig-body {
-    z-index: 1;
-    filter: drop-shadow(0 18px 32px rgba(84, 96, 128, 0.14));
-  }
-
-  .mascot-rig-arm {
-    z-index: 2;
-    clip-path: polygon(79% 40%, 100% 40%, 100% 67%, 75% 67%, 75% 55%);
-  }
-
-  .mascot-rig-blink {
-    z-index: 4;
-    opacity: 0;
-    mask-image:
-      radial-gradient(ellipse 8.8% 7.5% at 45.5% 42.6%, #000 78%, transparent),
-      radial-gradient(ellipse 8.6% 7.5% at 65.4% 45%, #000 78%, transparent);
-    -webkit-mask-image:
-      radial-gradient(ellipse 8.8% 7.5% at 45.5% 42.6%, #000 78%, transparent),
-      radial-gradient(ellipse 8.6% 7.5% at 65.4% 45%, #000 78%, transparent);
-    animation: mascot-idle-blink 6.8s linear infinite;
-    animation-play-state: paused;
-  }
-
-  @supports (mask-image: radial-gradient(#000, transparent)) or (-webkit-mask-image: radial-gradient(#000, transparent)) {
-    [data-mascot-rig="ready"] { --mascot-center-shift: 2.0464%; }
-    [data-mascot-rig="ready"] .mascot-rig { visibility: visible; opacity: 1; }
-    [data-mascot-rig="ready"] .hero-mascot-art { opacity: 0; }
-    [data-mascot-rig="ready"][data-motion-active="true"] .mascot-rig-motion { animation-play-state: running; }
-  }
-
-  .hero-mascot-effects {
-    position: absolute;
-    inset: -4% -22% 0;
-    z-index: 1;
-    display: block;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .hero-mascot-effects::before {
-    content: "";
-    position: absolute;
-    inset: 14% 8% 12%;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(255, 252, 254, 0.28), var(--hero-accent-wash) 44%, transparent 72%);
-    animation: mascot-idle-glow 5.8s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-
-  .mascot-arrival-flash,
-  .mascot-arrival-ring,
-  .mascot-spark {
-    position: absolute;
-    display: block;
-  }
-
-  .mascot-arrival-flash {
-    inset: 4% 0 10%;
-    border-radius: 50%;
-    opacity: 0;
-    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.9), rgba(218, 203, 236, 0.24) 48%, transparent 70%);
-  }
-
-  .mascot-arrival-ring {
-    inset: 21% 12% 18%;
-    border: 2px solid rgba(172, 157, 198, 0.52);
-    border-radius: 50%;
-    opacity: 0;
-  }
-
-  .mascot-spark {
-    width: 13px;
-    height: 13px;
-    background: #c7adc9;
-    opacity: 0;
-    clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
-  }
-
-  .mascot-spark-1 { left: 9%; top: 21%; --spark-x: -9px; --spark-y: -15px; --spark-delay: 80ms; }
-  .mascot-spark-2 { right: 6%; top: 17%; width: 18px; height: 18px; --spark-x: 8px; --spark-y: -18px; --spark-delay: 150ms; }
-  .mascot-spark-3 { left: 4%; top: 55%; background: #a3bcaf; --spark-x: -8px; --spark-y: -6px; --spark-delay: 210ms; }
-  .mascot-spark-4 { right: 3%; top: 56%; background: #b2bfda; --spark-x: 9px; --spark-y: -10px; --spark-delay: 100ms; }
-  .mascot-spark-5 { left: 19%; bottom: 12%; width: 10px; height: 10px; --spark-x: -9px; --spark-y: 6px; --spark-delay: 270ms; }
-  .mascot-spark-6 { right: 17%; bottom: 9%; --spark-x: 8px; --spark-y: 9px; --spark-delay: 190ms; }
-
-  [data-motion-active="true"] .hero-mascot-effects::before {
-    animation-play-state: running;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-mascot-ready="false"] .hero-mascot-entry {
-      visibility: hidden;
     }
   }
 
@@ -1703,23 +1250,26 @@
     pointer-events: none;
   }
 
-  /* Grounded Optical Liquid-Glass Researcher Nameplate Card (70% Alpha Baseline) */
+  /* High-Transparency Liquid-Glass Researcher Nameplate Card */
   .profile-information.hero-profile {
     z-index: 6;
     inline-size: 100%;
-    max-inline-size: 660px;
+    max-inline-size: 590px;
     display: grid;
-    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-columns: 118px minmax(0, 1fr);
     align-items: center;
-    gap: 28px;
-    padding: 26px 32px;
+    gap: 24px;
+    padding: 24px 30px;
     border-radius: var(--radius-xl);
-    border-color: rgba(255, 255, 255, 0.94);
-    border-bottom-color: rgba(80, 94, 122, 0.15);
+    border-color: rgba(255, 255, 255, 0.78);
+    border-right-color: rgba(255, 255, 255, 0.52);
+    border-bottom-color: rgba(80, 94, 122, 0.12);
     background:
-      radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.68), transparent 46%),
-      linear-gradient(138deg var(--in-oklab), var(--glass-fill-strong), var(--glass-fill)),
-      linear-gradient(148deg var(--in-oklab), rgba(248, 220, 230, 0.2), rgba(220, 238, 250, 0.14) 55%, rgba(232, 225, 248, 0.18));
+      radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.34), transparent 44%),
+      linear-gradient(138deg var(--in-oklab), rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.10)),
+      linear-gradient(148deg var(--in-oklab), rgba(248, 220, 230, 0.08), rgba(220, 238, 250, 0.07) 55%, rgba(232, 225, 248, 0.08));
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
     transform:
       perspective(1100px)
       rotateX(var(--tilt-rx, 0deg))
@@ -1728,7 +1278,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .profile-information.hero-profile {
-      animation: hero-stage-rise 460ms var(--liquid-ease) both;
+      animation: hero-stage-rise 520ms var(--liquid-ease) 110ms both;
     }
   }
 
@@ -1741,19 +1291,19 @@
   .hero-avatar {
     position: relative;
     display: block;
-    inline-size: 128px;
+    inline-size: 118px;
     aspect-ratio: 1;
     padding: 5px;
-    border: 1px solid rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.92);
     border-radius: 50%;
-    background: linear-gradient(145deg var(--in-oklab), rgba(255, 255, 255, 0.92), rgba(248, 220, 230, 0.56), rgba(232, 225, 248, 0.48));
-    box-shadow: 0 12px 26px rgba(132, 92, 122, 0.14), inset 0 1px 0 #ffffff;
+    background: linear-gradient(145deg var(--in-oklab), rgba(255, 255, 255, 0.84), rgba(248, 220, 230, 0.44), rgba(232, 225, 248, 0.38));
+    box-shadow: 0 12px 26px rgba(132, 92, 122, 0.12), inset 0 1px 0 #ffffff;
     transition: transform 260ms var(--spring-ease), box-shadow 220ms ease;
   }
 
   .hero-avatar:hover {
     transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 16px 32px rgba(132, 92, 122, 0.2);
+    box-shadow: 0 16px 30px rgba(132, 92, 122, 0.2);
   }
 
   .hero-avatar img {
@@ -1767,7 +1317,7 @@
   .profile-details-group {
     min-inline-size: 0;
     display: grid;
-    gap: 14px;
+    gap: 13px;
   }
 
   .identity-copy {
@@ -1777,33 +1327,36 @@
 
   .identity-copy strong {
     color: var(--ink-strong);
-    font-size: clamp(1.6rem, 1.2rem + 0.95vw, 2.15rem);
+    font-size: clamp(1.48rem, 1.18rem + 0.85vw, 1.95rem);
     font-weight: 660;
     line-height: 1.12;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.022em;
+    text-shadow: 0 1px 14px rgba(255, 250, 248, 0.65);
   }
 
   .identity-copy span {
-    color: var(--muted);
-    font-size: clamp(1rem, 0.94rem + 0.2vw, 1.0625rem);
-    line-height: 1.46;
+    color: #364357;
+    font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.02rem);
+    line-height: 1.45;
+    text-shadow: 0 1px 12px rgba(255, 250, 248, 0.6);
   }
 
   .profile-meta-list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 22px;
-    padding-block-start: 13px;
-    border-block-start: 1px solid var(--line-strong);
+    gap: 6px 20px;
+    padding-block-start: 12px;
+    border-block-start: 1px solid rgba(40, 50, 68, 0.12);
   }
 
   .profile-location,
   .profile-email {
     margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.45;
+    font-size: 0.92rem;
+    line-height: 1.44;
     overflow-wrap: anywhere;
+    text-shadow: 0 1px 12px rgba(255, 250, 248, 0.55);
   }
 
   .profile-location {
@@ -4674,48 +4227,9 @@
     100% { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
-  @keyframes overture-failsafe {
-    0%, 92% { opacity: 1; }
-    100% { opacity: 0; visibility: hidden; pointer-events: none; }
-  }
-
-  @keyframes mascot-crystallize-failsafe {
-    0%, 88% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-
   @keyframes hero-stage-rise {
     from { opacity: 1; transform: translate3d(0, 10px, 0); }
     to { opacity: 1; transform: none; }
-  }
-
-  @keyframes mascot-arrive-character {
-    0% { opacity: 0; transform: translateY(24px) scale(0.78) rotate(-5deg); }
-    54% { opacity: 1; transform: translateY(-6px) scale(1.025) rotate(1.6deg); }
-    78% { transform: translateY(2px) scale(0.99) rotate(-0.5deg); }
-    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
-  }
-
-  @keyframes mascot-arrive-flash { 0% { opacity: 0; transform: scale(0.5); } 28% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1.15); } }
-  @keyframes mascot-arrive-ring { 0% { opacity: 0; transform: scale(0.45) rotate(-15deg); } 24% { opacity: 0.7; } 100% { opacity: 0; transform: scale(1.32) rotate(12deg); } }
-  @keyframes mascot-arrive-spark {
-    0% { opacity: 0; transform: translate(0, 12px) scale(0.2) rotate(-30deg); }
-    32% { opacity: 0.9; }
-    65% { opacity: 0.7; }
-    100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(0.65) rotate(30deg); }
-  }
-
-  @keyframes mascot-idle-hair { 0%, 100% { transform: rotate(0); } 28% { transform: rotate(-1.1deg); } 74% { transform: rotate(1.2deg); } }
-  @keyframes mascot-idle-blink { 0%, 33%, 37%, 42%, 46%, 100% { opacity: 0; } 34%, 36%, 43%, 45% { opacity: 1; } }
-  @keyframes mascot-idle-glow { 0%, 100% { opacity: 0.62; transform: scale(0.95); } 50% { opacity: 0.94; transform: scale(1.04); } }
-  @keyframes hero-caustic-drift-a {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(-2.5vw, 2vh, 0) scale(1.06); }
-  }
-
-  @keyframes hero-caustic-drift-b {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(2.5vw, -2vh, 0) scale(1.05); }
   }
 
   @keyframes mascot-ambient-orbit { from { transform: rotate(-25deg); } to { transform: rotate(335deg); } }
@@ -4740,36 +4254,27 @@
    ========================================================================== */
 @layer responsive {
   @media (max-width: 1024px) {
+    .page-home .hero-scroll {
+      --hero-focal-x: 72%;
+      --hero-focal-y: 10%;
+    }
+
     .home-profile.editorial-hero {
-      min-block-size: 0;
-      grid-template-columns: minmax(0, 1.12fr) minmax(260px, 0.88fr);
+      min-block-size: clamp(600px, calc(100svh - 86px), 780px);
+      grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
       gap: 24px 28px;
-      padding-block: 26px 52px;
-    }
-
-    .hero-pedestal {
-      inline-size: min(100%, 296px);
-      block-size: 98px;
-      margin-block-end: 58px;
-    }
-
-    .hero-mascot {
-      inline-size: min(100%, 292px);
-    }
-
-    .hero-mascot-entry {
-      inline-size: min(100%, 260px);
+      padding-block: 34px 40px;
     }
 
     .profile-information.hero-profile {
-      grid-template-columns: 104px minmax(0, 1fr);
-      gap: 20px;
-      padding: 22px 24px;
-      max-inline-size: none;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px 22px;
+      max-inline-size: 460px;
     }
 
     .hero-avatar {
-      inline-size: 104px;
+      inline-size: 88px;
       padding: 4px;
     }
 
@@ -4912,21 +4417,29 @@
       grid-template-columns: 1fr;
     }
 
+    .page-home .hero-scroll {
+      --hero-focal-x: 80%;
+      --hero-focal-y: 8%;
+      margin-block-start: 10px;
+    }
+
+    .hero-readability-veil {
+      background:
+        linear-gradient(to bottom, rgba(255, 250, 248, 0.04) 0%, rgba(255, 250, 248, 0.14) 36%, rgba(255, 250, 248, 0.62) 64%, rgba(255, 250, 248, 0.80) 100%);
+    }
+
     .home-profile.editorial-hero {
-      min-block-size: 0;
+      min-block-size: clamp(560px, calc(100svh - 80px), 760px);
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-      padding-block: 26px 48px;
+      align-items: end;
+      align-content: end;
+      gap: 18px;
+      padding-block: clamp(195px, 48vw, 250px) 32px;
     }
 
     .hero-identity-column {
-      gap: 20px;
-    }
-
-    .hero-pedestal {
-      inline-size: min(100%, 248px);
-      block-size: 86px;
-      margin-block-end: 58px;
+      justify-content: flex-end;
+      gap: 18px;
     }
 
     .hero-copy {
@@ -4934,23 +4447,7 @@
     }
 
     .hero-copy h1 {
-      font-size: clamp(2.85rem, 13.2vw, 4.3rem);
-    }
-
-    .hero-mascot {
-      inline-size: min(100%, 248px);
-      gap: 12px;
-      translate: 0 0;
-    }
-
-    .hero-mascot-entry {
-      inline-size: min(100%, 212px);
-    }
-
-    .hero-mascot-cue {
-      min-block-size: 44px;
-      padding: 8px 16px;
-      font-size: 0.8125rem;
+      font-size: clamp(2.75rem, 12.6vw, 4.1rem);
     }
 
     .hero-horizon {
@@ -4958,15 +4455,16 @@
     }
 
     .profile-information.hero-profile {
-      grid-template-columns: 88px minmax(0, 1fr);
-      gap: 16px;
-      padding: 18px 20px;
-      border-radius: 24px;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 22px;
+      max-inline-size: none;
     }
 
     .hero-avatar {
-      inline-size: 88px;
-      padding: 4px;
+      inline-size: 74px;
+      padding: 3px;
     }
 
     .profile-details-group {
@@ -5348,8 +4846,6 @@
     .site-header[data-scrolled="true"],
     .site-nav,
     .site-footer,
-    .hero-mascot-cue,
-    .overture-skip,
     .portal-topic-pill,
     .reading-hover-preview,
     .lost-molecule,
@@ -5407,7 +4903,6 @@
   @media (forced-colors: active) {
     .site-header,
     .site-footer,
-    .hero-mascot-cue,
     .profile-information,
     .home-work-card,
     .home-publication,
@@ -5482,16 +4977,6 @@
     }
 
     .hero-letter > span,
-    .hero-caustic-wash-a,
-    .hero-caustic-wash-b,
-    .hero-mascot-entry,
-    .hero-mascot-idle,
-    .hero-mascot-art,
-    .mascot-rig-motion,
-    .hero-mascot-effects::before,
-    .mascot-arrival-flash,
-    .mascot-arrival-ring,
-    .mascot-spark,
     .portal-orbits > span,
     .anime-deity-card:hover::after,
     [data-collect-armed="true"] [data-collect-card][data-collect="in"],
@@ -5499,8 +4984,6 @@
       animation: none;
     }
 
-    .hero-mascot-effects,
-    .home-overture,
     .portal-orbits,
     .steam-profile-card::after {
       display: none;
