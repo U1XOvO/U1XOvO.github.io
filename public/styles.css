@@ -330,9 +330,6 @@
   .reading-filter-section,
   .reading-card,
   .paper-card,
-  .game-card,
-  .steam-profile-card,
-  .steam-profile-action,
   .anime-card,
   .anime-deity-heading,
   .shelf-card,
@@ -358,8 +355,6 @@
   .project-card,
   .reading-card,
   .paper-card,
-  .game-card,
-  .steam-profile-card,
   .anime-card,
   .anime-deity-heading,
   .shelf-card,
@@ -390,7 +385,6 @@
   .project-card::before,
   .reading-filter-section::before,
   .paper-card::before,
-  .steam-profile-card::before,
   .anime-deity-heading::before,
   .shelf-card::before,
   .empty-state::before {
@@ -483,13 +477,11 @@
   }
 
   /* Dense collection scroll performance optimizations (preserve high-FPS scrolling) */
-  .page-acgn .ambient-orb,
   .page-library .ambient-orb,
   .page-anime .ambient-orb {
     transition: none;
   }
 
-  .page-acgn .game-card,
   .page-library .reading-card,
   .page-anime .anime-card:not(.anime-deity-card) {
     contain: layout style paint;
@@ -1185,6 +1177,11 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* The compact line height leaves g and y below the button's line box. */
+  .hero-title-trigger:focus-visible {
+    outline-offset: .15em;
+  }
+
   .hero-title-line {
     display: block;
     max-inline-size: 100%;
@@ -1194,15 +1191,15 @@
   .hero-copy .hero-title-lead {
     display: flex;
     align-items: baseline;
-    gap: 0.2em;
+    gap: 0.145em;
   }
 
   .hero-title-lead .hero-title-word + .hero-title-word {
-    font-size: 0.49em;
-    letter-spacing: 0.03em;
+    font-size: 0.51em;
+    letter-spacing: 0.04em;
   }
 
-  .hero-copy .hero-title-biology { margin-block-start: .09em; }
+  .hero-copy .hero-title-biology { margin-block-start: .065em; }
   .hero-type-origin { display: inline-block; inline-size: 0; block-size: 0; }
 
   /* The text stays in the document when the glass pass is unavailable. */
@@ -1216,15 +1213,15 @@
       .hero-title-word {
         color: transparent;
         text-shadow: none;
-        background: linear-gradient(162deg, #fdfbff 2%, #7794b8 29%, #46688f 46%, #9dbbd2 64%, #53678d 85%, #edeafb);
+        background: linear-gradient(172deg, #806690ef, #536e9af2 47%, #798db8ed 58%, #9a638cef);
         -webkit-background-clip: text;
         background-clip: text;
-        filter: drop-shadow(0 -.012em 0 var(--glass-border)) drop-shadow(0 .026em .02em rgba(44, 66, 106, .32));
+        filter: drop-shadow(0 -.01em .012em white) drop-shadow(0 .02em .04em rgba(63, 59, 102, .18));
       }
     }
 
     .hero-scroll[data-glass-title] .hero-title-line { opacity: 0; }
-    .hero-scroll[data-glass-title] .hero-readability-veil { opacity: .34; }
+    .hero-scroll[data-glass-title] .hero-readability-veil { opacity: .14; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -3482,200 +3479,132 @@
 /* @bundle acgn */
 @layer pages {
   /* ==========================================================================
-     10. Module 5: Gamer — Compact Steam Vitrine & 10/5/2 Collector Grids
+     10. Gamer — cover gallery
      ========================================================================== */
   .page-acgn .page-shell {
-    padding-block: clamp(16px, 2vw, 24px) 28px;
+    padding-block: 0 28px;
   }
 
   .page-acgn .page-title {
-    margin-block-end: 18px;
-    padding-block: 2px 12px;
+    display: flex;
+    align-items: center;
+    min-height: clamp(90px, 9.2vw, 132px);
+    margin: 0;
+    padding: 0;
+    scroll-margin-top: 0;
+    background: url("/images/gamer-controller.svg") right center / auto 100% no-repeat;
   }
 
-  .page-acgn .page-title h1 {
-    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.2rem);
-  }
+  .page-acgn .page-title::after { content: none; }
+  .page-acgn .page-title h1 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.2rem); }
 
-  .game-platform + .game-platform {
-    margin-block-start: clamp(48px, 6vw, 76px);
-  }
+  .game-platform { margin-top: 12px; }
+  .game-platform + .game-platform { margin-top: clamp(32px, 4vw, 56px); }
+  .steam-platform { --accent: var(--blue-ink); --glow: #b9ddf6; }
+  .switch-platform { --accent: var(--pink-ink); --glow: #f5c4d3; }
 
   .game-platform-title {
-    scroll-margin-top: var(--header-clearance);
-    margin: 0 0 18px;
-    font-family: var(--sans);
-    font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
-    font-weight: 620;
-    line-height: 0.95;
-    letter-spacing: 0.045em;
-  }
-
-  .steam-platform-title { color: var(--blue-ink); }
-  .switch-platform-title { color: var(--pink-ink); }
-
-  /* Sleeker vitrine sizing so the first row of Steam games enters the opening desktop viewport */
-  .steam-profile-card {
-    display: block;
-    max-inline-size: 660px;
-    margin: 0 auto 24px;
-    padding: 10px;
-    border-radius: 24px;
-    background:
-      radial-gradient(circle at 14% 0%, rgba(255, 255, 255, 0.78), transparent 44%),
-      linear-gradient(138deg var(--in-oklab), rgba(255, 252, 250, 0.74), rgba(220, 238, 250, 0.4) 52%, rgba(232, 225, 248, 0.42));
-    box-shadow:
-      0 20px 50px rgba(74, 88, 118, 0.12),
-      0 8px 28px rgba(154, 130, 193, 0.12),
-      0 0 0 1px rgba(255, 255, 255, 0.78),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
-    user-select: none;
-    transition:
-      transform 260ms var(--liquid-ease),
-      box-shadow 260ms var(--liquid-ease),
-      border-color 240ms ease;
-  }
-
-  .steam-profile-shot {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    aspect-ratio: var(--profile-ratio);
-    border-radius: 15px;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 8px 22px rgba(34, 42, 58, 0.15);
-  }
-
-  .steam-profile-shot picture {
-    display: contents;
-  }
-
-  .steam-profile-screenshot {
-    position: absolute;
-    display: block;
-    width: var(--profile-width);
-    max-width: none;
-    height: auto;
-    left: var(--profile-left);
-    top: var(--profile-top);
-    transition: transform 480ms var(--liquid-ease);
-  }
-
-  .steam-profile-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 48%, transparent 62%);
-    transform: translateX(-105%);
-    transition: transform 680ms var(--liquid-ease);
-  }
-
-  .steam-profile-action {
-    position: absolute;
-    right: 18px;
-    bottom: 18px;
-    z-index: 2;
-    display: inline-flex;
+    /* html already reserves the shared header through scroll-padding. */
+    scroll-margin-top: 0;
+    display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 7px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.94);
-    border-bottom-color: rgba(80, 94, 122, 0.18);
-    border-radius: 999px;
-    color: var(--ink-strong);
-    background: rgba(255, 252, 250, 0.92);
-    box-shadow: 0 8px 20px rgba(24, 32, 48, 0.22), inset 0 1px 0 #ffffff;
-    font-size: var(--text-ui);
-    font-weight: 700;
-    transition: transform 220ms var(--liquid-ease), background-color 180ms ease, box-shadow 200ms ease;
-    pointer-events: none;
+    gap: 18px;
+    margin: 0 0 18px;
+    color: var(--accent);
+    font-size: clamp(1.28rem, 1rem + 1vw, 1.9rem);
+    font-weight: 620;
+    line-height: 1.16;
+    letter-spacing: .025em;
   }
 
-  .steam-profile-card:focus-visible {
-    transform: translateY(-2px);
-    border-color: var(--blue-strong);
-    box-shadow: var(--glass-shadow-hover), 0 14px 36px rgba(120, 168, 199, 0.2);
-  }
-
-  .steam-profile-card:focus-visible .steam-profile-screenshot { transform: scale(1.015); }
-  .steam-profile-card:focus-visible::after { transform: translateX(105%); }
-  .steam-profile-card:focus-visible .steam-profile-action { transform: translateY(-2px); background: #ffffff; }
-
-  @media (hover: hover) {
-    .steam-profile-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--blue-strong);
-      box-shadow: var(--glass-shadow-hover), 0 14px 36px rgba(120, 168, 199, 0.2);
-    }
-    .steam-profile-card:hover .steam-profile-screenshot { transform: scale(1.015); }
-    .steam-profile-card:hover::after { transform: translateX(105%); }
-    .steam-profile-card:hover .steam-profile-action { transform: translateY(-2px); background: #ffffff; }
+  .game-platform-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--glow), transparent);
   }
 
   .game-grid {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 8px;
+    gap: 22px clamp(10px, 1.12vw, 18px);
+    align-items: start;
   }
 
   .game-card {
-    min-inline-size: 0;
     margin: 0;
-    padding: 5px 5px 9px;
-    border-radius: 14px;
-  }
-
-  .steam-game-card:nth-child(n + 31),
-  .switch-platform .game-card {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 128px;
+    min-width: 0;
+    contain: layout style;
   }
 
   .game-cover {
+    position: relative;
     aspect-ratio: 1;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    border-bottom-color: rgba(80, 94, 122, 0.14);
-    border-radius: 9px;
-    background: linear-gradient(145deg var(--in-oklab), rgba(248, 220, 230, 0.3), rgba(220, 238, 250, 0.28));
+    border-radius: 11px;
+    background: linear-gradient(140deg, var(--glass-fill), var(--glow));
+    box-shadow: 0 5px 12px rgba(46, 57, 91, .12), 0 1px 3px rgba(46, 57, 91, .1);
+    transition: transform 340ms var(--liquid-ease), box-shadow 280ms var(--liquid-ease);
   }
 
-  .game-cover picture {
+  .game-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px var(--glass-edge);
+    pointer-events: none;
+  }
+
+  .steam-game-cover { aspect-ratio: 460 / 215; }
+
+  .game-cover :is(picture, img) {
     width: 100%;
     height: 100%;
     display: block;
-  }
-
-  .game-cover img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-  }
-
-  /* Official Steam 460:215 horizontal landscape header without portrait/square cropping */
-  .steam-game-cover {
-    aspect-ratio: 460 / 215;
-  }
-
-  .steam-game-cover img {
     object-fit: contain;
   }
 
   .game-card figcaption {
-    display: -webkit-box;
-    min-block-size: 2.64em;
-    margin: 7px 3px 0;
-    overflow: hidden;
+    margin: 9px 2px 0;
     color: var(--ink);
-    font-size: var(--text-archive);
-    font-weight: 640;
-    line-height: 1.32;
+    /* Keep simplified Chinese glyphs in one family before Japanese fallbacks. */
+    font-family: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-synthesis: none;
+    font-size: clamp(.75rem, .88vw, .83rem);
+    font-weight: 560;
+    line-height: 1.4;
     text-align: center;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .game-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    min-height: 44px;
+    margin: 28px auto 0;
+    padding: 0 18px;
+    color: var(--text-lavender);
+    font-weight: 620;
+  }
+
+  .game-top:hover { text-decoration: underline; }
+
+  @media (max-width: 580px) {
+    .page-acgn .page-title {
+      min-height: 82px;
+      background: none;
+    }
+    .page-acgn .page-title::before {
+      content: "";
+      position: absolute;
+      inset: 0 -8px 0 46%;
+      background: url("/images/gamer-controller.svg") right center / auto 84% no-repeat;
+      mask-image: linear-gradient(90deg, transparent, black 20%);
+    }
   }
 
   .shelf-grid {
@@ -3935,7 +3864,13 @@
 /* @bundle acgn anime */
 @layer pages {
   /* 11B. Collector Shelf Motion (Gamer & Anime 3D Foil Tilt + Class Cards) */
-  .game-card,
+  @media (prefers-reduced-motion: no-preference) {
+    .game-card[data-tilting="true"] .game-cover {
+      transform: perspective(820px) translateY(-4px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.04);
+      transition-duration: 140ms, 280ms;
+    }
+  }
+
   .anime-card {
     --rx: 0deg;
     --ry: 0deg;
@@ -3946,7 +3881,6 @@
       border-color 220ms ease;
   }
 
-  .game-card[data-tilting="true"],
   .anime-card[data-tilting="true"] {
     transform: perspective(820px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0);
     will-change: transform;
@@ -3956,7 +3890,6 @@
       border-color 220ms ease;
   }
 
-  .game-cover,
   .anime-cover {
     position: relative;
   }
@@ -3984,40 +3917,26 @@
   }
 
   @media (hover: hover) {
-    .game-card:hover,
     .anime-card:hover {
       --lift: -4px;
       border-color: rgba(255, 255, 255, 0.96);
       box-shadow: var(--glass-shadow-hover);
     }
 
-    .game-card:hover:not([data-tilting="true"]),
     .anime-card:hover:not([data-tilting="true"]) {
       transform: translate3d(0, var(--lift), 0);
     }
 
-    .game-card:hover .game-cover::after,
+    .game-card[data-tilting="true"] .game-cover::after,
     .anime-card:hover .anime-cover::after {
       opacity: 1;
     }
 
-    .steam-game-card:hover figcaption { color: var(--blue-ink); }
-    .switch-game-card:hover figcaption { color: var(--pink-ink); }
+    .game-card:hover figcaption { color: var(--accent); }
     .anime-card:hover h3 { color: var(--tone-ink, var(--purple-ink)); }
 
-    .switch-game-card:hover {
-      box-shadow:
-        var(--glass-shadow-hover),
-        inset 3px 0 0 rgba(140, 185, 214, 0.72),
-        inset -3px 0 0 rgba(231, 167, 188, 0.78);
-    }
-
-    .switch-game-cover img {
-      transition: transform 480ms var(--liquid-ease);
-    }
-
-    .switch-game-card:hover .switch-game-cover img {
-      transform: scale(1.04);
+    .game-card:hover .game-cover {
+      box-shadow: 0 0 0 2px var(--glass-border), 0 0 0 4px var(--glow), 0 8px 20px var(--glow);
     }
   }
 
@@ -4714,32 +4633,9 @@
       flex: 1;
     }
 
-    .steam-profile-card {
-      padding: 6px;
-      border-radius: 20px;
-    }
-
-    .steam-profile-shot {
-      aspect-ratio: var(--profile-mobile-ratio);
-      border-radius: 14px;
-    }
-
-    .steam-profile-screenshot {
-      width: var(--profile-mobile-width);
-      left: var(--profile-mobile-left);
-      top: var(--profile-mobile-top);
-    }
-
-    .steam-profile-action {
-      right: 12px;
-      bottom: 12px;
-      padding: 6px 11px;
-      font-size: 0.72rem;
-    }
-
     .game-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 18px 12px;
     }
 
     .anime-deity-heading {
@@ -4838,7 +4734,6 @@
       font-size: clamp(1.95rem, 11.5vw, 2.5rem);
     }
 
-    .game-platform-title,
     .anime-section-heading h2 {
       font-size: 1.55rem;
     }
@@ -4873,9 +4768,6 @@
     .reading-filter-section,
     .reading-card,
     .paper-card,
-    .game-card,
-    .steam-profile-card,
-    .steam-profile-action,
     .anime-card,
     .anime-deity-heading,
     .shelf-card,
@@ -4925,8 +4817,7 @@
     .reading-year-nav,
     .paper-card,
     .journal-metric,
-    .game-card,
-    .steam-profile-card,
+    .game-cover,
     .anime-card,
     .anime-deity-heading,
     .not-found-card,
@@ -4998,8 +4889,7 @@
       animation: none;
     }
 
-    .portal-orbits,
-    .steam-profile-card::after {
+    .portal-orbits {
       display: none;
     }
 
@@ -5010,9 +4900,6 @@
     .game-card,
     .anime-card,
     .home-publication-figure,
-    .steam-profile-card,
-    .steam-profile-screenshot,
-    .steam-profile-action,
     .lost-molecule svg,
     .page-home :is(.hero-copy, .profile-information.hero-profile, [data-scroll-scrub]) {
       transform: none;

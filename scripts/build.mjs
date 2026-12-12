@@ -594,25 +594,16 @@ const shelfCards = acgn.shelves.length ? acgn.shelves.map((shelf) => {
 }).join("") : "";
 
 const gameCards = (games, platform) => games.length
-  ? games.map((game) => `<figure class="game-card ${platform}-game-card" data-collect-card>
+  ? games.map(({ name, displayName = name, image, imageAlt }) => `<figure class="game-card ${platform}-game-card" data-collect-card>
       <div class="game-cover ${platform}-game-cover">
-        ${thumbnailPicture({ image: game.image, alt: game.imageAlt })}
+        ${thumbnailPicture({ image, alt: imageAlt })}
       </div>
-      <figcaption title="${escapeHtml(game.name)}">${escapeHtml(game.name)}</figcaption>
+      <figcaption title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</figcaption>
     </figure>`).join("")
   : emptyState();
 
 const steamGames = gameCards(acgn.steam.games, "steam");
 const switchGames = gameCards(acgn.nintendoSwitch.games, "switch");
-const steamProfile = acgn.steam.profile;
-// Display crops preserve the uploaded screenshot's pixels at every breakpoint.
-const profileCropStyle = (crop, prefix) => [
-  `--${prefix}-ratio:${crop.width} / ${crop.height}`,
-  `--${prefix}-width:${(100 * steamProfile.screenshotWidth / crop.width).toFixed(6)}%`,
-  `--${prefix}-left:${(-100 * crop.x / crop.width).toFixed(6)}%`,
-  `--${prefix}-top:${(-100 * crop.y / crop.height).toFixed(6)}%`
-].join(";");
-const steamProfileStyle = `${profileCropStyle(steamProfile.crop, "profile")};${profileCropStyle(steamProfile.mobileCrop, "profile-mobile")}`;
 const acgnPage = layout({
   title: "Gamer",
   description: "Explore U1X's Steam and Nintendo Switch game collections.",
@@ -620,19 +611,16 @@ const acgnPage = layout({
   pageClass: "page-acgn",
   content: `<div class="shell page-shell content-page-shell">
     ${pageTitle("Gamer", "page-title-acgn")}
-    <section class="game-platform steam-platform" aria-labelledby="steam-games-title">
-      <h2 class="game-platform-title steam-platform-title" id="steam-games-title" data-reveal>Steam Games</h2>
-      <a class="steam-profile-card" href="${escapeHtml(steamProfile.sourceUrl)}" aria-label="Visit ${escapeHtml(steamProfile.handle)} on Steam" style="${steamProfileStyle}">
-        <span class="steam-profile-shot">${optionalOptimizedPicture(steamProfile.screenshot, `<img class="steam-profile-screenshot" src="${escapeHtml(steamProfile.screenshot)}" alt="${escapeHtml(steamProfile.screenshotAlt)}" width="${steamProfile.screenshotWidth}" height="${steamProfile.screenshotHeight}" decoding="async" draggable="false">`)}</span>
-        <span class="steam-profile-action" aria-hidden="true">Steam profile <span>↗</span></span>
-      </a>
+    <section class="game-platform steam-platform" aria-labelledby="steam-games-title" data-section-ambiance="blue">
+      <h2 class="game-platform-title steam-platform-title" id="steam-games-title" tabindex="-1">Steam Games</h2>
       <div class="game-grid" aria-label="Steam game collection" data-collection-grid>${steamGames}</div>
     </section>
-    <section class="game-platform switch-platform" aria-labelledby="switch-games-title">
-      <h2 class="game-platform-title switch-platform-title" id="switch-games-title" data-reveal>Nintendo Switch</h2>
+    <section class="game-platform switch-platform" aria-labelledby="switch-games-title" data-section-ambiance="pink">
+      <h2 class="game-platform-title switch-platform-title" id="switch-games-title" tabindex="-1">Nintendo Switch</h2>
       <div class="game-grid" aria-label="Nintendo Switch game collection" data-collection-grid>${switchGames}</div>
     </section>
     ${shelfCards ? `<section class="shelf-grid" aria-label="Other ACGN collection categories">${shelfCards}</section>` : ""}
+    <a class="game-top" href="#page-masthead">Back to top <span aria-hidden="true">↑</span></a>
   </div>`
 });
 

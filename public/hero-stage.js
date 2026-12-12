@@ -494,6 +494,10 @@ void main() {
   if (hits.a < 3.) hits += 0.5 * ring(7.);
   if (hits.a < 1.) hits += 0.25 * ring(14.);
   if (hits.a < 0.5) hits += 0.125 * ring(23.);
+  // Strong gusts can expose a wider strip beneath the loose ends. Only
+  // search farther when the near rings found no unobstructed scenery.
+  if (hits.a < 0.1) hits += 0.0625 * ring(36.);
+  if (hits.a < 0.05) hits += 0.03125 * ring(54.);
   vec3 backing = hits.a > 0. ? hits.rgb / hits.a : center.rgb;
   gl_FragColor = vec4(mix(center.rgb, backing, smoothstep(0., 0.3, center.a)), center.a);
 }
@@ -552,10 +556,12 @@ vec2 hairMotion(vec2 p, out float weight) {
   float t = uTime - lag;
   float lift = wind(t + (p.y - 540.) * 0.00081);
   float flutter = sin(2.64 * t - p.y * 0.0053) * (0.68 + 0.88 * ribbon);
-  vec2 bend = vec2(3.5 * wind(t - 0.44), (9.5 - 1.2 * ribbon) * lift + flutter);
+  // Build up the extra travel towards the tips, not at the bow or scalp.
+  float reach = mix(1.55, side ? 2.3 : 2.85, free);
+  vec2 bend = vec2(3.5 * wind(t - 0.44), (9.5 + 1.8 * ribbon) * lift + flutter);
   // The loop tightens on the upstroke just below the floating crystal.
   bend.y -= 3.2 * ribbon * smoothstep(3., 13., bend.y);
-  return side ? vec2(-bend.y, bend.x) * 0.81 : bend;
+  return reach * (side ? vec2(-bend.y, bend.x) * 0.81 : bend);
 }
 
 // The gripped fabric and the skirt fall from different anchors. Use broad
@@ -582,7 +588,9 @@ vec2 skirtMotion(vec2 p, out float weight) {
   float drag = mix(wind(t), wind(t - 0.48), 0.46);
   vec2 cloth = vec2(6.55 * billow + 2.25 * drag, 4.2 * drag + 1.35 * sin(1.58 * t + fold));
   vec2 ribbon = vec2(-1.55 * billow, 4.65 * wind(t) + 0.94 * sin(2.51 * t + fold));
-  return cloth + silk * ribbon;
+  // Let the hem swing in a wider arc while the lighter sash lifts farther.
+  float reach = mix(1.35, 2.65, loose);
+  return reach * cloth + (reach + 0.9) * silk * ribbon;
 }
 
 void main() {
@@ -1054,8 +1062,12 @@ precision mediump float;
 varying vec2 vUv;
 uniform sampler2D uLetters;
 uniform sampler2D uScene;
+uniform sampler2D uLake;
+uniform vec4 uLakeRect;
+uniform vec2 uDecode;
 uniform vec2 uEm;
-uniform vec2 uLight;
+uniform vec2 uPixel;
+uniform vec4 uLight; // local pointer xy, unit direction of the rim light zw
 uniform vec3 uPulse;
 uniform float uTime;
 
@@ -1063,23 +1075,42 @@ vec2 relief(vec2 p) {
   return texture2D(uLetters, p).gb;
 }
 
+// Cubic sRGB-to-linear approximation for the stroke contrast budget.
+float luminance(vec3 c) {
+  vec3 linear = c * (c * (.305306 * c + .682171) + .012523);
+  return dot(linear, vec3(.2126, .7152, .0722));
+}
+
+// Integrate coverage and bevels together. A single centre sample can miss a
+// subpixel facet entirely on small screens, especially during a ripple.
+vec4 crystalCuts(vec2 p) {
+  vec2 mask = texture2D(uLetters, p).rg;
+  float lip = 1. - smoothstep(.38, .68, mask.g);
+  float cut = smoothstep(.35, .62, mask.g) * (1. - smoothstep(.62, .98, mask.g));
+  float inner = smoothstep(.62, .82, mask.g) * (1. - smoothstep(.82, 1., mask.g));
+  return vec4(1., lip, cut, inner) * mask.r;
+}
+
 void main() {
   vec2 delta = (vUv - uPulse.xy) / uEm;
   float r = length(delta);
-  float wave = r - uPulse.z * 4.45;
-  float envelope = exp(-wave * wave * 3.8) * smoothstep(-.12,.035,uPulse.z)
-                 * (1.0 - smoothstep(.65, 1.42, uPulse.z));
-  float crest = cos(wave * 6.2) * envelope;
-  vec2 direction = delta / max(r, .001);
-  vec2 displacement = direction * .034 * sin(wave * 5.5) + vec2(0., .047 * cos(wave * 4.1));
-  vec2 local = (vUv - uLight) / uEm;
-  float focus = exp(-dot(local, local) * 1.65);
-  vec2 p = vUv - uEm * (envelope * displacement + .052 * local * focus);
-  vec3 shape = texture2D(uLetters, p).rgb;
-  float shadow = texture2D(uLetters, p + uEm * vec2(-.008, .045)).b;
-  vec3 bg = texture2D(uScene, vUv).rgb;
-  bg = mix(bg, vec3(.12,.20,.35), shadow * .35 + shape.g * .54);
-  if (shape.r < .001) {
+  float wave = r - uPulse.z * 5.7;
+  float envelope = exp(-wave * wave * 7.) * (1. - smoothstep(.46, .85, uPulse.z));
+  float crest = cos(wave * 7.) * envelope;
+  vec2 local = (vUv - uLight.xy) / uEm;
+  float focus = exp(-dot(local, local) * 1.85);
+  float arrival = (vUv.x - .28 * vUv.y + .55 - 1.14 * min(uTime, 2.)) * 8.;
+  float flash = exp(-arrival * arrival);
+  // Only the image in the glass moves. The letters stay on their baselines.
+  vec2 p = vUv;
+  vec2 contour = relief(p);
+  float shadow = relief(p + uEm * vec2(-.004, .017)).g;
+  vec3 scene = texture2D(uScene, vUv).rgb;
+  // Soften only the busy cloud detail next to a stroke. Keep the sky outside
+  // the lettering unchanged, even when the title touches the mobile gutter.
+  vec3 bg = mix(scene, vec3(1., .985, .975), smoothstep(.01, .4, contour.y) * .55);
+  bg *= 1. - .14 * shadow;
+  if (contour.x < .015) {
     gl_FragColor = vec4(bg, 1.);
     return;
   }
@@ -1090,45 +1121,66 @@ void main() {
   vec2 gy = relief(p - dy) - relief(p + dy);
   vec2 rim = vec2(gx.x, gy.x);
   vec2 face = vec2(gx.y, gy.y);
-  vec2 slope = rim * 1.45 + face * 2.1;
-  vec3 n = normalize(vec3(slope, 1.0 - min(.74, length(slope) * .83)));
+  // A shallow curved shoulder softens the transition into the flat face.
+  vec2 a = uPixel * vec2(.375, .125);
+  vec2 b = uPixel * vec2(-.125, .375);
+  vec4 cuts = .25 * (crystalCuts(p + a) + crystalCuts(p - a)
+                   + crystalCuts(p + b) + crystalCuts(p - b));
+  vec3 facets = cuts.yzw / max(cuts.x, .001);
+  float lip = facets.x;
+  float cut = facets.y;
+  vec2 slope = rim + face * 1.55;
+  vec2 axis = slope / max(length(slope), .12);
+  vec3 n = normalize(vec3(axis * (lip + cut * .66) + face * 1.55, 1.));
 
   // Bend the actual image behind the lettering, including animated water.
-  vec2 lightDelta = (uLight - p) / uEm;
-  vec2 lens = n.xy * (.176 + .050 * crest) + .022 * lightDelta * focus;
-  vec2 ray = p - uEm * (lens + vec2(.012, .068));
-  vec2 fringe = uEm * n.xy * .009;
-  vec3 through = vec3(texture2D(uScene, ray + fringe).r,
-                      texture2D(uScene, ray).g,
-                      texture2D(uScene, ray - fringe).b);
-  float edge = smoothstep(.32, .575, length(rim));
-  float sun = .42 * sin(.48 * uTime);
-  vec2 light = normalize(vec2(-.58 + sun, .83) + lightDelta * focus * 2.2);
-  float facing = dot(n.xy, light);
-  float shine = pow(max(0., facing), 5.);
-  float bounce = pow(max(0., -facing), 3.);
-  float pool = smoothstep(.17, .85, shape.b);
-  vec3 tint = mix(vec3(.135,.345,.54), vec3(.17,.28,.51), p.y);
-  vec3 col = mix(through, tint, .63 + .08 * pool);
-  col += (through - vec3(.88,.90,.94)) * .53;
-  float reflected = sin(p.y * 9. + p.x * 2.5 + sun + n.y * 1.3 + n.x * .5);
-  col += .045 * n.y + reflected * .086;
-  col += vec3(.28,.31,.32) * pow(max(0., sin(3.9 * n.y - n.x * 1.1 + .6 + sun)), 8.) * length(face) * 3.4;
-  col -= vec3(.21,.17,.13) * smoothstep(.07,.55,-facing);
-  col += vec3(.21,.25,.29) * bounce;
-  col = mix(col, vec3(1.,.99,.98), edge * (.74 + .18 * facing));
-  col += vec3(.68,.65,.61) * shine;
-  col += vec3(.10,.15,.18) * (.53 * focus + .97 * crest) + vec3(.15,.085,.12) * envelope;
-  gl_FragColor = vec4(mix(bg, col, shape.r), 1.);
+  vec2 lens = n.xy * (.076 + .023 * crest) - .034 * local * focus;
+  lens += .024 * delta / max(r, .001) * crest;
+  vec2 ray = p - uEm * (lens + vec2(.004, .016));
+  vec3 through = texture2D(uScene, ray).rgb;
+  float facing = dot(axis, uLight.zw);
+  // The reflected sky is cooler above the horizon and rosier in the lake.
+  // Vary the face's transmission, leaving the rim free of a coloured stroke.
+  float small = smoothstep(.009, .021, uPixel.x / uEm.x);
+  float lightness = dot(mix(scene, through, .25), vec3(.2126, .7152, .0722));
+  float sunlit = smoothstep(.64, .96, lightness);
+  float height = p.y + .045 * p.x + .045 * n.y;
+  vec3 pearl = mix(vec3(.72,.49,.79), vec3(.36,.64,.92), smoothstep(.14,.42,height));
+  pearl = mix(pearl, vec3(.60,.52,.86), smoothstep(.44,.82,height));
+  float transmission = .81 - .15 * sunlit - .055 * small;
+  vec3 col = through * transmission * mix(vec3(1.), pearl, .72);
+  col += (through - scene) * .72;
+  // Sample the wallpaper's existing heightfield, folding the title across
+  // the horizon so the lower strokes can catch waves even on tall layouts.
+  vec2 lake = uLakeRect.xy + p * uLakeRect.zw;
+  lake.y = 1. - abs(1. - lake.y);
+  float water = dot(vec2(texture2D(uLake, lake).r, 1.), uDecode);
+  float reflected = clamp(water * 1.6, -.8, .8) * (1. - smoothstep(.3,.52,p.y));
+  float drift = sin(.39 * max(0., uTime));
+  float band = (height - .33 - .028 * drift - .034 * reflected) * 34.;
+  col += vec3(.14,.13,.15) * exp(-band * band);
+  col += vec3(.16,.23,.27) * abs(reflected) * (.5 + cut);
+  // Keep a continuous readable core, even under the moving water highlight.
+  // Reserve the bright glints for the bevel and allow for the CSS veil.
+  col = clamp(col, 0., 1.);
+  float budget = max(.025, (luminance(bg) + .05) / 3.6 - .05);
+  col *= sqrt(min(1., budget / max(.001, luminance(col))));
+  float glint = pow(max(0., facing), 9.);
+  float lightWave = .18 * flash + .16 * crest + .04 * envelope;
+  col += (.12 + .24 * focus) * facets.z * max(0., -facing);
+  col = mix(col, vec3(1.), lip * (.24 + .75 * max(0., facing)));
+  col += (.58 + .36 * focus) * glint * cut;
+  col += lightWave * (.47 + 1.3 * cut + glint);
+  gl_FragColor = vec4(mix(bg, col, cuts.x), 1.);
 }
 `;
 
   const title = heroLab.querySelector(".hero-title-trigger");
   const highContrast = matchMedia("(forced-colors: active)");
   let glass = null;
-  // One settling wave from the upper line, then only on activation.
-  let pulse = [.13, .78, reduceMotion.matches ? -10 : .42];
-  const light = { x: -1, y: 2, tx: -1, ty: 2 };
+  let pulse = [0, 0, -10];
+  const restAngle = 2.22;
+  const light = { x: -1, y: 2, tx: -1, ty: 2, angle: restAngle };
 
   const prepareGlass = () => {
     if (!title || highContrast.matches) return;
@@ -1136,8 +1188,9 @@ void main() {
     const uniform = name => gl.getUniformLocation(program, name);
     glass = {
       program, letters: createImageTexture([0, 0, 0, 255]), scene: createImageTexture([0, 0, 0, 255]),
-      mask: uniform("uLetters"), backdrop: uniform("uScene"), em: uniform("uEm"),
-      light: uniform("uLight"), pulse: uniform("uPulse"), time: uniform("uTime")
+      mask: uniform("uLetters"), backdrop: uniform("uScene"), em: uniform("uEm"), pixel: uniform("uPixel"),
+      light: uniform("uLight"), pulse: uniform("uPulse"), time: uniform("uTime"),
+      lake: uniform("uLake"), lakeRect: uniform("uLakeRect"), decode: uniform("uDecode")
     };
   };
 
@@ -1196,12 +1249,12 @@ void main() {
     for (const word of words) {
       ctx.font = word.font;
       ctx.letterSpacing = word.tracking;
-      ctx.lineWidth = word.size * .018;
+      ctx.lineWidth = Math.max(.72, word.size * .009);
       // Off-canvas text casts two soft contours into the green and blue channels.
-      for (const [color, blur] of [["#00f", .054], ["#0f0", .015]]) {
+      for (const [color, blur] of [["#00f", .072], ["#0f0", .012]]) {
         ctx.shadowColor = color;
         ctx.shadowOffsetX = map.width;
-        ctx.shadowBlur = blur * em * sx * scale * 2;
+        ctx.shadowBlur = blur * Math.max(word.size, .72 * em) * sx * scale * 2;
         ctx.fillText(word.text, word.x - glass.width, word.y);
       }
       ctx.shadowColor = "transparent";
@@ -1226,9 +1279,19 @@ void main() {
     if (!glass?.key) return;
     const { x, y, w, h, width, height, size } = glass;
     const motion = motionEnabled();
-    const follow = 1 - Math.exp(-dt * 12);
+    // Track direction around a ring. Changing distance never sweeps a bright
+    // spot across the face, and crossing +/- pi takes the short way around.
+    const hovering = motion && light.tx >= 0 && light.tx <= 1 && light.ty >= 0 && light.ty <= 1;
+    const follow = 1 - Math.exp(-dt * (hovering ? 14 : 6));
     light.x += (light.tx - light.x) * follow;
     light.y += (light.ty - light.y) * follow;
+    const dx = (light.tx - .5) * width, dy = (light.ty - .5) * height;
+    const idle = restAngle + .33 * Math.sin(.39 * simTime);
+    let target = idle;
+    if (hovering) target = Math.hypot(dx, dy) < .08 * size ? light.angle : Math.atan2(dy, dx);
+    const angleDelta = target - light.angle;
+    light.angle += Math.atan2(Math.sin(angleDelta), Math.cos(angleDelta)) * follow;
+    const angle = motion ? light.angle : restAngle;
     gl.useProgram(glass.program);
     gl.activeTexture(gl.TEXTURE4);
     gl.bindTexture(gl.TEXTURE_2D, glass.letters);
@@ -1242,9 +1305,17 @@ void main() {
     }
     gl.uniform1i(glass.backdrop, 5);
     gl.uniform2f(glass.em, size / width, size / height);
-    gl.uniform2f(glass.light, motion ? light.x : -1, motion ? light.y : 2);
-    gl.uniform3f(glass.pulse, pulse[0], pulse[1], motion ? simTime - pulse[2] : 10);
-    gl.uniform1f(glass.time, motion ? simTime : 0);
+    gl.uniform2f(glass.pixel, 1 / w, 1 / h);
+    gl.uniform4f(glass.light, motion ? light.x : -1, motion ? light.y : 2, Math.cos(angle), Math.sin(angle));
+    gl.uniform3f(glass.pulse, pulse[0], pulse[1], motion ? Math.min(1, simTime - pulse[2]) : 1);
+    gl.uniform1f(glass.time, motion ? simTime : -1);
+    const lakeHeight = Math.max(.02, waterline) * canvas.height;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, simTargets[0].tex);
+    gl.uniform1i(glass.lake, 0);
+    gl.uniform4f(glass.lakeRect, x / canvas.width, y / lakeHeight, w / canvas.width, h / lakeHeight);
+    const waveGain = motion ? 1 : 0;
+    gl.uniform2f(glass.decode, waveGain * (packedMode ? 255 / 64 : 1), packedMode ? -2 * waveGain : 0);
     gl.viewport(x, y, w, h);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.viewport(0, 0, canvas.width, canvas.height);

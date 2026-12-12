@@ -41,11 +41,10 @@ if (titleTrigger) {
       titleTrigger.dispatchEvent(new CustomEvent("glasspulse", { detail: { x, y } }));
     } else if (titleTrigger.animate) {
       fallback?.cancel();
-      titleTrigger.style.transformOrigin = `${x - box.left}px ${y - box.top}px`;
       fallback = titleTrigger.animate([
-        { transform: "scale(1)" }, { transform: "scale(.98)", offset: .22 },
-        { transform: "scale(1.012)", offset: .55 }, { transform: "scale(1)" }
-      ], { duration: 590, easing: "ease-out" });
+        { filter: "brightness(1)" }, { filter: "brightness(1.2)", offset: .28 },
+        { filter: "brightness(1)" }
+      ], { duration: 520, easing: "ease-out" });
     }
   });
   reduceMotion.addEventListener("change", () => fallback?.cancel());
@@ -804,7 +803,7 @@ if (lostPlayground) {
   stopLost();
 }
 
-/* @bundle home */
+/* @bundle home acgn */
 const ambianceSections = [...document.querySelectorAll("[data-section-ambiance]")];
 if (ambianceSections.length && "IntersectionObserver" in window) {
   const visibleSections = new Map();
@@ -1050,7 +1049,8 @@ if (collectionGrids.length) {
         return;
       }
       if (top - rowTop > 12) { row += 1; column = 0; rowTop = top; } else column += 1;
-      const delay = card.dataset.collectCard === "summon"
+      const delay = card.classList.contains("game-card") ? Math.min(150, row * 50)
+        : card.dataset.collectCard === "summon"
         ? Math.min(280, summonIndex++ * 55)
         : Math.min(180, (row * 2 + column) * 20);
       card.style.setProperty("--deal-delay", `${delay}ms`);
@@ -1120,7 +1120,7 @@ if (collectionGrids.length) {
     if (!tiltCard || !tiltRect || !tiltPoint) return;
     const nx = Math.max(0, Math.min(1, (tiltPoint.x - tiltRect.left) / tiltRect.width));
     const ny = Math.max(0, Math.min(1, (tiltPoint.y - tiltRect.top) / tiltRect.height));
-    const strength = tiltCard.dataset.collectCard === "summon" ? 10 : 7;
+    const strength = tiltCard.classList.contains("game-card") ? 5 : tiltCard.dataset.collectCard === "summon" ? 10 : 7;
     tiltCard.style.setProperty("--rx", `${((0.5 - ny) * strength).toFixed(2)}deg`);
     tiltCard.style.setProperty("--ry", `${((nx - 0.5) * strength * 1.2).toFixed(2)}deg`);
     tiltCard.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);

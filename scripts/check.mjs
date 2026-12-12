@@ -513,10 +513,14 @@ assert.ok(tagsWithAttribute(libraryHtml, "body", "class").some((tag) => attribut
 assert.match(acgnHtml, /<h1>Gamer<\/h1>/, "Gamer page must render its page title");
 assert.ok(tagsWithAttribute(acgnHtml, "body", "class").some((tag) => attributeValue(tag, "class")?.split(/\s+/).includes("page-acgn")), "Gamer page must expose its page class for scoped performance styles");
 assert.doesNotMatch(acgnHtml, /store\.steampowered\.com/, "Game cards must omit external store links");
-assert.ok(acgnHtml.includes(`<a class="steam-profile-card" href="${escapeHtml(acgn.steam.profile.sourceUrl)}"`), "Steam profile screenshot must link to the specified profile");
-assert.ok(acgnHtml.includes(`class="steam-profile-screenshot" src="${escapeHtml(acgn.steam.profile.screenshot)}"`), "Steam profile must render the provided local screenshot");
-assert.match(acgnHtml, /<h2 class="game-platform-title steam-platform-title"[^>]*>Steam Games<\/h2>/, "Gamer page must emphasize Steam Games");
-assert.match(acgnHtml, /Steam Games[\s\S]*Nintendo Switch/, "Steam games must render above Nintendo Switch games");
+assert.doesNotMatch(acgnHtml, /steamcommunity\.com|steam-profile-/, "Gamer must omit the Steam account screenshot and links");
+assert.doesNotMatch(acgnHtml, /class="game-dock"|type="search"/, "Gamer must omit the platform toolbar and search");
+assert.match(acgnHtml, /id="steam-games-title"[^>]*>Steam Games<\/h2>[\s\S]*id="switch-games-title"[^>]*>Nintendo Switch<\/h2>/, "Steam games must render above Nintendo Switch games");
+for (const [platform, { games }] of [["steam", acgn.steam], ["switch", acgn.nintendoSwitch]]) {
+  const cards = [...acgnHtml.matchAll(new RegExp(`<figure class="game-card ${platform}-game-card"[^>]*>([\\s\\S]*?)</figure>`, "g"))];
+  assert.deepEqual(cards.map(([, card]) => [attributeValue(card.match(/<img [^>]+>/)[0], "src"), card.match(/<figcaption [^>]+>(.*?)<\/figcaption>/)[1]]),
+    games.map(game => [game.image, escapeHtml(game.displayName ?? game.name)]), `${platform} covers and titles must follow the source order`);
+}
 assert.equal((acgnHtml.match(/class="game-card steam-game-card"/g) || []).length, acgn.steam.games.length, "rendered Steam card count must match its data");
 assert.equal((acgnHtml.match(/class="game-card switch-game-card"/g) || []).length, acgn.nintendoSwitch.games.length, "rendered Nintendo Switch card count must match its data");
 for (const game of [...acgn.steam.games, ...acgn.nintendoSwitch.games]) {
