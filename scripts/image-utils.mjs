@@ -1,3 +1,8 @@
+import { createHash } from "node:crypto";
+
+// Steam can return a valid 460×215 JPEG that just says "Header Capsule".
+const steamPlaceholderSha256 = "732ec27f2af650fe079f1c83b0bb0c712a322dc175f383504176724675ad2700";
+
 const JPEG_START_OF_FRAME_MARKERS = new Set([
   0xc0, 0xc1, 0xc2, 0xc3,
   0xc5, 0xc6, 0xc7,
@@ -40,5 +45,6 @@ export function jpegDimensions(bytes) {
 export function isSteamLandscapeHeader(bytes) {
   const { width, height } = jpegDimensions(bytes);
   const ratio = width / height;
-  return width > height && Math.abs(ratio - (460 / 215)) < 0.03;
+  return width > height && Math.abs(ratio - (460 / 215)) < 0.03
+    && createHash("sha256").update(bytes).digest("hex") !== steamPlaceholderSha256;
 }

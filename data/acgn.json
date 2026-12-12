@@ -3,15 +3,9 @@
   "nintendoSwitch": {
     "source": "小黑盒 Nintendo Switch 公开分享页",
     "sourceUrl": "https://web.xiaoheihe.cn/account/switch_bind/home?userid=10708519&is_share=1",
-    "checkedOn": "2026-08-22",
-    "totalGames": 41,
+    "checkedOn": "2026-12-12",
+    "totalGames": 42,
     "games": [
-      {
-        "id": "010057A01E4D4000",
-        "name": "月姬 -A piece of blue glass moon-",
-        "image": "/images/nintendo-switch/010057A01E4D4000.webp",
-        "imageAlt": "月姬 -A piece of blue glass moon- Nintendo Switch game cover"
-      },
       {
         "id": "01004B10157F2000",
         "name": "女神异闻录5 皇家版",
@@ -32,9 +26,9 @@
       },
       {
         "id": "01001C8016B4E000",
-        "name": "FIFA 23 传承版",
+        "name": "FIFA 23 Legacy Edition",
         "image": "/images/nintendo-switch/01001C8016B4E000.webp",
-        "imageAlt": "FIFA 23 传承版 Nintendo Switch game cover"
+        "imageAlt": "FIFA 23 Legacy Edition Nintendo Switch game cover"
       },
       {
         "id": "010023301E41C000",
@@ -47,6 +41,12 @@
         "name": "魔法使之夜",
         "image": "/images/nintendo-switch/010012A017F18000.webp",
         "imageAlt": "魔法使之夜 Nintendo Switch game cover"
+      },
+      {
+        "id": "04003C9027998000",
+        "name": "命运石之门：重启",
+        "image": "/images/nintendo-switch/04003C9027998000.webp",
+        "imageAlt": "命运石之门：重启 Nintendo Switch game cover"
       },
       {
         "id": "0100C2500FC20000",
@@ -125,6 +125,12 @@
         "name": "弹丸论破S：超高校级的南国掷骰合宿",
         "image": "/images/nintendo-switch/0100AA50140CA000.webp",
         "imageAlt": "弹丸论破S：超高校级的南国掷骰合宿 Nintendo Switch game cover"
+      },
+      {
+        "id": "010057A01E4D4000",
+        "name": "月姬 -A piece of blue glass moon-",
+        "image": "/images/nintendo-switch/010057A01E4D4000.webp",
+        "imageAlt": "月姬 -A piece of blue glass moon- Nintendo Switch game cover"
       },
       {
         "id": "0100F2C0115B6000",
@@ -255,10 +261,36 @@
     ]
   },
   "shelves": [],
+  "switchCategories": [
+    {
+      "title": "Action & RPGs",
+      "ids": ["0100F2C0115B6000", "01001F5010DFA000", "0100F43008C44000", "010062B01525C000", "01004B10157F2000", "01005BD010872000", "01001E9023920000", "0100C3800049C000", "0100559011740000", "0100B0701AA78000", "010013C00E930000"]
+    },
+    {
+      "title": "Shooters & Horror",
+      "ids": ["0100C2500FC20000", "0100D9500FC66000", "0100A3800D40C000", "040043D025038000", "0400181025036000", "0400DD10240BC000"]
+    },
+    {
+      "title": "Visual Novels & Mystery",
+      "ids": ["04003C9027998000", "010057A01E4D4000", "010023301E41C000", "010012A017F18000", "0100215015C20000", "01001AC00ED72000", "0100A5A00918C000", "0100CB000A142000", "0100F4401940A000", "0100BF70140EE000", "01000D20140F0000", "01001AB0140F2000", "0100AA50140CA000"]
+    },
+    {
+      "title": "Multiplayer & Sports",
+      "ids": ["0100152000022000", "01006FE013472000", "01006A800016E000", "0100F28011892000", "01001AC013DEC000", "01001C8016B4E000", "0100ACA017E4E000"]
+    },
+    {
+      "title": "Rhythm, Arcade & Puzzle",
+      "ids": ["0100F3100DA46000", "01002EF01A316000", "010040600C5CE000", "0100A6F00A0FE000"]
+    },
+    {
+      "title": "Apps",
+      "ids": ["01003A400C3DA000"]
+    }
+  ],
   "steam": {
     "source": "Steam Community public games page",
     "sourceUrl": "https://steamcommunity.com/id/U1X0217/games/?tab=all",
-    "checkedOn": "2026-08-22",
+    "checkedOn": "2026-12-12",
     "profile": {
       "source": "User-provided Steam Community profile screenshot",
       "sourceUrl": "https://steamcommunity.com/id/U1X0217/",
@@ -272,8 +304,57 @@
       "crop": { "x": 312, "y": 4, "width": 1920, "height": 1080 },
       "mobileCrop": { "x": 652, "y": 4, "width": 844, "height": 1080 }
     },
-    "totalGames": 181,
+    "totalGames": 194,
+    "excludedAppIds": [3081410, 1620690, 2075730, 1619990, 1469250, 439700, 2076040, 3065170, 623990],
+    "categories": [
+      {
+        "title": "Action & RPGs",
+        "appids": [1245620, 814380, 570940, 374320, 4115450, 582010, 1446780, 2246340, 601150, 838380, 7510, 1903340, 2161700, 1462040, 2909400, 489830, 20900, 20920, 292030, 1091500]
+      },
+      {
+        "title": "Open World & Adventure",
+        "appids": [1174180, 3240220, 271590, 2215430, 582160, 203160, 447040, 1475810, 552520, 939960, 460930, 668580, 412020, 1449560, 1332010, 1222140]
+      },
+      {
+        "title": "Shooters",
+        "appids": [730, 10, 80, 100, 1172470, 578080, 359550, 2357570, 2073850, 1938090, 1238840, 1238810, 1517290, 1237970, 433850, 230410, 1085660, 218620, 550, 232090, 1262240]
+      },
+      {
+        "title": "Horror & Survival",
+        "appids": [2947440, 418370, 1196590, 1236300, 601430, 238320, 414700, 1178490, 381210, 1966720, 967050, 1987080, 239140, 383150, 251570, 242760, 304930, 346110, 407530, 2881650]
+      },
+      {
+        "title": "Sandbox, Strategy & Simulation",
+        "appids": [4000, 105600, 413150, 1172620, 294100, 289070, 464920, 254100, 254080, 3590, 227300, 958260, 1451940]
+      },
+      {
+        "title": "Multiplayer & Party",
+        "appids": [1568590, 945360, 774861, 880940, 2622000, 1097150, 728880, 477160, 238460, 865360, 620, 442070, 663390, 1329410, 994910, 3883570, 552500]
+      },
+      {
+        "title": "Visual Novels & Mystery",
+        "appids": [2396980, 2052410, 702050, 412830, 825630, 930910, 819030, 413410, 413420, 567640, 555950, 3101040, 857450, 3418570, 1230140, 2536840, 348950, 1044620, 2593370, 1567800, 2458530, 1144400, 1277930, 1829980, 1662840, 2947240, 3155290, 2430690, 1238680, 3780110, 3865150, 1125480, 668630, 880950, 1434480, 3334690, 385800, 333600, 420110, 602520, 1406990, 899970, 3350200]
+      },
+      {
+        "title": "Rhythm, Sports & Arcade",
+        "appids": [977950, 774171, 607260, 841370, 1089350, 71340, 1794680, 113200, 589590]
+      },
+      {
+        "title": "Casual & Puzzle",
+        "appids": [644560, 1126290, 1101450, 1148510, 998930, 1149660, 1191210, 1212830, 1393410, 1419730, 1464930, 1509090, 1263370, 1146630, 503300, 1060670, 1167700, 1153430, 644570, 674730, 1394800]
+      },
+      {
+        "title": "Tools & Training",
+        "appids": [431960, 1905180, 1325860, 714010, 1188540]
+      }
+    ],
     "games": [
+      {
+        "appid": 431960,
+        "name": "Wallpaper Engine：壁纸引擎",
+        "image": "/images/steam/431960.jpg",
+        "imageAlt": "Wallpaper Engine：壁纸引擎 Steam game cover"
+      },
       {
         "appid": 730,
         "name": "Counter-Strike 2",
@@ -311,16 +392,10 @@
         "imageAlt": "OBS Studio Steam game cover"
       },
       {
-        "appid": 431960,
-        "name": "Wallpaper Engine：壁纸引擎",
-        "image": "/images/steam/431960.jpg",
-        "imageAlt": "Wallpaper Engine：壁纸引擎 Steam game cover"
-      },
-      {
         "appid": 1238810,
-        "name": "《战地风云 5》",
+        "name": "战地风云 5",
         "image": "/images/steam/1238810.jpg",
-        "imageAlt": "《战地风云 5》 Steam game cover"
+        "imageAlt": "战地风云 5 Steam game cover"
       },
       {
         "appid": 251570,
@@ -468,9 +543,9 @@
       },
       {
         "appid": 413420,
-        "name": "超級槍彈辯駁2 再會了絕望學園",
+        "name": "Danganronpa 2: Goodbye Despair",
         "image": "/images/steam/413420.jpg",
-        "imageAlt": "超級槍彈辯駁2 再會了絕望學園 Steam game cover"
+        "imageAlt": "Danganronpa 2: Goodbye Despair Steam game cover"
       },
       {
         "appid": 1446780,
@@ -557,6 +632,13 @@
         "imageAlt": "Watch_Dogs 2 Steam game cover"
       },
       {
+        "appid": 3883570,
+        "name": "勇敢者之试炼 : Invokyr",
+        "image": "/images/steam/3883570.jpg",
+        "imageAlt": "勇敢者之试炼 : Invokyr Steam game cover",
+        "coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3883570/503625d43e8afc5cf13881b025bd45f62984d7fe/header_alt_assets_0.jpg?t=1796950779"
+      },
+      {
         "appid": 994910,
         "name": "Poker Master - 德州扑克,轮盘,21点,百家乐,奥马哈,老虎机,提恩帕蒂,麻将,斗地主,港式五张,斗牛,十三水",
         "displayName": "Poker Master",
@@ -579,7 +661,8 @@
         "appid": 2947440,
         "name": "SILENT HILL f",
         "image": "/images/steam/2947440.jpg",
-        "imageAlt": "SILENT HILL f Steam game cover"
+        "imageAlt": "SILENT HILL f Steam game cover",
+        "coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2947440/7e5d923ac622bd1775ebc9b5d4b5b0a24bf5ed40/header.jpg?t=1770169624"
       },
       {
         "appid": 359550,
@@ -666,6 +749,12 @@
         "imageAlt": "The Forest Steam game cover"
       },
       {
+        "appid": 381210,
+        "name": "黎明杀机",
+        "image": "/images/steam/381210.jpg",
+        "imageAlt": "黎明杀机 Steam game cover"
+      },
+      {
         "appid": 383150,
         "name": "Dead Island Definitive Edition",
         "image": "/images/steam/383150.jpg",
@@ -683,6 +772,12 @@
         "name": "幽灵行动：荒野",
         "image": "/images/steam/460930.jpg",
         "imageAlt": "幽灵行动：荒野 Steam game cover"
+      },
+      {
+        "appid": 663390,
+        "name": "Rento Fortune - Multiplayer Board Game",
+        "image": "/images/steam/663390.jpg",
+        "imageAlt": "Rento Fortune - Multiplayer Board Game Steam game cover"
       },
       {
         "appid": 714010,
@@ -716,9 +811,9 @@
       },
       {
         "appid": 1517290,
-        "name": "《战地风云™ 2042》",
+        "name": "战地风云™ 2042",
         "image": "/images/steam/1517290.jpg",
-        "imageAlt": "《战地风云™ 2042》 Steam game cover"
+        "imageAlt": "战地风云™ 2042 Steam game cover"
       },
       {
         "appid": 1097150,
@@ -731,6 +826,12 @@
         "name": "DEAD OR ALIVE Xtreme Venus Vacation",
         "image": "/images/steam/958260.jpg",
         "imageAlt": "DEAD OR ALIVE Xtreme Venus Vacation Steam game cover"
+      },
+      {
+        "appid": 232090,
+        "name": "Killing Floor 2",
+        "image": "/images/steam/232090.jpg",
+        "imageAlt": "Killing Floor 2 Steam game cover"
       },
       {
         "appid": 582160,
@@ -1022,10 +1123,23 @@
         "imageAlt": "哥哥，早起前要一直抱紧我哦！ Steam game cover"
       },
       {
+        "appid": 3865150,
+        "name": "小小的身影，重叠的内心",
+        "image": "/images/steam/3865150.jpg",
+        "imageAlt": "小小的身影，重叠的内心 Steam game cover",
+        "coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3865150/d66eaa167085e8197de5cfb2dc8081cc3e5412f9/header.jpg?t=1791680394"
+      },
+      {
         "appid": 1188540,
         "name": "Apex Aim Trainer",
         "image": "/images/steam/1188540.jpg",
         "imageAlt": "Apex Aim Trainer Steam game cover"
+      },
+      {
+        "appid": 838380,
+        "name": "DEAD OR ALIVE 6",
+        "image": "/images/steam/838380.jpg",
+        "imageAlt": "DEAD OR ALIVE 6 Steam game cover"
       },
       {
         "appid": 439700,
@@ -1064,16 +1178,28 @@
         "imageAlt": "STEINS;GATE ELITE Steam game cover"
       },
       {
+        "appid": 1085660,
+        "name": "命运2",
+        "image": "/images/steam/1085660.jpg",
+        "imageAlt": "命运2 Steam game cover"
+      },
+      {
         "appid": 292030,
-        "name": "巫师 3：狂猎",
+        "name": "巫师3：狂猎 — 重制版",
         "image": "/images/steam/292030.jpg",
-        "imageAlt": "巫师 3：狂猎 Steam game cover"
+        "imageAlt": "巫师3：狂猎 — 重制版 Steam game cover"
       },
       {
         "appid": 1178490,
         "name": "港诡实录",
         "image": "/images/steam/1178490.jpg",
         "imageAlt": "港诡实录 Steam game cover"
+      },
+      {
+        "appid": 2622000,
+        "name": "吉星派对",
+        "image": "/images/steam/2622000.jpg",
+        "imageAlt": "吉星派对 Steam game cover"
       },
       {
         "appid": 3780110,
@@ -1111,6 +1237,13 @@
         "name": "幸运草的约定",
         "image": "/images/steam/2430690.jpg",
         "imageAlt": "幸运草的约定 Steam game cover"
+      },
+      {
+        "appid": 4115450,
+        "name": "影之刃零",
+        "image": "/images/steam/4115450.jpg",
+        "imageAlt": "影之刃零 Steam game cover",
+        "coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/7f882f889630270d3d3fb93825ac6f55b55e7a6c/header.jpg?t=1793261976"
       },
       {
         "appid": 407530,
@@ -1161,6 +1294,24 @@
         "imageAlt": "The Evil Within 2 Steam game cover"
       },
       {
+        "appid": 2909400,
+        "name": "FINAL FANTASY VII REBIRTH",
+        "image": "/images/steam/2909400.jpg",
+        "imageAlt": "FINAL FANTASY VII REBIRTH Steam game cover"
+      },
+      {
+        "appid": 1462040,
+        "name": "FINAL FANTASY VII REMAKE INTERGRADE",
+        "image": "/images/steam/1462040.jpg",
+        "imageAlt": "FINAL FANTASY VII REMAKE INTERGRADE Steam game cover"
+      },
+      {
+        "appid": 2073850,
+        "name": "THE FINALS",
+        "image": "/images/steam/2073850.jpg",
+        "imageAlt": "THE FINALS Steam game cover"
+      },
+      {
         "appid": 2076040,
         "name": "THE FINALS PLAYTEST",
         "image": "/images/steam/2076040.jpg",
@@ -1197,6 +1348,12 @@
         "imageAlt": "Material Girl Steam game cover"
       },
       {
+        "appid": 607260,
+        "name": "McOsu",
+        "image": "/images/steam/607260.jpg",
+        "imageAlt": "McOsu Steam game cover"
+      },
+      {
         "appid": 644560,
         "name": "Mirror",
         "image": "/images/steam/644560.jpg",
@@ -1210,9 +1367,9 @@
       },
       {
         "appid": 3065170,
-        "name": "Monster Hunter Wilds Beta test",
+        "name": "Monster Hunter Wilds: Ascendance Beta test",
         "image": "/images/steam/3065170.jpg",
-        "imageAlt": "Monster Hunter Wilds Beta test Steam game cover"
+        "imageAlt": "Monster Hunter Wilds: Ascendance Beta test Steam game cover"
       },
       {
         "appid": 674730,

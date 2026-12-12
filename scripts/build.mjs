@@ -602,8 +602,12 @@ const gameCards = (games, platform) => games.length
     </figure>`).join("")
   : emptyState();
 
-const steamGames = gameCards(acgn.steam.games, "steam");
-const switchGames = gameCards(acgn.nintendoSwitch.games, "switch");
+const steamById = new Map(acgn.steam.games.map(game => [game.appid, game]));
+const steamOrder = acgn.steam.categories.flatMap(group => group.appids);
+const steamGames = gameCards(steamOrder.map(id => steamById.get(id)), "steam");
+const switchById = new Map(acgn.nintendoSwitch.games.map(game => [game.id, game]));
+const switchOrder = acgn.switchCategories.flatMap(group => group.ids);
+const switchGames = gameCards(switchOrder.map(id => switchById.get(id)), "switch");
 const acgnPage = layout({
   title: "Gamer",
   description: "Explore U1X's Steam and Nintendo Switch game collections.",
@@ -612,11 +616,17 @@ const acgnPage = layout({
   content: `<div class="shell page-shell content-page-shell">
     ${pageTitle("Gamer", "page-title-acgn")}
     <section class="game-platform steam-platform" aria-labelledby="steam-games-title" data-section-ambiance="blue">
-      <h2 class="game-platform-title steam-platform-title" id="steam-games-title" tabindex="-1">Steam Games</h2>
+      <div class="game-platform-heading">
+        <h2 class="game-platform-title steam-platform-title" id="steam-games-title" tabindex="-1">Steam</h2>
+        <img src="/images/steam-pc.webp" alt="White gaming PC with panoramic glass panels, liquid cooling and pastel RGB fans" width="360" height="360" decoding="async">
+      </div>
       <div class="game-grid" aria-label="Steam game collection" data-collection-grid>${steamGames}</div>
     </section>
     <section class="game-platform switch-platform" aria-labelledby="switch-games-title" data-section-ambiance="pink">
-      <h2 class="game-platform-title switch-platform-title" id="switch-games-title" tabindex="-1">Nintendo Switch</h2>
+      <div class="game-platform-heading">
+        <h2 class="game-platform-title switch-platform-title" id="switch-games-title" tabindex="-1">Nintendo Switch</h2>
+        <img src="/images/switch-consoles.webp" alt="Nintendo Switch 2 and original Nintendo Switch side by side" width="672" height="224" loading="lazy" decoding="async">
+      </div>
       <div class="game-grid" aria-label="Nintendo Switch game collection" data-collection-grid>${switchGames}</div>
     </section>
     ${shelfCards ? `<section class="shelf-grid" aria-label="Other ACGN collection categories">${shelfCards}</section>` : ""}

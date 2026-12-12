@@ -302,6 +302,18 @@ for (const game of acgn.steam.games) {
   await access(thumbnailFile(game.image, "avif"));
   await access(thumbnailFile(game.image, "webp"));
 }
+const steamById = new Map(acgn.steam.games.map(game => [game.appid, game]));
+const { categories, excludedAppIds } = acgn.steam;
+assert.ok(categories.length > 0 && categories.every(group => group.title.trim() && group.appids.length), "Steam categories need a title and games");
+assert.equal(new Set(categories.map(group => group.title)).size, categories.length, "duplicate Steam category");
+const visibleIds = categories.flatMap(group => group.appids);
+const assignedIds = [...visibleIds, ...excludedAppIds];
+assert.equal(new Set(assignedIds).size, assignedIds.length, "Steam games cannot appear twice or be both listed and excluded");
+assert.deepEqual(new Set(assignedIds), steamGameIds, "assign each Steam app to a category or explicitly exclude it");
+const visibleSteam = visibleIds.map(id => steamById.get(id));
+for (const game of visibleSteam) {
+  assert.doesNotMatch(game.name, /\b(beta|playtest|test server|demo)\b|测试服|公测|公开试玩/i, "test and demo apps must stay off the page");
+}
 assert.ok(acgn.nintendoSwitch && typeof acgn.nintendoSwitch === "object", "acgn.json must contain Nintendo Switch library metadata");
 for (const field of ["source", "sourceUrl", "checkedOn"]) {
   assert.ok(acgn.nintendoSwitch[field], `Nintendo Switch metadata missing ${field}`);
@@ -322,6 +334,11 @@ for (const game of acgn.nintendoSwitch.games) {
   await access(thumbnailFile(game.image, "avif"));
   await access(thumbnailFile(game.image, "webp"));
 }
+const switchOrder = acgn.switchCategories.flatMap(group => group.ids);
+assert.equal(switchOrder.length, new Set(switchOrder).size, "duplicate Switch game in display order");
+assert.deepEqual(new Set(switchOrder), switchGameIds, "Switch categories must cover the complete snapshot");
+const switchById = new Map(acgn.nintendoSwitch.games.map(game => [game.id, game]));
+const orderedSwitch = switchOrder.map(id => switchById.get(id));
 assert.ok(profile.avatar === "/images/github-avatar.jpg", "profile avatar must use the local GitHub image");
 assert.ok(Array.isArray(profile.details) && profile.details.length > 0, "profile.json must contain detail placeholders");
 for (const detail of profile.details) assert.ok(detail.label, "profile detail missing label");
@@ -515,15 +532,23 @@ assert.ok(tagsWithAttribute(acgnHtml, "body", "class").some((tag) => attributeVa
 assert.doesNotMatch(acgnHtml, /store\.steampowered\.com/, "Game cards must omit external store links");
 assert.doesNotMatch(acgnHtml, /steamcommunity\.com|steam-profile-/, "Gamer must omit the Steam account screenshot and links");
 assert.doesNotMatch(acgnHtml, /class="game-dock"|type="search"/, "Gamer must omit the platform toolbar and search");
-assert.match(acgnHtml, /id="steam-games-title"[^>]*>Steam Games<\/h2>[\s\S]*id="switch-games-title"[^>]*>Nintendo Switch<\/h2>/, "Steam games must render above Nintendo Switch games");
-for (const [platform, { games }] of [["steam", acgn.steam], ["switch", acgn.nintendoSwitch]]) {
+assert.match(acgnHtml, /id="steam-games-title"[^>]*>Steam<\/h2>[\s\S]*id="switch-games-title"[^>]*>Nintendo Switch<\/h2>/, "Steam must render above Nintendo Switch");
+const steamSection = acgnHtml.match(/<section class="game-platform steam-platform"[^>]*>[\s\S]*?<\/section>/)[0];
+assert.match(steamSection, /Steam<\/h2>\s*<img src="\/images\/steam-pc\.webp" alt="[^"]+"/, "Steam heading needs the gaming PC illustration");
+assert.equal((steamSection.match(/class="game-grid"/g) || []).length, 1, "Steam games must share one continuous grid");
+assert.doesNotMatch(steamSection, /<h3\b|steam-category/, "Steam categories only determine the display order");
+const switchSection = acgnHtml.match(/<section class="game-platform switch-platform"[^>]*>[\s\S]*?<\/section>/)[0];
+assert.match(switchSection, /Nintendo Switch<\/h2>\s*<img src="\/images\/switch-consoles\.webp" alt="[^"]+"/, "Switch heading needs both consoles");
+assert.equal((switchSection.match(/class="game-grid"/g) || []).length, 1, "Switch games must share one continuous grid");
+assert.doesNotMatch(switchSection, /<h3\b/, "Switch categories only determine the display order");
+for (const [platform, games] of [["steam", visibleSteam], ["switch", orderedSwitch]]) {
   const cards = [...acgnHtml.matchAll(new RegExp(`<figure class="game-card ${platform}-game-card"[^>]*>([\\s\\S]*?)</figure>`, "g"))];
   assert.deepEqual(cards.map(([, card]) => [attributeValue(card.match(/<img [^>]+>/)[0], "src"), card.match(/<figcaption [^>]+>(.*?)<\/figcaption>/)[1]]),
-    games.map(game => [game.image, escapeHtml(game.displayName ?? game.name)]), `${platform} covers and titles must follow the source order`);
+    games.map(game => [game.image, escapeHtml(game.displayName ?? game.name)]), `${platform} covers and titles must follow the configured order`);
 }
-assert.equal((acgnHtml.match(/class="game-card steam-game-card"/g) || []).length, acgn.steam.games.length, "rendered Steam card count must match its data");
+assert.equal((acgnHtml.match(/class="game-card steam-game-card"/g) || []).length, visibleSteam.length, "rendered Steam card count must match its data");
 assert.equal((acgnHtml.match(/class="game-card switch-game-card"/g) || []).length, acgn.nintendoSwitch.games.length, "rendered Nintendo Switch card count must match its data");
-for (const game of [...acgn.steam.games, ...acgn.nintendoSwitch.games]) {
+for (const game of [...visibleSteam, ...acgn.nintendoSwitch.games]) {
   assert.ok(acgnHtml.includes(`<source type="image/avif" srcset="${thumbnailVariant(game.image, "avif")}">`), `${game.name} must render its AVIF thumbnail`);
   assert.ok(acgnHtml.includes(`<source type="image/webp" srcset="${thumbnailVariant(game.image, "webp")}">`), `${game.name} must render its WebP thumbnail`);
   assert.ok(acgnHtml.includes(`<img src="${game.image}" alt="${escapeHtml(game.imageAlt)}" loading="lazy" decoding="async">`), `${game.name} must retain its original-image fallback`);
@@ -670,4 +695,4 @@ const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
 assert.match(sitemap, /<loc>https:\/\/u1xovo\.github\.io\/anime\/<\/loc>/, "Anime route must be listed in the sitemap");
 assert.doesNotMatch(sitemap, /\/manga\/|\/virtual-liver\//, "removed category routes must not remain in the sitemap");
 
-console.log(`Checked ${htmlFiles.length} HTML files, ${projects.projects.length} projects, ${literature.topics.length} literature topics, ${literature.records.length} literature records, ${papers.papers.length} papers, ${acgn.steam.games.length} Steam games, ${acgn.nintendoSwitch.games.length} Nintendo Switch games, and all internal links.`);
+console.log(`Checked ${htmlFiles.length} HTML files, ${projects.projects.length} projects, ${literature.topics.length} literature topics, ${literature.records.length} literature records, ${papers.papers.length} papers, ${visibleSteam.length} of ${acgn.steam.games.length} Steam games displayed, ${acgn.nintendoSwitch.games.length} Nintendo Switch games, and all internal links.`);

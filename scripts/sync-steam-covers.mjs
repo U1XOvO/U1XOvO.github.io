@@ -17,10 +17,6 @@ if (!Array.isArray(games) || games.length === 0) {
 await mkdir(outputDirectory, { recursive: true });
 
 const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
-const candidatesFor = (game) => [
-  `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${game.appid}/header.jpg`,
-  game.coverSource
-].filter(Boolean);
 
 async function hasExistingCover(filePath) {
   try {
@@ -91,12 +87,9 @@ async function worker() {
     }
 
     try {
-      let bytes = null;
-      for (const url of candidatesFor(game)) {
-        bytes = await fetchImage(url);
-        if (bytes) break;
-      }
-      if (!bytes) throw new Error("Steam did not provide a header image");
+      // Recorded overrides are verified store headers for missing or placeholder artwork.
+      const url = game.coverSource ?? `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${game.appid}/header.jpg`;
+      const bytes = await fetchImage(url);
       const temporary = `${destination}.tmp-${process.pid}`;
       await writeFile(temporary, bytes);
       await rename(temporary, destination);

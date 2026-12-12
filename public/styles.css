@@ -3504,12 +3504,10 @@
   .switch-platform { --accent: var(--pink-ink); --glow: #f5c4d3; }
 
   .game-platform-title {
-    /* html already reserves the shared header through scroll-padding. */
+    /* The page already reserves the fixed header through scroll-padding. */
     scroll-margin-top: 0;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin: 0 0 18px;
+    flex: none;
+    margin: 0;
     color: var(--accent);
     font-size: clamp(1.28rem, 1rem + 1vw, 1.9rem);
     font-weight: 620;
@@ -3517,11 +3515,33 @@
     letter-spacing: .025em;
   }
 
-  .game-platform-title::after {
+  .game-platform-heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 18px);
+    margin-bottom: 18px;
+  }
+
+  .game-platform-heading img {
+    min-width: 0;
+    height: auto;
+    filter: drop-shadow(0 3px 4px rgba(109, 92, 150, .15));
+  }
+
+  .steam-platform-title { scroll-margin-top: 16px; }
+  .steam-platform .game-platform-heading img { width: clamp(60px, 9vw, 88px); }
+  .switch-platform .game-platform-heading img { width: clamp(100px, 23vw, 204px); }
+
+  .game-platform-heading::after {
     content: "";
     flex: 1;
     height: 1px;
     background: linear-gradient(90deg, var(--glow), transparent);
+  }
+
+  @media (max-width: 420px) {
+    .switch-platform .game-platform-heading::after { display: none; }
+    .switch-platform .game-platform-heading img { margin-left: auto; width: 35%; }
   }
 
   .game-grid {
