@@ -28,134 +28,27 @@ if (siteHeader) {
 }
 
 /* @bundle home */
-const heroPlayground = document.querySelector("[data-hero-playground]");
-if (heroPlayground) {
-  const heroCopy = heroPlayground.querySelector(".hero-copy") || heroPlayground;
-  const letters = [...heroPlayground.querySelectorAll("[data-hero-letter]")];
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  const offsets = letters.map(() => ({ lift: "0.00px", tilt: "0.00deg" }));
-  let frame = 0, pointer = null, centers = [];
-
-  const clearPointer = () => {
-    if (!frame && !pointer) return;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    pointer = null;
-    letters.forEach((letter, index) => {
-      const offset = offsets[index];
-      if (offset.lift !== "0.00px") { letter.style.removeProperty("--letter-lift"); offset.lift = "0.00px"; }
-      if (offset.tilt !== "0.00deg") { letter.style.removeProperty("--letter-tilt"); offset.tilt = "0.00deg"; }
-    });
-  };
-  const measureLetters = () => {
-    centers = letters.map((letter) => {
-      const rect = letter.parentElement.getBoundingClientRect();
-      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-    });
-  };
-  const paintPointer = () => {
-    frame = 0;
-    if (!pointer) return;
-    if (!centers.length) measureLetters();
-    letters.forEach((letter, index) => {
-      const center = centers[index];
-      const strength = Math.max(0, 1 - Math.hypot(pointer.x - center.x, pointer.y - center.y) / 120);
-      const offset = offsets[index];
-      const lift = `${(-6.5 * strength * strength).toFixed(2)}px`;
-      const tilt = `${(2.2 * strength * (pointer.x < center.x ? -1 : 1)).toFixed(2)}deg`;
-      if (offset.lift !== lift) { letter.style.setProperty("--letter-lift", lift); offset.lift = lift; }
-      if (offset.tilt !== tilt) { letter.style.setProperty("--letter-tilt", tilt); offset.tilt = tilt; }
-    });
-  };
-  heroCopy.addEventListener("pointerenter", () => {
-    if (finePointer.matches && !reduceMotion.matches) measureLetters();
+// Keep keyboard activation centered. Pointer and touch pulses start at contact.
+const titleTrigger = document.querySelector(".hero-title-trigger");
+if (titleTrigger) {
+  let fallback;
+  titleTrigger.addEventListener("click", event => {
+    if (reduceMotion.matches) return;
+    const box = titleTrigger.getBoundingClientRect();
+    const x = event.detail ? event.clientX : box.left + box.width / 2;
+    const y = event.detail ? event.clientY : box.top + box.height / 2;
+    if (titleTrigger.closest("[data-glass-title]")) {
+      titleTrigger.dispatchEvent(new CustomEvent("glasspulse", { detail: { x, y } }));
+    } else if (titleTrigger.animate) {
+      fallback?.cancel();
+      titleTrigger.style.transformOrigin = `${x - box.left}px ${y - box.top}px`;
+      fallback = titleTrigger.animate([
+        { transform: "scale(1)" }, { transform: "scale(.98)", offset: .22 },
+        { transform: "scale(1.012)", offset: .55 }, { transform: "scale(1)" }
+      ], { duration: 590, easing: "ease-out" });
+    }
   });
-  heroCopy.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch" || !finePointer.matches || reduceMotion.matches) return;
-    pointer = { x: event.clientX, y: event.clientY };
-    if (!frame) frame = requestAnimationFrame(paintPointer);
-  }, { passive: true });
-  heroCopy.addEventListener("pointerleave", clearPointer);
-  window.addEventListener("scroll", () => { clearPointer(); centers = []; }, { passive: true });
-  window.addEventListener("resize", () => { clearPointer(); centers = []; }, { passive: true });
-  reduceMotion.addEventListener("change", clearPointer);
-  finePointer.addEventListener("change", clearPointer);
-}
-
-// Hero choreography: gentle scroll-depth drift on the headline lockup.
-const glassLab = document.querySelector("[data-glass-lab]");
-if (glassLab) {
-  const heroCopyNode = glassLab.querySelector(".hero-copy");
-  let frame = 0, bounds = null, inView = true, pageActive = true;
-  let measurePending = true, lastFrameTime = 0;
-  let scrollPos = 0, lastCopyTransform = "";
-
-  const motionAllowed = () => pageActive && !document.hidden && !reduceMotion.matches;
-
-  const paintScroll = (timestamp) => {
-    frame = 0;
-    if (!motionAllowed() || !inView) return;
-    if (measurePending || !bounds) {
-      const rect = glassLab.getBoundingClientRect();
-      bounds = { top: rect.top + scrollY, height: Math.max(360, rect.height) };
-      measurePending = false;
-    }
-    const targetScroll = Math.max(0, Math.min(1, (scrollY - bounds.top + 80) / (bounds.height * 0.85)));
-    if (Math.abs(targetScroll - scrollPos) < 0.0005) {
-      scrollPos = targetScroll;
-      lastFrameTime = 0;
-    } else {
-      const elapsed = lastFrameTime ? Math.min(64, timestamp - lastFrameTime) : 1000 / 60;
-      lastFrameTime = timestamp;
-      const blend = 1 - Math.exp(-elapsed / 80);
-      scrollPos += (targetScroll - scrollPos) * blend;
-      if (Math.abs(targetScroll - scrollPos) < 0.0005) scrollPos = targetScroll;
-      else queue();
-    }
-    if (heroCopyNode) {
-      const copyTransform = scrollPos > 0.001 ? `translate3d(0,${(scrollPos * -18).toFixed(2)}px,0)` : "";
-      if (copyTransform !== lastCopyTransform) {
-        if (copyTransform) heroCopyNode.style.transform = copyTransform;
-        else heroCopyNode.style.removeProperty("transform");
-        lastCopyTransform = copyTransform;
-      }
-    }
-  };
-
-  const queue = () => { if (!frame && motionAllowed() && inView) frame = requestAnimationFrame(paintScroll); };
-
-  const synchronize = () => {
-    if (!motionAllowed()) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      lastFrameTime = 0;
-      scrollPos = 0;
-      if (heroCopyNode) {
-        heroCopyNode.style.removeProperty("transform");
-        lastCopyTransform = "";
-      }
-    } else {
-      measurePending = true;
-      queue();
-    }
-  };
-
-  window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", () => { measurePending = true; queue(); }, { passive: true });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView) { measurePending = true; queue(); }
-      else { cancelAnimationFrame(frame); frame = 0; lastFrameTime = 0; }
-    }, { rootMargin: "100px" }).observe(glassLab);
-  }
-  if ("ResizeObserver" in window) new ResizeObserver(() => { measurePending = true; queue(); }).observe(glassLab);
-  document.fonts?.ready.then(() => { measurePending = true; queue(); });
-  reduceMotion.addEventListener("change", synchronize);
-  document.addEventListener("visibilitychange", synchronize);
-  window.addEventListener("pagehide", () => { pageActive = false; synchronize(); });
-  window.addEventListener("pageshow", () => { pageActive = true; synchronize(); });
-  synchronize();
+  reduceMotion.addEventListener("change", () => fallback?.cancel());
 }
 
 /* @bundle shared */

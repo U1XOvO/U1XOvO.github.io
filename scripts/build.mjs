@@ -186,9 +186,8 @@ function layout({ title, description, pathname, content, pageClass = "", languag
 const profileValues = Object.fromEntries(profile.details.map(({ label, value }) => [label, value]));
 const contactEmail = profileValues.Email;
 const researchWords = (profileValues["Research Interests"] || profile.name).split(/\s+/);
-let headingLetterIndex = 0;
-const animatedTitleWord = (word) => `<span class="hero-title-word">${Array.from(word).map((letter) => `<span class="hero-letter" style="--letter-index:${headingLetterIndex++}"><span data-hero-letter>${escapeHtml(letter)}</span></span>`).join("")}</span>`;
-const researchHeading = `${researchWords.length > 1 ? `<span class="hero-title-line hero-title-lead" aria-hidden="true">${researchWords.slice(0, -1).map(animatedTitleWord).join(" ")}</span>\n` : ""}<span class="hero-title-line hero-title-biology" aria-hidden="true">${animatedTitleWord(researchWords.at(-1))}</span>`;
+const titleWord = (word) => `<span class="hero-title-word"><span class="hero-type-origin"></span>${escapeHtml(word)}</span>`;
+const researchHeading = `${researchWords.length > 1 ? `<span class="hero-title-line hero-title-lead" aria-hidden="true">${researchWords.slice(0, -1).map(titleWord).join(" ")}</span>\n` : ""}<span class="hero-title-line hero-title-biology" aria-hidden="true">${titleWord(researchWords.at(-1))}</span>`;
 const projectVisual = (project) => {
   const visual = project.cover || project.example;
   if (!visual?.image) throw new Error(`Project ${project.id} needs a local image`);
@@ -201,14 +200,14 @@ const homeProjectCards = profile.featuredProjectIds.map((id, index) => {
   return `<article class="home-work-card tone-${["blue", "green", "pink"][index % 3]}${index === 0 ? " home-work-card-lead is-active" : ""}" data-reveal data-spotlight data-work-card>
     ${projectVisual(project)}<div class="home-work-content">
     <p class="home-work-meta">${metaLine}</p>
-    <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><div class="home-work-action"><a class="text-link" href="/projects/#${escapeHtml(project.id)}" data-magnetic>Explore project</a></div></div>
+    <h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><div class="home-work-action"><a class="text-link" href="/projects/#${escapeHtml(project.id)}">Explore project</a></div></div>
   </article>`;
 }).join("");
 const homePaper = papersData.papers.find(({ id }) => id === profile.featuredPaperId);
 if (!homePaper) throw new Error(`Unknown featured publication: ${profile.featuredPaperId}`);
 const homePortalTopics = literature.topics
   .filter(({ id }) => id !== "all")
-  .map((topic, index) => `<a class="portal-topic-pill tone-${escapeHtml(topic.tone)}" style="--pill-index:${index}" href="/library/?topic=${escapeHtml(topic.id)}" data-magnetic><span>${escapeHtml(topic.label)}</span><strong>${topic.count}</strong></a>`)
+  .map((topic) => `<a class="portal-topic-pill tone-${escapeHtml(topic.tone)}" href="/library/?topic=${escapeHtml(topic.id)}"><span>${escapeHtml(topic.label)}</span><strong>${topic.count}</strong></a>`)
   .join("");
 const home = layout({
   title: "",
@@ -224,13 +223,14 @@ const home = layout({
         <span class="hero-readability-veil" aria-hidden="true"></span>
         <span class="hero-field-grain" aria-hidden="true"></span>
       </div>
-      <section class="home-profile editorial-hero shell" id="hero-stage" data-hero-playground aria-labelledby="profile-title">
+      <section class="home-profile editorial-hero shell" id="hero-stage" aria-labelledby="profile-title">
         <div class="hero-identity-column">
           <div class="hero-copy">
-            <h1 class="hero-title" id="profile-title" aria-label="${escapeHtml(researchWords.join(" "))}">${researchHeading}</h1>
+            <h1 class="hero-title" id="profile-title" aria-label="${escapeHtml(researchWords.join(" "))}">
+              <button class="hero-title-trigger" type="button" aria-label="${escapeHtml(researchWords.join(" "))} — Ripple the glass lettering">${researchHeading}</button>
+            </h1>
           </div>
-          <aside class="profile-information hero-profile" data-spotlight data-tilt-card>
-            <span class="holo-glare" aria-hidden="true"></span>
+          <aside class="profile-information hero-profile">
             <a class="hero-avatar" href="${escapeHtml(profile.github)}" rel="noreferrer" aria-label="Open ${escapeHtml(profile.handle)} on GitHub">${optionalOptimizedPicture(profile.avatar, `<img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.avatarAlt)}" width="1149" height="1149" fetchpriority="high" decoding="async">`)}</a>
             <div class="profile-details-group">
               <div class="identity-copy"><strong>${escapeHtml(profileValues.Name || profile.name)}</strong><span>${escapeHtml(profileValues.Affiliation || "Affiliation to be added")}</span></div>
@@ -257,7 +257,7 @@ const home = layout({
         <div class="home-pub-meta"><span class="paper-year">${escapeHtml(homePaper.year)}</span><span class="pub-meta-sep" aria-hidden="true">/</span><span class="paper-venue">${escapeHtml(homePaper.venue)}</span></div>
         <h2 id="home-publication-title">${escapeHtml(homePaper.title)}</h2>
         <p class="home-publication-citation">${escapeHtml(homePaper.citation)}</p>
-        <a class="text-link" href="/paper/" data-magnetic>Explore publication</a>
+        <a class="text-link" href="/paper/">Explore publication</a>
       </div>
     </section>
     <section class="home-library shell" id="home-library-section" aria-labelledby="home-library-title" data-reveal data-spotlight data-scroll-scrub data-section-ambiance="blue" data-home-chapter="library">
@@ -267,7 +267,7 @@ const home = layout({
           <h2 id="home-library-title">${escapeHtml(literature.source.collection.replaceAll("+", " + "))}</h2>
           <p class="home-library-stats">${literature.records.length} papers · ${literature.topics.filter(({ id }) => id !== "all").length} topics</p>
         </div>
-        <a class="button button-primary portal-cta" href="/library/" data-magnetic>Explore Literature <span aria-hidden="true">→</span></a>
+        <a class="button button-primary portal-cta" href="/library/">Explore Literature <span aria-hidden="true">→</span></a>
       </div>
       <div class="portal-topic-cloud" aria-label="Explore literature by topic">${homePortalTopics}</div>
     </section>`
